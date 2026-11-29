@@ -158,9 +158,9 @@ export function initAssistant() {
     if (has(t, ['partner', 'partnership', 'partnering', 'subcontract', 'prime', 'referral']))
       return { text: 'We partner with MSPs, prime contractors, consulting firms and staffing firms that need specialist IT supply. A partnership starts with a short conversation about fit.', links: [['Partner with Swypro', '/partnerships/partner/'], ['Start a partnership conversation', '/contact/?for=partners#form']] };
     if (exp && job)
-      return { text: `Yes, we work with ${exp.name.toLowerCase()} professionals, including ${exp.roles.slice(0, 3).join(', ').toLowerCase()}. Send us your résumé and we will contact you when a role fits your experience.`, links: [['Send your résumé', '/contact/?for=professionals#form'], [exp.name, `/expertise/${exp.slug}/`]] };
+      return { text: `Yes, we work with ${exp.name.toLowerCase()} professionals, including ${exp.roles.slice(0, 3).join(', ').replace(/^./, (c) => c.toLowerCase())}. Send us your résumé and we will contact you when a role fits your experience.`, links: [['Send your résumé', '/contact/?for=professionals#form'], [exp.name, `/expertise/${exp.slug}/`]] };
     if (exp)
-      return { text: `Yes, we recruit for ${exp.name}: ${exp.short} Typical roles include ${exp.roles.slice(0, 3).join(', ').toLowerCase()}.`, links: [[`Hire ${exp.name.toLowerCase()} talent`, `/contact/?for=employers&topic=${encodeURIComponent(exp.name)}#form`], [`About ${exp.name}`, `/expertise/${exp.slug}/`]] };
+      return { text: `Yes, we recruit for ${exp.name}: ${exp.short} Typical roles include ${exp.roles.slice(0, 3).join(', ').replace(/^./, (c) => c.toLowerCase())}.`, links: [[`Hire ${exp.name.toLowerCase()} talent`, `/contact/?for=employers&topic=${encodeURIComponent(exp.name)}#form`], [`About ${exp.name}`, `/expertise/${exp.slug}/`]] };
     if (job)
       return { text: 'Great. Send us your résumé through our contact form (you can attach a PDF or Word file). We will contact you when a contract or permanent role matches your experience. We never share your profile without your permission, and candidates never pay us.', links: [['Send your résumé', '/contact/?for=professionals#form'], ['Careers at Swypro', '/careers/']] };
     if (ind)
