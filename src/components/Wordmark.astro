@@ -1,0 +1,17 @@
+---
+interface Props { size?: 'sm' | 'md' | 'lg' | 'xl'; tone?: 'ink' | 'light' }
+const { size = 'md', tone = 'ink' } = Astro.props;
+---
+<span class:list={['wordmark', `wordmark--${size}`, `wordmark--${tone}`]}>
+  <span class="wordmark__text">Swypro</span><span class="wordmark__dot" aria-hidden="true"></span>
+</span>
+<style>
+  .wordmark { display: inline-flex; align-items: baseline; gap: 0.06em; font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--c-ink); }
+  .wordmark--light { color: var(--c-white); }
+  .wordmark--sm { font-size: 1.55rem; }
+  .wordmark--md { font-size: 1.9rem; }
+  .wordmark--lg { font-size: 3rem; }
+  .wordmark--xl { font-size: clamp(5rem, 22vw, 21rem); letter-spacing: -0.045em; }
+  .wordmark__dot { display: inline-block; width: 0.16em; height: 0.16em; background: var(--c-indigo); transform: translateY(-0.02em); }
+  .wordmark--light .wordmark__dot { background: var(--c-lavender-ink); }
+</style>

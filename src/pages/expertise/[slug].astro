@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Glyph from '../../components/Glyph.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Split from '../../components/Split.astro';
+import { expertise, type Expertise } from '../../data/expertise';
+import { getIndustry } from '../../data/industries';
+
+export function getStaticPaths() {
+  return expertise.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: Expertise };
+const idx = expertise.findIndex((x) => x.slug === e.slug);
+const next = expertise[(idx + 1) % expertise.length];
+---
+<Base
+  title={`${e.name} Recruitment`}
+  description={`${e.name} recruitment in Canada. ${e.short} Contract, permanent and contract-to-hire.`}
+  schema={[{ '@context': 'https://schema.org', '@type': 'Service', name: `${e.name} recruitment`, serviceType: 'IT recruitment', provider: { '@id': 'https://swypro.com/#organization' }, areaServed: 'CA' }]}
+>
+  <PageHero eyebrow={e.name} index={e.index} title={e.headline} lede={e.intro} crumbs={[{ label: 'Expertise', href: '/expertise/' }, { label: e.name }]}>
+    <div class="btn-row">
+      <a class="btn btn--accent" href={`/contact/?for=employers&topic=${encodeURIComponent(e.name)}`} data-magnetic>Hire {e.name.toLowerCase()} talent <Arrow /></a>
+      <a class="btn btn--ghost" href="/careers/">I work in {e.name.toLowerCase()}</a>
+    </div>
+    <div slot="aside" class="exp-aside">
+      <Glyph name={e.glyph} size={220} />
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">Context</p>
+      </div>
+      <p class="pull" data-reveal>{e.context}</p>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="block-head">
+        <Split as="h2" class="display d-4" text="Roles we *recruit*" />
+        <p class="lede" data-reveal>Across contract, permanent and contract-to-hire engagements, from individual contributors to leads.</p>
+      </div>
+      <ul class="tiles" role="list">
+        {e.roles.map((r, i) => (
+          <li class="tile" data-reveal style={`--i:${i}`}>
+            <span class="mono-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{r}</h3>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">Platforms & languages</p>
+        <Split as="h2" class="display d-4" text="The stack, / *in depth.*" />
+      </div>
+      <div class="stack">
+        <p class="muted" data-reveal>Representative technologies for this discipline. We confirm depth and recency for each one, not just exposure.</p>
+        <ul class="chip-list stack-chips" data-reveal>{e.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="block-head">
+        <Split as="h2" class="display d-4" text="How we *evaluate* candidates" />
+        <p class="lede" data-reveal>Before any profile reaches you, it has been through a structured conversation on these points, with notes you can read.</p>
+      </div>
+      <ol class="steps" role="list" style="--cols:3" data-progress>
+        {e.evaluate.map((v, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <span class="mono-num">0{i + 1}</span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <p class="eyebrow" data-reveal="fade">Relevant industries</p>
+      <div class="related" data-reveal style="margin-top: var(--s-5)">
+        {e.industries.map((s) => getIndustry(s)).filter(Boolean).map((ind) => <a href={`/industries/${ind!.slug}/`}>{ind!.name} <Arrow /></a>)}
+      </div>
+      <hr class="rule" style="margin-block: var(--s-7)" />
+      <a class="next-link" href={`/expertise/${next.slug}/`} data-reveal>
+        <span class="eyebrow eyebrow--plain">Next discipline</span>
+        <span class="display d-4">{next.name} <Arrow /></span>
+      </a>
+    </div>
+  </section>
+
+  <CtaBand title={`Need *${e.name.toLowerCase()}* talent?`} />
+</Base>
+
+<style>
+  .exp-aside { color: var(--c-indigo); display: flex; justify-content: flex-end; }
+  @media (max-width: 999px) { .exp-aside { display: none; } }
+  .stack-chips .chip { font-size: 0.95rem; min-height: 38px; padding-inline: 0.95rem; }
+  .next-link { display: grid; gap: var(--s-3); text-decoration: none; }
+  .next-link :global(.arrow) { width: 0.5em; height: 0.5em; display: inline-block; transition: transform 500ms var(--ease-out); }
+  .next-link:hover :global(.arrow) { transform: translateX(8px); }
+  .next-link:hover .display { color: var(--c-indigo); }
+</style>

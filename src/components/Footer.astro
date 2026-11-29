@@ -1,0 +1,90 @@
+---
+import { site, footerNav } from '../data/site';
+import Wordmark from './Wordmark.astro';
+import Arrow from './Arrow.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__pitch" data-reveal>
+        <p class="display site-footer__line">Technology talent, <em>thoughtfully</em> matched.</p>
+        <div class="btn-row">
+          <a class="btn btn--light" href="/contact/?for=employers" data-magnetic>Hire talent <Arrow /></a>
+          <a class="btn btn--ghost-light" href="/careers/">Find a role</a>
+        </div>
+      </div>
+      <div class="site-footer__cols">
+        {footerNav.map((col, i) => (
+          <div data-reveal style={`--i:${i}`}>
+            <p class="site-footer__h">{col.title}</p>
+            <ul role="list">
+              {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="site-footer__contact" data-reveal>
+      <div>
+        <p class="site-footer__h">Email</p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div>
+        <p class="site-footer__h">Phone</p>
+        <a href={site.phoneHref}>{site.phone}</a>
+      </div>
+      <div>
+        <p class="site-footer__h">Location</p>
+        <span>{site.address.city}, Ontario, Canada</span>
+      </div>
+      <div>
+        <p class="site-footer__h">Follow</p>
+        <span class="site-footer__social">
+          <a href={site.linkedin} rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href={site.facebook} rel="noopener" target="_blank">Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+        </span>
+      </div>
+    </div>
+
+    <div class="site-footer__mark" aria-hidden="true" data-reveal="fade">
+      <div class="site-footer__mark-inner"><Wordmark size="xl" tone="light" /></div>
+    </div>
+
+    <div class="site-footer__legal">
+      <p>© {year} {site.legalName} All rights reserved.</p>
+      <ul role="list">
+        <li><a href="/legal/privacy/">Privacy</a></li>
+        <li><a href="/legal/terms/">Terms</a></li>
+        <li><a href="/legal/accessibility/">Accessibility</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-top: var(--section); overflow: hidden; }
+  .site-footer a:not(.btn) { text-decoration: none; color: inherit; }
+  .site-footer .btn { text-decoration: none; }
+  .site-footer__top { display: grid; gap: var(--s-8); grid-template-columns: 1fr; padding-bottom: var(--s-8); border-bottom: 1px solid var(--c-dark-line); }
+  @media (min-width: 1000px) { .site-footer__top { grid-template-columns: 5fr 7fr; } }
+  .site-footer__line { font-size: var(--step-4); line-height: 1.02; max-width: 13ch; margin-bottom: var(--s-6); }
+  .site-footer__line em { color: var(--c-lavender-ink); }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-6) var(--s-5); }
+  @media (min-width: 700px) { .site-footer__cols { grid-template-columns: repeat(4, 1fr); } }
+  .site-footer__h { font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-dark-muted); margin-bottom: var(--s-4); font-weight: 560; }
+  .site-footer__cols li + li { margin-top: 0.55rem; }
+  .site-footer__cols a, .site-footer__contact a { font-size: 0.925rem; color: #e7e7ec; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 320ms var(--ease-out), color 200ms; }
+  .site-footer__cols a:hover, .site-footer__contact a:hover { background-size: 100% 1px; color: var(--c-white); }
+  .site-footer__contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s-5); padding-block: var(--s-7); font-size: 0.925rem; color: #e7e7ec; }
+  .site-footer__social { display: flex; gap: var(--s-4); }
+  .site-footer__mark { margin-top: var(--s-5); line-height: 0.8; user-select: none; }
+  .site-footer__mark-inner { transform: translateY(18%); transition: transform 1.6s var(--ease-out); }
+  .site-footer__mark.is-in .site-footer__mark-inner { transform: translateY(6%); }
+  .site-footer__mark :global(.wordmark) { opacity: 0.95; }
+  .site-footer__legal { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-5); border-top: 1px solid var(--c-dark-line); font-size: var(--step--1); color: var(--c-dark-muted); background: var(--c-obsidian); }
+  .site-footer__legal ul { display: flex; gap: var(--s-5); }
+  .site-footer__legal a:hover { color: var(--c-white); }
+</style>

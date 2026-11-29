@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Split from '../../components/Split.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { mail } from '../../data/site';
+const types = [
+  { title: 'Managed service providers', text: 'Add a focused IT supplier to your program for hard-to-fill technology requisitions.' },
+  { title: 'Prime contractors', text: 'Specialist subcontract supply for technology roles on larger engagements.' },
+  { title: 'Consulting and delivery firms', text: 'Contract specialists to extend your delivery teams during peaks and new programs.' },
+  { title: 'Staffing firms outside IT', text: 'A referral partner for technology roles your clients ask you about.' },
+];
+---
+<Base title="Partner with Swypro" description="Partnership options for MSPs, prime contractors, consulting firms and staffing firms that need specialist IT recruitment supply.">
+  <PageHero
+    eyebrow="Partnerships"
+    title="Partner with a / *specialist* in IT talent."
+    lede="We work with organizations that need dependable technology supply but do not want to build it themselves. Partnerships start with a straightforward conversation about fit."
+    crumbs={[{ label: 'Partnerships' }, { label: 'Partner with Swypro' }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn--accent" href={mail('Partnership enquiry')} data-magnetic>Start a partnership conversation <Arrow /></a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="block-head">
+        <Split as="h2" class="display d-4" text="Who we *partner* with" />
+        <p class="lede" data-reveal>We are deliberately selective. A partnership should give both sides something they cannot easily do alone.</p>
+      </div>
+      <ul class="tiles" role="list">
+        {types.map((t, i) => (
+          <li class="tile" data-reveal style={`--i:${i}`}>
+            <span class="mono-num">0{i + 1}</span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">What partners get</p>
+        <Split as="h2" class="display d-4" text="Specialist supply, / *without the noise.*" />
+      </div>
+      <ul class="ticks partner-list" role="list">
+        <li data-reveal>Recruiters who only work on technology roles</li>
+        <li data-reveal>Structured technical evaluation behind every submission</li>
+        <li data-reveal>Clear terms agreed upfront, in writing</li>
+        <li data-reveal>One named contact and honest status updates</li>
+        <li data-reveal>Respect for your client relationships, always</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div><p class="eyebrow eyebrow--accent" data-reveal="fade">How it starts</p></div>
+      <ol class="steps" role="list" style="--cols:3" data-progress>
+        <li data-reveal><span class="mono-num">01</span><h3>Introductory call</h3><p>We learn about your clients, roles and current supply gaps.</p></li>
+        <li data-reveal style="--i:1"><span class="mono-num">02</span><h3>Terms and compliance</h3><p>We agree commercial terms and complete your supplier requirements.</p></li>
+        <li data-reveal style="--i:2"><span class="mono-num">03</span><h3>First requirement</h3><p>We start with one role and build from the results.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand title="Let’s see if we are a *good fit.*" primary={{ label: 'Contact us', href: '/contact/?for=partners' }} secondary={{ label: 'Capability statement', href: '/partnerships/supplier-capability/' }} />
+</Base>
+<style>
+  .partner-list { font-size: var(--step-1); gap: var(--s-4); }
+</style>

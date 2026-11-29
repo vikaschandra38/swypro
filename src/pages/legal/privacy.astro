@@ -1,0 +1,31 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { site } from '../../data/site';
+---
+<Legal title="Privacy Policy" description="Draft privacy policy describing how Swypro collects, uses and protects personal information." updated="December 2026">
+  <p>{site.legalName} (“Swypro”, “we”) respects your privacy. This policy explains how we collect, use, disclose and protect personal information in connection with our recruitment services and this website, in line with Canada’s <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA).</p>
+  <h2>Information we collect</h2>
+  <ul>
+    <li><strong>Candidates:</strong> contact details, résumé, work history, skills, education, work authorization, compensation expectations, references and notes from our conversations with you.</li>
+    <li><strong>Clients and partners:</strong> business contact details and information about roles you ask us to fill.</li>
+    <li><strong>Website visitors:</strong> this website does not use analytics or advertising cookies, and it has no forms that store data. If you email us, we receive what you choose to send.</li>
+  </ul>
+  <h2>How we use it</h2>
+  <ul>
+    <li>To assess and contact you about technology roles that may suit you.</li>
+    <li>To submit your profile to a specific employer, only with your explicit consent for that role.</li>
+    <li>To coordinate interviews, offers, background and reference checks, and onboarding.</li>
+    <li>To respond to enquiries and manage our business relationships.</li>
+  </ul>
+  <h2>Consent</h2>
+  <p>We collect and use personal information with your consent, which you may withdraw at any time, subject to legal or contractual restrictions.</p>
+  <h2>Disclosure</h2>
+  <p>We share candidate information with prospective employers or workforce programs only with your consent, and with service providers (for example background check providers) who are bound to protect it. We do not sell personal information.</p>
+  <h2>Retention and security</h2>
+  <p>We keep personal information only as long as needed for the purposes above or as required by law, and we protect it with reasonable administrative, technical and physical safeguards.</p>
+  <h2>Your rights</h2>
+  <p>You may ask to access, correct or delete your personal information, or withdraw consent, by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. You may also contact the Office of the Privacy Commissioner of Canada.</p>
+  <h2>Contact</h2>
+  <p>Privacy Officer, {site.legalName}, {site.address.city}, Ontario. Email: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <p><em>To confirm before publication: privacy officer name, data storage locations (including any cross-border transfers), retention periods, background check providers, and review by legal counsel.</em></p>
+</Legal>

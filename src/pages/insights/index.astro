@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+const posts = Object.values(import.meta.glob<{ frontmatter: Record<string, string>; url: string }>('./*.md', { eager: true }));
+---
+<Base title="Insights" description="Practical writing from Swypro on technology hiring, technical evaluation and building strong IT teams.">
+  <PageHero eyebrow="Resources · Insights" title="Notes on hiring / *technology talent.*" lede="Practical, plain-spoken writing on technology hiring for hiring managers, technology leaders and IT professionals." crumbs={[{ label: 'Insights' }]} />
+  <section class="section">
+    <div class="container">
+      <ul class="ledger posts" role="list">
+        {posts.map((p, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <a href={p.url.endsWith('/') ? p.url : p.url + '/'} class="post">
+              <span class="eyebrow eyebrow--plain">{p.frontmatter.kicker} · {p.frontmatter.read}</span>
+              <span class="display d-3 post__title">{p.frontmatter.title}</span>
+              <span class="muted post__desc">{p.frontmatter.description}</span>
+              <span class="post__go"><Arrow /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .post { display: grid; gap: var(--s-3); padding: var(--s-7) 0; text-decoration: none; position: relative; }
+  @media (min-width: 900px) { .post { grid-template-columns: 3fr 6fr 4fr; gap: var(--s-6); align-items: baseline; } }
+  .post__title { line-height: 1.08; transition: color 300ms; }
+  .post:hover .post__title { color: var(--c-indigo); }
+  .post__go { display: none; }
+</style>

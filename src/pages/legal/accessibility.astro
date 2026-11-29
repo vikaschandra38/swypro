@@ -1,0 +1,22 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { site } from '../../data/site';
+---
+<Legal title="Accessibility Statement" description="Draft accessibility statement for the Swypro website." updated="December 2026">
+  <p>Swypro is committed to making this website usable by as many people as possible, including people with disabilities, and to meeting our obligations under Ontario’s <em>Accessibility for Ontarians with Disabilities Act</em> (AODA).</p>
+  <h2>Our standard</h2>
+  <p>We design and test this site against the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA.</p>
+  <h2>What we have done</h2>
+  <ul>
+    <li>Semantic structure, headings and landmarks for assistive technology.</li>
+    <li>Full keyboard operation, including menus and the interactive Talent Journey demonstration.</li>
+    <li>Colour contrast that meets AA requirements for text.</li>
+    <li>Animation that respects your device’s “reduce motion” setting, and a pause control for the autoplaying demonstration.</li>
+    <li>All content available without JavaScript.</li>
+  </ul>
+  <h2>Known limitations</h2>
+  <p>We review the site regularly. If something does not work for you, please tell us.</p>
+  <h2>Feedback and alternative formats</h2>
+  <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phoneHref}>{site.phone}</a>. We will respond and, where needed, provide information in an alternative format.</p>
+  <p><em>To confirm before publication: AODA customer service policy, feedback process and review by legal counsel.</em></p>
+</Legal>

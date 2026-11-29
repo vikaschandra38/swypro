@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Glyph from '../../components/Glyph.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { expertise } from '../../data/expertise';
+---
+<Base title="Technology Expertise" description="Swypro recruits across eight technology disciplines: software, cloud and DevOps, data, cybersecurity, infrastructure and SRE, quality engineering, enterprise applications and technology leadership.">
+  <PageHero
+    eyebrow="Technology expertise"
+    title="Eight disciplines. / *One* specialization."
+    lede="Information technology is all we recruit for. Within it, each discipline has its own language, career paths and signals of real depth, so we treat them separately."
+    crumbs={[{ label: 'Expertise' }]}
+  />
+  <section class="section">
+    <div class="container">
+      <ul class="tiles exp-tiles" role="list">
+        {expertise.map((e, i) => (
+          <li data-reveal style={`--i:${i % 4}`}>
+            <a class="tile" href={`/expertise/${e.slug}/`}>
+              <span class="mono-num">{e.index}</span>
+              <Glyph name={e.glyph} size={56} class="tile__glyph" />
+              <h3>{e.name}</h3>
+              <p>{e.short}</p>
+              <span class="link-arrow">Explore <Arrow /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .exp-tiles > li { display: grid; }
+  .exp-tiles .tile { min-height: 340px; }
+  .exp-tiles :global(.tile__glyph) { margin-block: var(--s-4); }
+</style>

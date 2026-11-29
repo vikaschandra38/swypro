@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ReviewNote from '../components/ReviewNote.astro';
+import { expertise } from '../data/expertise';
+import { site, mail } from '../data/site';
+const promises = [
+  ['We talk about the work', 'Expect questions about systems you built and decisions you made, not a keyword checklist.'],
+  ['We ask before we submit', 'Your profile never goes to an employer without your explicit permission for that specific role.'],
+  ['We tell you what we know', 'Rate or salary range, location, team and interview steps, shared upfront where we have them.'],
+  ['We follow up', 'Win or lose, you hear back. If a role is not right, we tell you why.'],
+];
+const resumeHref = mail('Résumé: IT professional', 'Hello Swypro,\n\nMy résumé is attached.\n\nArea of expertise:\nYears of experience:\nPreferred engagement (contract / permanent / either):\nLocation and work preference:\nAvailability:\n');
+---
+<Base title="Careers for IT Professionals" description="Swypro works with software, cloud, data, security and infrastructure professionals across Canada on contract and permanent technology roles.">
+  <PageHero
+    eyebrow="Careers · For IT professionals"
+    title="Your next role / should make sense / of your *last one.*"
+    lede="We work with technology professionals on contract, permanent and contract-to-hire roles with enterprise teams across Canada. We call about roles that fit, and we are honest when they do not."
+    crumbs={[{ label: 'Careers' }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn--accent" href={resumeHref} data-magnetic>Send your résumé <Arrow /></a>
+      <a class="btn btn--ghost" href={site.linkedin} target="_blank" rel="noopener">Follow us on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <p class="small muted" style="margin-top: var(--s-3)">Opens your email app, addressed to {site.email}.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="block-head">
+        <Split as="h2" class="display d-4" text="What to expect / *from us*" />
+        <p class="lede" data-reveal>Four commitments to every technology professional we work with.</p>
+      </div>
+      <ul class="tiles" role="list">
+        {promises.map(([t, d], i) => (
+          <li class="tile" data-reveal style={`--i:${i}`}>
+            <span class="mono-num">0{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">Specializations</p>
+        <Split as="h2" class="display d-4" text="Where we / *place people*" />
+      </div>
+      <ul class="career-disc" role="list">
+        {expertise.map((e, i) => (
+          <li data-reveal style={`--i:${i % 4}`}>
+            <a href={`/expertise/${e.slug}/`}><span class="mono-num">{e.index}</span><span>{e.name}</span><Arrow /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">Current opportunities</p>
+        <Split as="h2" class="display d-4" text="Open roles" />
+      </div>
+      <div class="stack" style="--flow: var(--s-5)">
+        <div class="placeholder" data-reveal>
+          <span class="placeholder__tag">Job listings · to be decided</span>
+          <p>Current roles are not listed on this site yet. Send us your résumé and we will contact you when a role matches your experience.</p>
+        </div>
+        <ReviewNote>Decide how to publish open roles (for example LinkedIn job posts linked from here, or a free job-board embed). A static page of roles would go stale quickly.</ReviewNote>
+        <a class="link-arrow" href={resumeHref} data-reveal>Send your résumé <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--ivory">
+    <div class="container split">
+      <div><p class="eyebrow eyebrow--accent">Your information</p></div>
+      <p class="muted" style="max-width: 62ch">We use the information you send only to consider you for technology roles and to contact you about them. See our <a href="/legal/privacy/">privacy policy (draft)</a> for how we handle personal information and how to ask us to delete it.</p>
+    </div>
+  </section>
+
+  <CtaBand title="Ready for a *better-fitting* role?" primary={{ label: 'Send your résumé', href: resumeHref }} secondary={{ label: 'Contact us', href: '/contact/?for=professionals' }} />
+</Base>
+<style>
+  .career-disc { display: grid; border-top: 1px solid var(--c-dark-line); }
+  @media (min-width: 700px) { .career-disc { grid-template-columns: 1fr 1fr; column-gap: var(--s-6); } }
+  .career-disc a { display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; gap: var(--s-3); padding: var(--s-4) 0; border-bottom: 1px solid var(--c-dark-line); text-decoration: none; font-size: var(--step-1); transition: color 300ms, padding 400ms var(--ease-out); }
+  .career-disc a:hover { color: var(--c-lavender-ink); padding-left: 0.4rem; }
+</style>

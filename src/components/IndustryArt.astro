@@ -1,0 +1,34 @@
+---
+/** Original architectural line drawings for each target industry. */
+interface Props { name: 'bank' | 'insurance' | 'government' | 'technology'; class?: string }
+const { name, class: cls } = Astro.props;
+const art: Record<string, string[]> = {
+  bank: [
+    'M40 220h320', 'M56 206h288', 'M72 192h256',
+    'M60 92 200 34l140 58z', 'M60 92h280', 'M76 104h248',
+    'M96 112v74', 'M116 112v74', 'M156 112v74', 'M176 112v74', 'M224 112v74', 'M244 112v74', 'M284 112v74', 'M304 112v74',
+    'M200 58a10 10 0 1 0 0 .1',
+  ],
+  insurance: [
+    'M60 140a140 110 0 0 1 280 0', 'M60 140q35-22 70 0q35-22 70 0q35-22 70 0q35-22 70 0', 'M200 30v8', 'M200 140v62a14 14 0 0 1-28 0',
+    'M110 224h180', 'M130 224v-48l40-30 40 30v48', 'M160 224v-26h20v26', 'M230 224v-34h40v34',
+  ],
+  government: [
+    'M40 222h320', 'M60 208h280', 'M80 194h240', 'M104 194v-70h192v70', 'M96 124h208',
+    'M136 124a64 64 0 0 1 128 0', 'M152 124a48 48 0 0 1 96 0', 'M200 60V34', 'M190 40h20',
+    'M128 140v48', 'M152 140v48', 'M176 140v48', 'M224 140v48', 'M248 140v48', 'M272 140v48',
+  ],
+  technology: [
+    'M200 52 320 104 200 156 80 104z', 'M80 128l120 52 120-52', 'M80 152l120 52 120-52',
+    'M80 104v48', 'M320 104v48', 'M200 156v48',
+    'M140 104h120', 'M200 78v52', 'M170 91l60 26', 'M230 91l-60 26',
+  ],
+};
+const d = art[name];
+---
+<svg class:list={['industry-art', cls]} viewBox="0 0 400 250" aria-hidden="true" data-draw>
+  {d.map((p, i) => <path class="draw" d={p} pathLength="1" style={`--d:${i * 70}`} />)}
+</svg>
+<style>
+  .industry-art { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: square; }
+</style>

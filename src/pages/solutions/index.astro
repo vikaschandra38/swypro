@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { solutions } from '../../data/solutions';
+const rows = [
+  { k: 'Commitment', v: ['Defined term', 'Long-term', 'Term first, then long-term'] },
+  { k: 'Typical speed', v: ['Fastest', 'Most deliberate', 'Fast start'] },
+  { k: 'Who employs the professional', v: ['Swypro or the consultant’s corporation*', 'Your organization', 'Swypro first*, then your organization'] },
+  { k: 'Best for', v: ['Projects, peaks, specialist gaps', 'Core, senior and leadership roles', 'New roles and reducing hiring risk'] },
+];
+---
+<Base title="Recruitment Solutions" description="Compare Swypro's contract IT staffing, permanent recruitment and contract-to-hire models for technology teams.">
+  <PageHero eyebrow="Solutions" title="The right engagement / for the *work ahead.*" lede="Three engagement models for technology hiring. Choose by the shape of the need: how long, how core, and how certain the role is today." crumbs={[{ label: 'Solutions' }]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="compare" role="region" aria-label="Engagement model comparison" tabindex="0">
+        <table>
+          <caption class="sr-only">Comparison of contract, permanent and contract-to-hire engagement models</caption>
+          <thead>
+            <tr>
+              <td></td>
+              {solutions.map((s) => (
+                <th scope="col">
+                  <span class="mono-num">{s.index}</span>
+                  <a href={`/solutions/${s.slug}/`} class="display">{s.name}</a>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr data-reveal>
+                <th scope="row">{r.k}</th>
+                {r.v.map((v) => <td>{v}</td>)}
+              </tr>
+            ))}
+            <tr>
+              <th scope="row"><span class="sr-only">Details</span></th>
+              {solutions.map((s) => <td><a class="link-arrow" href={`/solutions/${s.slug}/`}>How it works <Arrow /></a></td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top: var(--s-5)">* The employment model for contract professionals is to be confirmed by Swypro before launch.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight section--ivory">
+    <div class="container split">
+      <div><p class="eyebrow eyebrow--accent">Workforce programs</p></div>
+      <div class="stack">
+        <p class="pull">Running an MSP or VMS program? See how we intend to work <em>inside your process.</em></p>
+        <a class="link-arrow" href="/partnerships/msp-vms/">MSP & VMS partnerships <Arrow /></a>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .compare { overflow-x: auto; }
+  table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
+  th, td { padding: var(--s-5) var(--s-4); border-bottom: 1px solid var(--c-line); vertical-align: top; }
+  thead th { vertical-align: bottom; border-bottom: 1px solid var(--c-ink); }
+  thead th a { display: block; font-size: var(--step-3); line-height: 1.05; text-decoration: none; margin-top: var(--s-3); }
+  thead th a:hover { color: var(--c-indigo); }
+  tbody th { font-weight: 580; width: 22%; }
+  tbody td { color: var(--c-muted); }
+</style>

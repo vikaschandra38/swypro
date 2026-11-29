@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Split from '../../components/Split.astro';
+import ReviewNote from '../../components/ReviewNote.astro';
+import { solutions, type Solution } from '../../data/solutions';
+import { expertise } from '../../data/expertise';
+
+export function getStaticPaths() {
+  return solutions.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Solution };
+const others = solutions.filter((x) => x.slug !== s.slug);
+---
+<Base
+  title={s.name}
+  description={`${s.name} for technology teams in Canada. ${s.short}`}
+  schema={[{ '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: 'IT recruitment', provider: { '@id': 'https://swypro.com/#organization' }, areaServed: 'CA' }]}
+>
+  <PageHero eyebrow={`Solutions · ${s.name}`} index={s.index} title={s.headline} lede={s.intro} crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.name }]}>
+    <div class="btn-row">
+      <a class="btn btn--accent" href={`/contact/?for=employers&topic=${encodeURIComponent(s.name)}`} data-magnetic>Discuss a requirement <Arrow /></a>
+      <a class="btn btn--ghost" href="/solutions/">Compare models</a>
+    </div>
+    <div slot="aside" class="sol-aside">
+      <p class="eyebrow eyebrow--plain">Best when</p>
+      <p class="display d-3">{s.bestWhen}</p>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">A good fit for</p>
+        <Split as="h2" class="display d-4" text="When this model / *works best*" />
+      </div>
+      <ul class="ticks fit-list" role="list">
+        {s.fit.map((f, i) => <li data-reveal style={`--i:${i}`}>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="block-head">
+        <Split as="h2" class="display d-4" text="How it *works*" />
+        <p class="lede" data-reveal>Every engagement follows the same disciplined sequence, adapted to the role.</p>
+      </div>
+      <ol class="steps" role="list" data-progress>
+        {s.steps.map((st, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <span class="mono-num">0{i + 1}</span>
+            <h3>{st.title}</h3>
+            <p>{st.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">What you receive</p>
+        <Split as="h2" class="display d-4" text="Included in / *every* search" />
+      </div>
+      <div class="stack" style="--flow: var(--s-6)">
+        <ul class="ticks" role="list">{s.includes.map((x, i) => <li data-reveal style={`--i:${i}`}>{x}</li>)}</ul>
+        {s.review && <ReviewNote>{s.review}</ReviewNote>}
+        <div data-reveal>
+          <p class="eyebrow eyebrow--plain">Available across</p>
+          <div class="related" style="margin-top: var(--s-4)">
+            {expertise.map((e) => <a href={`/expertise/${e.slug}/`}>{e.name}</a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--dark">
+    <div class="container">
+      <p class="eyebrow" data-reveal="fade">Other engagement models</p>
+      <ul class="ledger other-sol" role="list">
+        {others.map((o) => (
+          <li data-reveal>
+            <a href={`/solutions/${o.slug}/`}><span class="display d-3">{o.name}</span><span class="muted">{o.short}</span><Arrow /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .sol-aside { border-left: 1px solid var(--c-line); padding-left: var(--s-6); display: grid; gap: var(--s-3); }
+  .sol-aside .display { color: var(--c-indigo); }
+  .fit-list { font-size: var(--step-1); gap: var(--s-4); }
+  .other-sol { margin-top: var(--s-6); }
+  .other-sol a { display: grid; gap: var(--s-3); padding: var(--s-6) 0; text-decoration: none; align-items: center; }
+  @media (min-width: 900px) { .other-sol a { grid-template-columns: 5fr 6fr auto; gap: var(--s-6); } }
+  .other-sol a:hover .display { color: var(--c-lavender-ink); }
+</style>

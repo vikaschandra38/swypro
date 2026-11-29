@@ -1,0 +1,31 @@
+---
+import Arrow from './Arrow.astro';
+import Split from './Split.astro';
+interface Props { title?: string; text?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } }
+const {
+  title = 'Tell us about the *role you need to fill.*',
+  text = 'A short conversation is enough to start. We will confirm whether we can help, and how, before anything else.',
+  primary = { label: 'Start a conversation', href: '/contact/?for=employers' },
+  secondary = { label: 'Find a role', href: '/careers/' },
+} = Astro.props;
+---
+<section class="cta-band section--ivory">
+  <div class="container cta-band__inner">
+    <Split as="h2" class="display d-4 cta-band__title" text={title} />
+    <div class="cta-band__side" data-reveal>
+      <p class="muted">{text}</p>
+      <div class="btn-row">
+        <a class="btn" href={primary.href} data-magnetic>{primary.label} <Arrow /></a>
+        <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-band { padding-block: clamp(4rem, 2rem + 6vw, 8rem); }
+  .cta-band__inner { display: grid; gap: var(--s-6); align-items: end; }
+  @media (min-width: 900px) { .cta-band__inner { grid-template-columns: 7fr 5fr; gap: var(--s-9); } }
+  .cta-band__title { max-width: 16ch; }
+  .cta-band__title :global(em) { color: var(--c-indigo); }
+  .cta-band__side { display: grid; gap: var(--s-5); max-width: 46ch; }
+</style>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+const groups = [
+  {
+    title: 'For employers',
+    items: [
+      ['What kinds of roles does Swypro recruit for?', 'Information technology roles only: software engineering, cloud and DevOps, data engineering, cybersecurity, infrastructure and SRE, quality engineering, enterprise applications and technology leadership.'],
+      ['Which engagement models do you offer?', 'Contract IT staffing, permanent recruitment and contract-to-hire. The right one depends on how long the need lasts and how central the role is to your team.'],
+      ['How do you evaluate candidates?', 'Every candidate has a structured technical conversation with us and an experience check against your requirement before we submit them. You receive written evaluation notes with each profile.'],
+      ['How many candidates will we see?', 'Usually a small shortlist. We aim for fewer, better-matched profiles rather than a large volume of résumés.'],
+      ['Where do you operate?', 'We are based in Mississauga, Ontario, and recruit for roles across Canada, including hybrid roles in the Greater Toronto Area and remote roles within Canada.'],
+      ['Can you work inside our MSP or VMS program?', 'We are set up to work as a specialist IT supplier within managed programs and will follow your program rules. We do not claim approved supplier status with any program unless it has been formally granted.'],
+    ],
+  },
+  {
+    title: 'For IT professionals',
+    items: [
+      ['Do you charge candidates a fee?', 'No. Employers pay for our recruitment services. Candidates never pay Swypro to be represented.'],
+      ['Will you send my résumé without asking?', 'Never. We only submit your profile to a specific role after you give explicit permission for that role.'],
+      ['Do you have contract and permanent roles?', 'Yes. We work on contract, permanent and contract-to-hire technology roles.'],
+      ['How do I apply?', 'Email your résumé to info@swypro.com, or use the contact page. Tell us your area of expertise, preferred engagement type and location.'],
+      ['How do you handle my personal information?', 'We use it only to consider you for technology roles. You can ask us to update or delete it at any time. See the privacy policy (draft) for details.'],
+    ],
+  },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: groups.flatMap((g) => g.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))),
+};
+---
+<Base title="Frequently Asked Questions" description="Answers to common questions from employers and IT professionals about working with Swypro." schema={[faqSchema]}>
+  <PageHero eyebrow="Resources · FAQ" title="Questions, / *answered plainly.*" lede="The questions employers and technology professionals ask us most often." crumbs={[{ label: 'FAQ' }]} />
+  <section class="section">
+    <div class="container">
+      {groups.map((g) => (
+        <div class="faq-group split">
+          <h2 class="display d-3" data-reveal>{g.title}</h2>
+          <div class="qa" data-reveal>
+            {g.items.map(([q, a]) => (
+              <details>
+                <summary>{q}</summary>
+                <div class="qa__a"><p>{a}</p></div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Still have a *question?*" primary={{ label: 'Contact us', href: '/contact/' }} secondary={{ label: 'Our approach', href: '/approach/' }} />
+</Base>
+<style>
+  .faq-group + .faq-group { margin-top: var(--s-9); }
+</style>

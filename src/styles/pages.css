@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Page kit: shared patterns for interior pages.
+   ========================================================================== */
+
+/* Section heading row: title left, supporting text right */
+.block-head { display: grid; gap: var(--s-5); margin-bottom: var(--s-8); align-items: end; }
+@media (min-width: 900px) { .block-head { grid-template-columns: 7fr 5fr; gap: var(--s-9); } }
+.block-head em, .accent-em em { color: var(--c-indigo); }
+.section--dark .block-head em, .section--dark .accent-em em { color: var(--c-lavender-ink); }
+
+/* Numbered steps (horizontal timeline on wide screens) */
+.steps { list-style: none; padding: 0; display: grid; gap: 0; counter-reset: step; border-top: 1px solid var(--c-line); position: relative; }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(var(--cols, 5), 1fr); border-top: 0; } }
+.steps > li { position: relative; padding: var(--s-6) 0; border-bottom: 1px solid var(--c-line); display: grid; gap: var(--s-3); align-content: start; }
+@media (min-width: 1000px) {
+  .steps > li { padding: var(--s-7) var(--s-5) 0 0; border-bottom: 0; }
+  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--c-line); }
+  .steps::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--c-indigo); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .steps > li::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--c-white); border: 1px solid var(--c-indigo); }
+  .section--ivory .steps > li::before { background: var(--c-ivory); }
+}
+.steps .mono-num { color: var(--c-indigo); }
+.steps h3 { font-size: var(--step-1); font-weight: 580; letter-spacing: -0.01em; }
+.steps p { color: var(--c-muted); font-size: 0.95rem; }
+
+/* Fact list (definition rows) */
+.facts { border-top: 1px solid var(--c-line); }
+.facts > div { display: grid; gap: var(--s-2); padding: var(--s-5) 0; border-bottom: 1px solid var(--c-line); }
+@media (min-width: 760px) { .facts > div { grid-template-columns: 2fr 5fr; gap: var(--s-6); } }
+.facts dt { font-weight: 580; }
+.facts dd { color: var(--c-muted); }
+.facts dd ul { padding-left: 1.1em; display: grid; gap: 0.3rem; }
+
+/* Tick list */
+.ticks { list-style: none; padding: 0; display: grid; gap: var(--s-3); }
+.ticks li { position: relative; padding-left: 1.75rem; }
+.ticks li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.9rem; height: 0.5rem; border-left: 1.5px solid var(--c-indigo); border-bottom: 1.5px solid var(--c-indigo); transform: rotate(-45deg); }
+.section--dark .ticks li::before { border-color: var(--c-lavender-ink); }
+
+/* Tiles: equal cards on hairline grid (no rounded corners) */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); border-top: 1px solid var(--c-line); border-left: 1px solid var(--c-line); }
+.tile { position: relative; display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); border-right: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); text-decoration: none; background: transparent; transition: background 500ms var(--ease-out); }
+a.tile:hover { background: var(--c-ivory); }
+.section--ivory a.tile:hover { background: var(--c-white); }
+.tile h3 { font-size: var(--step-1); font-weight: 580; letter-spacing: -0.01em; }
+.tile p { color: var(--c-muted); font-size: 0.95rem; }
+.tile .link-arrow { margin-top: var(--s-3); }
+.tile__glyph { color: var(--c-indigo); width: 56px; height: 56px; }
+
+/* Related links row */
+.related { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.related a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.45rem 0.9rem; border: 1px solid var(--c-line-strong); text-decoration: none; font-size: var(--step--1); font-weight: 520; transition: background 300ms, color 300ms, border-color 300ms; }
+.related a:hover { background: var(--c-obsidian); color: var(--c-white); border-color: var(--c-obsidian); }
+
+/* Big pull statement */
+.pull { font-family: var(--font-display); font-size: var(--step-4); line-height: 1.1; letter-spacing: -0.015em; max-width: 22ch; }
+.pull em { color: var(--c-indigo); }
+.section--dark .pull em { color: var(--c-lavender-ink); }
+
+/* Placeholder block (missing business content) */
+.placeholder { border: 1px dashed var(--c-line-strong); padding: var(--s-6); display: grid; gap: var(--s-3); background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(81, 70, 166, 0.035) 10px 20px); }
+.placeholder__tag { font-size: var(--step--2); text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-indigo); font-weight: 650; }
+
+/* Accordion (FAQ) */
+.qa { border-top: 1px solid var(--c-line); }
+.qa details { border-bottom: 1px solid var(--c-line); }
+.qa summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); padding: var(--s-5) 0; cursor: pointer; list-style: none; font-size: var(--step-1); font-weight: 540; letter-spacing: -0.01em; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: '+'; font-family: var(--font-display); font-size: 1.8rem; line-height: 1; color: var(--c-indigo); transition: transform 400ms var(--ease-out); flex: none; }
+.qa details[open] summary::after { transform: rotate(45deg); }
+.qa .qa__a { padding: 0 0 var(--s-6); color: var(--c-muted); max-width: 68ch; display: grid; gap: var(--s-3); }
+@media (prefers-reduced-motion: no-preference) {
+  .qa details[open] .qa__a { animation: qaIn 500ms var(--ease-out); }
+}
+@keyframes qaIn { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Draft banner for legal pages */
+.draft-banner { background: var(--c-obsidian); color: var(--c-white); padding: var(--s-4) 0; font-size: var(--step--1); }
+.draft-banner strong { color: var(--c-lavender-ink); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--step--2); margin-right: var(--s-3); }

@@ -1,0 +1,474 @@
+---
+import Base from '../layouts/Base.astro';
+import Split from '../components/Split.astro';
+import Arrow from '../components/Arrow.astro';
+import Glyph from '../components/Glyph.astro';
+import IndustryArt from '../components/IndustryArt.astro';
+import TalentJourney from '../components/TalentJourney.astro';
+import ReviewNote from '../components/ReviewNote.astro';
+import { expertise } from '../data/expertise';
+import { industries } from '../data/industries';
+import { solutions } from '../data/solutions';
+import { site, mail } from '../data/site';
+
+const rotating = ['Java engineers', 'cloud architects', 'data engineers', 'security analysts', 'SRE leads', 'QA automation engineers'];
+const ticker = ['Java', 'Spring Boot', '.NET', 'React', 'Kubernetes', 'Terraform', 'Azure', 'AWS', 'Databricks', 'Snowflake', 'Kafka', 'Python', 'Spark', 'Okta', 'Splunk', 'ServiceNow', 'Salesforce', 'Guidewire', 'Playwright', 'Go'];
+const statement =
+  'We recruit for technology and nothing else. That focus shapes who we know, how we evaluate, and the questions we ask before a single profile reaches you.';
+const why = [
+  { title: 'Enterprise technology fluency', text: 'Our recruiters speak the language of the teams they hire for: architecture, delivery constraints and regulated environments. That makes intake sharper and shortlists shorter.' },
+  { title: 'Technical evaluation before submission', text: 'Every candidate we put forward has been through a structured technical conversation and an experience check against the requirement, documented for you.' },
+  { title: 'Focused on IT only', text: 'We do not split our attention across warehouse, healthcare or hospitality staffing. Information technology is the whole job.' },
+  { title: 'A deliberate, transparent process', text: 'Clear intake, regular updates and honest feedback, including when we think a requirement needs adjusting.' },
+];
+const programs = [
+  { k: 'Requisition response', v: 'Acknowledge new requisitions promptly and confirm whether we can supply before we start.' },
+  { k: 'Submission standard', v: 'Fewer, better submissions, each with documented evaluation and confirmed candidate consent.' },
+  { k: 'Compliance documentation', v: 'Supplier onboarding documentation prepared in advance and kept current.' },
+  { k: 'Single accountable contact', v: 'One named contact for program managers, with escalation to leadership.' },
+  { k: 'Program reporting', v: 'Fill and submission reporting in the format your program requires.' },
+];
+---
+<Base
+  title="Swypro | Specialized IT recruitment in Canada"
+  description="Swypro is a specialized IT recruitment firm. We find, evaluate and deliver software, cloud, data and security professionals for enterprise technology teams across Canada."
+  schema={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Swypro', url: site.url }]}
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-pointer-field>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">IT recruitment · Canada</p>
+        <Split as="h1" class="display d-6 hero__title" text="Technology talent, / chosen with an *engineer’s eye.*" />
+        <p class="hero__kinetic" data-reveal style="--i:6">
+          <span>We recruit</span>
+          <span class="rotator" data-rotator aria-hidden="true">
+            {rotating.map((w) => <span data-word>{w}</span>)}
+          </span>
+          <span class="sr-only">Java engineers, cloud architects, data engineers, security analysts, SRE leads and QA automation engineers</span>
+          <span>for enterprise teams.</span>
+        </p>
+        <p class="lede hero__lede" data-reveal style="--i:7">
+          Swypro is a specialized IT recruitment firm. We find, evaluate and deliver software, cloud, data and security professionals for organizations across Canada.
+        </p>
+        <div class="hero__ctas" data-reveal style="--i:8">
+          <a href="/contact/?for=employers" class="btn btn--accent" data-magnetic>I’m hiring <Arrow /></a>
+          <a href="/careers/" class="btn btn--ghost" data-magnetic>I’m an IT professional <Arrow /></a>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true" data-reveal="fade" style="--i:3">
+        <svg class="orbit" viewBox="0 0 560 560">
+          <g class="orbit__layer orbit__layer--1">
+            <circle cx="280" cy="280" r="250" />
+            <circle cx="280" cy="280" r="190" />
+          </g>
+          <g class="orbit__layer orbit__layer--2">
+            <circle cx="280" cy="280" r="130" />
+            <circle cx="280" cy="280" r="70" class="orbit__core" />
+            <path d="M30 280h500M280 30v500" class="orbit__axis" />
+          </g>
+          <g class="orbit__spin">
+            <circle cx="280" cy="30" r="5" class="orbit__node" />
+            <circle cx="530" cy="280" r="3.5" class="orbit__node orbit__node--muted" />
+            <circle cx="103" cy="457" r="4" class="orbit__node orbit__node--muted" />
+          </g>
+          <g class="orbit__spin orbit__spin--rev">
+            <circle cx="280" cy="90" r="4" class="orbit__node orbit__node--accent" />
+            <circle cx="415" cy="415" r="3" class="orbit__node" />
+          </g>
+        </svg>
+        <div class="hero__labels">
+          {expertise.map((e, i) => <span class={`hero__label hero__label--${i}`}>{e.name}</span>)}
+        </div>
+        <div class="hero__ledger">
+          <p class="hero__ledger-row"><span>Focus</span><span>Information technology only</span></p>
+          <p class="hero__ledger-row"><span>Market</span><span>Canada, growing across North America</span></p>
+          <p class="hero__ledger-row"><span>Models</span><span>Contract · Permanent · Contract-to-hire</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        {[0, 1].map(() => <div class="ticker__set">{ticker.map((t) => <span>{t}</span>)}</div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATEMENT (scroll-linked) ============ -->
+  <section class="section section--ivory statement">
+    <div class="container">
+      <p class="eyebrow" data-reveal="fade">Why focus matters</p>
+      <p class="display statement__text" data-highlight>
+        {statement.split(' ').map((w) => <Fragment><span class="hw">{w}</span>{' '}</Fragment>)}
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ EXPERTISE EXPLORER ============ -->
+  <section class="section expertise" aria-labelledby="exp-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow--accent" data-reveal="fade">Technology expertise</p>
+          <Split id="exp-title" as="h2" class="display d-4" text="Eight disciplines. / *One* specialization." />
+        </div>
+        <p class="lede" data-reveal>Each discipline has its own vocabulary, career paths and signals of real depth. We recruit for them separately, and we know the difference.</p>
+      </div>
+
+      <div class="explorer" data-tabs data-tabs-hover>
+        <div class="explorer__list" role="tablist" aria-label="Technology disciplines" aria-orientation="vertical">
+          {expertise.map((e, i) => (
+            <button class="explorer__tab" role="tab" id={`ex-tab-${i}`} aria-controls={`ex-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-reveal style={`--i:${i}`}>
+              <span class="mono-num">{e.index}</span>
+              <span class="explorer__name">{e.name}</span>
+              <Arrow />
+            </button>
+          ))}
+        </div>
+        <div class="explorer__panels">
+          {expertise.map((e, i) => (
+            <div class="explorer__panel" role="tabpanel" id={`ex-panel-${i}`} aria-labelledby={`ex-tab-${i}`}>
+              <div class="explorer__art"><Glyph name={e.glyph} size={150} /></div>
+              <h3 class="display d-3">{e.headline}</h3>
+              <p class="muted">{e.short}</p>
+              <div class="explorer__cols">
+                <div>
+                  <p class="explorer__h">Roles we recruit</p>
+                  <ul role="list" class="explorer__roles">{e.roles.slice(0, 4).map((r) => <li>{r}</li>)}</ul>
+                </div>
+                <div>
+                  <p class="explorer__h">Platforms & languages</p>
+                  <ul class="chip-list">{e.stack.slice(0, 8).map((s) => <li class="chip">{s}</li>)}</ul>
+                </div>
+              </div>
+              <a class="link-arrow" href={`/expertise/${e.slug}/`}>Explore {e.name} <Arrow /></a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TALENT JOURNEY ============ -->
+  <TalentJourney />
+
+  <!-- ============ SOLUTIONS LEDGER ============ -->
+  <section class="section solutions" aria-labelledby="sol-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow--accent" data-reveal="fade">Recruitment solutions</p>
+          <Split id="sol-title" as="h2" class="display d-4" text="The right engagement / for the *work ahead.*" />
+        </div>
+        <p class="lede" data-reveal>Choose by the shape of the need: how long, how core, and how certain the role is today.</p>
+      </div>
+      <ul class="ledger sol-ledger" role="list">
+        {solutions.map((s, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <a class="sol-row" href={`/solutions/${s.slug}/`}>
+              <span class="mono-num">{s.index}</span>
+              <span class="sol-row__name display">{s.name}</span>
+              <span class="sol-row__text">{s.short}<span class="sol-row__best">Best when: {s.bestWhen}</span></span>
+              <span class="sol-row__go"><Arrow /></span>
+            </a>
+          </li>
+        ))}
+        <li data-reveal style="--i:3">
+          <a class="sol-row" href="/partnerships/msp-vms/">
+            <span class="mono-num">04</span>
+            <span class="sol-row__name display">MSP & VMS Supplier Partnerships</span>
+            <span class="sol-row__text">A disciplined supplier approach for managed service providers and vendor management programs.<span class="sol-row__best">Best when: you run a workforce program and need specialist IT supply.</span></span>
+            <span class="sol-row__go"><Arrow /></span>
+          </a>
+        </li>
+      </ul>
+      <ReviewNote class="sol-note">Confirm each service is legally and operationally ready before launch, in particular contractor employment, payroll and insurance for contract staffing, and supplier onboarding readiness for MSP/VMS programs.</ReviewNote>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRIES ============ -->
+  <section class="section section--ivory industries" aria-labelledby="ind-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow--accent" data-reveal="fade">Industries we focus on</p>
+          <Split id="ind-title" as="h2" class="display d-4" text="Where technology / is *consequential.*" />
+        </div>
+        <p class="lede" data-reveal>We concentrate on sectors where delivery is regulated and the cost of a wrong hire is high. These are our target markets.</p>
+      </div>
+      <div class="ind-grid">
+        {industries.map((ind, i) => (
+          <a class="ind-card" href={`/industries/${ind.slug}/`} data-reveal style={`--i:${i}`}>
+            <div class="ind-card__art"><IndustryArt name={ind.art} /></div>
+            <div class="ind-card__body">
+              <span class="mono-num">0{i + 1}</span>
+              <h3 class="h-2">{ind.name}</h3>
+              <p class="muted">{ind.short}</p>
+              <span class="link-arrow">Explore <Arrow /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY SWYPRO (sticky + progress) ============ -->
+  <section class="section why" aria-labelledby="why-title">
+    <div class="container why__grid">
+      <div class="why__sticky">
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">Why Swypro</p>
+        <Split id="why-title" as="h2" class="display d-4" text="Fewer profiles. / *Better* conversations." />
+        <p class="lede" data-reveal>What we offer is simple to describe and hard to do consistently. These are the commitments behind every search.</p>
+      </div>
+      <ol class="why__list" role="list" data-progress>
+        {why.map((w, i) => (
+          <li class="why__item" data-reveal>
+            <span class="why__n mono-num">0{i + 1}</span>
+            <h3 class="h-2">{w.title}</h3>
+            <p class="muted">{w.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ MSP / VMS ============ -->
+  <section class="section section--dark programs" aria-labelledby="prog-title">
+    <div class="container">
+      <div class="split">
+        <div class="programs__intro">
+          <p class="eyebrow eyebrow--accent" data-reveal="fade">For workforce programs</p>
+          <Split id="prog-title" as="h2" class="display d-4" text="Built to work / *inside* your program." />
+          <p class="lede" data-reveal>For procurement leaders, MSP program managers and VMS administrators: a specialist IT supplier that respects your process, your rules and your reporting.</p>
+          <div class="btn-row" data-reveal>
+            <a class="btn btn--light" href="/partnerships/supplier-capability/" data-magnetic>Supplier capability <Arrow /></a>
+            <a class="btn btn--ghost-light" href="/partnerships/msp-vms/">Our program approach</a>
+          </div>
+        </div>
+        <div>
+          <dl class="programs__list">
+            {programs.map((p, i) => (
+              <div class="programs__row" data-reveal style={`--i:${i}`}>
+                <dt>{p.k}</dt>
+                <dd>{p.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="programs__note small muted" data-reveal>This describes how we intend to operate as a supplier. Swypro does not claim approved supplier status with any program or organization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOR IT PROFESSIONALS ============ -->
+  <section class="section talent" aria-labelledby="talent-title">
+    <div class="container split split--wide-left talent__grid">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">For IT professionals</p>
+        <Split id="talent-title" as="h2" class="display d-5" text="Your next role / should make sense / of your *last one.*" />
+      </div>
+      <div class="talent__side">
+        <p class="lede" data-reveal>We talk with technologists about the work itself: the systems, the team, the trade-offs. Then we only call about roles that fit where you want to go.</p>
+        <ul class="chip-list" data-reveal>
+          {['Contract assignments', 'Permanent roles', 'Contract-to-hire', 'Hybrid in the GTA', 'Remote within Canada', 'Leadership tracks'].map((c) => <li class="chip">{c}</li>)}
+        </ul>
+        <div class="btn-row" data-reveal>
+          <a class="btn" href={mail('Résumé: IT professional', 'Hello Swypro,\n\nI am interested in technology roles. My résumé is attached.\n\nArea of expertise:\nPreferred engagement (contract / permanent):\nLocation and work preference:\n')} data-magnetic>Send your résumé <Arrow /></a>
+          <a class="btn btn--ghost" href="/careers/">How we work with candidates</a>
+        </div>
+        <p class="small muted" data-reveal>Opens your email app, addressed to {site.email}.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section--ivory contact-cta" aria-labelledby="cta-title">
+    <div class="container">
+      <Split id="cta-title" as="h2" class="display d-6 contact-cta__title" text="Let’s talk about / the *role.*" />
+      <div class="contact-cta__paths">
+        <a class="path" href="/contact/?for=employers" data-reveal>
+          <span class="eyebrow eyebrow--plain">Employers</span>
+          <span class="path__title display">Hire technology talent</span>
+          <span class="muted">Tell us about the role, the team and the timeline.</span>
+          <span class="path__go"><Arrow /></span>
+        </a>
+        <a class="path" href="/careers/" data-reveal style="--i:1">
+          <span class="eyebrow eyebrow--plain">IT professionals</span>
+          <span class="path__title display">Find your next role</span>
+          <span class="muted">Share your experience and what you want next.</span>
+          <span class="path__go"><Arrow /></span>
+        </a>
+        <a class="path" href="/partnerships/partner/" data-reveal style="--i:2">
+          <span class="eyebrow eyebrow--plain">Partners</span>
+          <span class="path__title display">Partner with Swypro</span>
+          <span class="muted">MSPs, primes and delivery partners.</span>
+          <span class="path__go"><Arrow /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding-top: clamp(2.5rem, 1rem + 5vw, 6rem); overflow: hidden; --mx: 0; --my: 0; }
+  .hero__grid { display: grid; gap: var(--s-8); align-items: center; }
+  @media (min-width: 1100px) { .hero__grid { grid-template-columns: 7fr 5fr; gap: var(--s-6); } }
+  .hero__title { margin-top: var(--s-5); max-width: 13ch; }
+  .hero__title :global(em) { color: var(--c-indigo); }
+  .hero__kinetic { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.45em; margin-top: var(--s-6); font-size: var(--step-2); font-weight: 480; letter-spacing: -0.015em; }
+  .rotator { position: relative; display: inline-block; color: var(--c-indigo); font-weight: 560; transition: width 600ms var(--ease-out); }
+  .rotator > span { display: inline-block; position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transform: translateY(0.6em); transition: opacity 500ms var(--ease-out), transform 800ms var(--ease-out), filter 600ms; filter: blur(4px); }
+  .rotator > span:global(.is-current) { position: relative; opacity: 1; transform: none; filter: none; }
+  .rotator > span:global(.is-leaving) { opacity: 0; transform: translateY(-0.6em); filter: blur(4px); }
+  :global(html:not(.js)) .rotator > span:first-child, .rotator:not(:has(:global(.is-current))) > span:first-child { position: relative; opacity: 1; transform: none; filter: none; }
+  .hero__lede { margin-top: var(--s-5); }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+
+  .hero__visual { position: relative; aspect-ratio: 1; width: min(100%, 560px); margin-inline: auto; }
+  @media (max-width: 1099px) { .hero__visual { width: min(100%, 480px); } }
+  .orbit { width: 100%; height: 100%; fill: none; stroke: var(--c-line-strong); stroke-width: 1; overflow: visible; }
+  .orbit__layer--1 { transform: translate(calc(var(--mx) * -10px), calc(var(--my) * -10px)); transition: transform 0.2s linear; }
+  .orbit__layer--2 { transform: translate(calc(var(--mx) * 14px), calc(var(--my) * 14px)); }
+  .orbit__core { fill: var(--c-ivory); stroke: var(--c-line); }
+  .orbit__axis { stroke: var(--c-line); stroke-dasharray: 2 6; }
+  .orbit__node { fill: var(--c-obsidian); stroke: none; }
+  .orbit__node--muted { fill: var(--c-graphite); }
+  .orbit__node--accent { fill: var(--c-indigo); }
+  .orbit__spin { transform-origin: 280px 280px; animation: spin 80s linear infinite; }
+  .orbit__spin--rev { animation-duration: 55s; animation-direction: reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero__labels { position: absolute; inset: 0; transform: translate(calc(var(--mx) * 22px), calc(var(--my) * 22px)); }
+  .hero__label { position: absolute; font-size: 0.75rem; font-weight: 520; padding: 0.3rem 0.65rem; background: var(--c-white); border: 1px solid var(--c-line); white-space: nowrap; transform: translate(-50%, -50%); box-shadow: var(--shadow-1); animation: float 9s ease-in-out infinite; animation-delay: calc(var(--k, 0) * -1.2s); }
+  .hero__label--0 { left: 50%; top: 5%; --k: 0; }
+  .hero__label--1 { left: 88%; top: 22%; --k: 1; }
+  .hero__label--2 { left: 95%; top: 52%; --k: 2; }
+  .hero__label--3 { left: 80%; top: 80%; --k: 3; }
+  .hero__label--4 { left: 47%; top: 93%; --k: 4; }
+  .hero__label--5 { left: 15%; top: 79%; --k: 5; }
+  .hero__label--6 { left: 8%; top: 48%; --k: 6; }
+  .hero__label--7 { left: 17%; top: 19%; --k: 7; }
+  @media (max-width: 699px) { .hero__labels { display: none; } .hero__ledger { width: min(80%, 300px); } }
+  @media (max-width: 520px) { .hero__label { font-size: 0.66rem; padding: 0.2rem 0.45rem; } .hero__label--2 { left: 84%; } .hero__label--6 { left: 16%; } }
+  @keyframes float { 50% { margin-top: -6px; } }
+  .hero__ledger { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(62%, 300px); background: var(--c-white); border: 1px solid var(--c-line); padding: 0.4rem 1rem; box-shadow: var(--shadow-2); }
+  .hero__ledger-row { display: grid; gap: 0.1rem; padding: 0.55rem 0; font-size: 0.8rem; }
+  .hero__ledger-row + .hero__ledger-row { border-top: 1px solid var(--c-line); }
+  .hero__ledger-row span:first-child { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-muted); font-weight: 600; }
+  .hero__ledger-row span:last-child { font-weight: 520; }
+
+  .ticker { margin-top: clamp(3rem, 2rem + 4vw, 6rem); border-block: 1px solid var(--c-line); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .ticker__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+  .ticker:hover .ticker__track { animation-play-state: paused; }
+  .ticker__set { display: flex; }
+  .ticker__set span { padding: 1.1rem 1.6rem; font-family: var(--font-display); font-size: 1.5rem; color: var(--c-muted); white-space: nowrap; }
+  .ticker__set span::after { content: '·'; margin-left: 3.2rem; color: var(--c-line-strong); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- Statement ---------- */
+  .statement__text { font-size: var(--step-4); line-height: 1.12; max-width: 24ch; margin-top: var(--s-6); letter-spacing: -0.015em; }
+  .statement__text .hw { transition: color 500ms var(--ease-out); }
+  :global(.js) .statement__text .hw { color: #84828a; }
+  :global(.js) .statement__text .hw:global(.on) { color: var(--c-ink); }
+
+  /* ---------- Shared section head ---------- */
+  .section-head { display: grid; gap: var(--s-5); margin-bottom: var(--s-8); align-items: end; }
+  @media (min-width: 900px) { .section-head { grid-template-columns: 7fr 5fr; gap: var(--s-9); } }
+  .section-head :global(em) { color: var(--c-indigo); }
+  .section--dark .section-head :global(em), .programs :global(em) { color: var(--c-lavender-ink); }
+
+  /* ---------- Expertise explorer ---------- */
+  .explorer { display: grid; gap: var(--s-6); }
+  @media (min-width: 960px) { .explorer { grid-template-columns: 5fr 7fr; gap: var(--s-9); } }
+  .explorer__list { border-top: 1px solid var(--c-line); display: grid; }
+  .explorer__tab { display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; gap: var(--s-3); padding: 1.05rem 0; border-bottom: 1px solid var(--c-line); text-align: left; position: relative; color: var(--c-muted); transition: color 300ms var(--ease-out), padding 400ms var(--ease-out); }
+  .explorer__tab::before { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--c-ink); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out); }
+  .explorer__name { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.1; }
+  .explorer__tab :global(.arrow) { opacity: 0; transform: translateX(-8px); transition: all 400ms var(--ease-out); }
+  .explorer__tab[aria-selected='true'], .explorer__tab:hover { color: var(--c-ink); }
+  .explorer__tab[aria-selected='true'] { padding-left: 0.5rem; }
+  .explorer__tab[aria-selected='true']::before { transform: scaleX(1); }
+  .explorer__tab[aria-selected='true'] :global(.arrow) { opacity: 1; transform: none; color: var(--c-indigo); }
+  .explorer__panel { display: grid; gap: var(--s-5); align-content: start; }
+  .explorer__panel + .explorer__panel { margin-top: var(--s-8); }
+  :global(.js) .explorer__panel + .explorer__panel { margin-top: 0; }
+  :global(.js) .explorer__panel.is-active { animation: panelIn 700ms var(--ease-out); }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(12px); } }
+  .explorer__art { color: var(--c-indigo); width: 150px; height: 150px; }
+  @media (max-width: 959px) { .explorer__art { width: 96px; height: 96px; } }
+  .explorer__panel h3 { max-width: 20ch; }
+  .explorer__cols { display: grid; gap: var(--s-5); padding-block: var(--s-5); border-block: 1px solid var(--c-line); }
+  @media (min-width: 700px) { .explorer__cols { grid-template-columns: 1fr 1.3fr; gap: var(--s-6); } }
+  .explorer__h { font-size: var(--step--2); text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-muted); font-weight: 600; margin-bottom: var(--s-3); }
+  .explorer__roles { display: grid; gap: 0.4rem; font-size: 0.95rem; }
+
+  /* ---------- Solutions ledger ---------- */
+  .sol-row { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s-3) var(--s-5); align-items: baseline; padding: var(--s-6) 0; text-decoration: none; position: relative; }
+  @media (min-width: 900px) { .sol-row { grid-template-columns: 4rem 5fr 6fr 3rem; padding: var(--s-7) 0; } }
+  .sol-row::before { content: ''; position: absolute; inset: 0 calc(var(--gutter) * -1); background: var(--c-ivory); transform: scaleY(0); transform-origin: bottom; transition: transform 600ms var(--ease-out); z-index: -1; }
+  .sol-row:hover::before, .sol-row:focus-visible::before { transform: scaleY(1); }
+  .sol-row__name { font-size: var(--step-3); line-height: 1.05; }
+  .sol-row__text { grid-column: 2 / -1; color: var(--c-muted); display: grid; gap: 0.5rem; max-width: 52ch; }
+  @media (min-width: 900px) { .sol-row__text { grid-column: auto; } }
+  .sol-row__best { font-size: var(--step--1); color: var(--c-ink-2); }
+  .sol-row__go { display: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--c-line-strong); border-radius: 50%; transition: background 400ms var(--ease-out), color 400ms, transform 500ms var(--ease-out); }
+  @media (min-width: 900px) { .sol-row__go { display: grid; } }
+  .sol-row:hover .sol-row__go { background: var(--c-indigo); color: var(--c-white); border-color: var(--c-indigo); transform: rotate(-45deg); }
+  .solutions .ledger { isolation: isolate; }
+  :global(.sol-note) { margin-top: var(--s-6); }
+
+  /* ---------- Industries ---------- */
+  .ind-grid { display: grid; gap: var(--s-4); }
+  @media (min-width: 760px) { .ind-grid { grid-template-columns: 1fr 1fr; } }
+  .ind-card { display: grid; background: var(--c-white); text-decoration: none; border: 1px solid var(--c-line); transition: border-color 400ms, transform 700ms var(--ease-out), box-shadow 700ms var(--ease-out); }
+  .ind-card:hover { border-color: var(--c-line-strong); box-shadow: var(--shadow-2); transform: translateY(-4px); }
+  .ind-card__art { color: var(--c-ink); padding: var(--s-6) var(--s-6) 0; border-bottom: 1px solid var(--c-line); background: linear-gradient(var(--c-white), var(--c-white)) padding-box; transition: color 600ms; }
+  .ind-card:hover .ind-card__art { color: var(--c-indigo); }
+  .ind-card__body { display: grid; gap: var(--s-3); padding: var(--s-6); }
+
+  /* ---------- Why ---------- */
+  .why__grid { display: grid; gap: var(--s-8); }
+  @media (min-width: 960px) {
+    .why__grid { grid-template-columns: 5fr 6fr; gap: var(--s-9); }
+    .why__sticky { position: sticky; top: calc(var(--header-h) + 3rem); align-self: start; }
+  }
+  .why__sticky { display: grid; gap: var(--s-5); align-content: start; }
+  .why__sticky :global(em) { color: var(--c-indigo); }
+  .why__list { position: relative; display: grid; gap: var(--s-9); padding-left: var(--s-7); }
+  .why__list::before, .why__list::after { content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem; width: 1px; background: var(--c-line); }
+  .why__list::after { background: var(--c-indigo); transform-origin: top; transform: scaleY(var(--p, 0)); }
+  .why__item { display: grid; gap: var(--s-3); max-width: 52ch; position: relative; }
+  .why__item::before { content: ''; position: absolute; left: calc(var(--s-7) * -1 - 4px); top: 0.45rem; width: 9px; height: 9px; background: var(--c-white); border: 1px solid var(--c-indigo); border-radius: 50%; }
+  .why__n { color: var(--c-indigo); }
+
+  /* ---------- Programs ---------- */
+  .programs__intro { display: grid; gap: var(--s-5); align-content: start; }
+  .programs__list { border-top: 1px solid var(--c-dark-line); }
+  .programs__row { display: grid; gap: var(--s-2); padding: var(--s-5) 0; border-bottom: 1px solid var(--c-dark-line); }
+  @media (min-width: 700px) { .programs__row { grid-template-columns: 2fr 3fr; gap: var(--s-5); } }
+  .programs__row dt { font-weight: 560; }
+  .programs__row dd { color: var(--c-dark-muted); }
+  .programs__note { margin-top: var(--s-5); }
+
+  /* ---------- Talent ---------- */
+  .talent__grid { align-items: end; }
+  .talent__grid :global(em) { color: var(--c-indigo); }
+  .talent__side { display: grid; gap: var(--s-5); }
+
+  /* ---------- Contact CTA ---------- */
+  .contact-cta__title :global(em) { color: var(--c-indigo); }
+  .contact-cta__paths { display: grid; gap: var(--s-4); margin-top: var(--s-8); }
+  @media (min-width: 900px) { .contact-cta__paths { grid-template-columns: repeat(3, 1fr); } }
+  .path { position: relative; display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); padding-bottom: var(--s-9); background: var(--c-white); border: 1px solid var(--c-line); text-decoration: none; overflow: hidden; transition: background 500ms var(--ease-out), color 500ms var(--ease-out); }
+  .path__title { font-size: var(--step-3); line-height: 1.05; }
+  .path__go { position: absolute; right: var(--s-6); bottom: var(--s-6); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--c-line-strong); transition: transform 500ms var(--ease-out), background 400ms, border-color 400ms; }
+  .path:hover { background: var(--c-obsidian); color: var(--c-white); }
+  .path:hover .muted, .path:hover .eyebrow { color: var(--c-dark-muted); }
+  .path:hover .path__go { background: var(--c-lavender); color: var(--c-obsidian); border-color: var(--c-lavender); transform: rotate(-45deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit__spin, .hero__label, .ticker__track { animation: none !important; }
+  }
+</style>
