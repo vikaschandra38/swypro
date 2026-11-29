@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+{site.reviewMode && (
+  <aside class:list={['review-note', cls]} data-review-note>
+    <strong>For founder review</strong>
+    <span><slot /></span>
+  </aside>
+)}

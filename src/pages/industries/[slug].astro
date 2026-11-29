@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import IndustryArt from '../../components/IndustryArt.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Split from '../../components/Split.astro';
+import { industries, type Industry } from '../../data/industries';
+import { getExpertise } from '../../data/expertise';
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { slug: i.slug }, props: { ind: i } }));
+}
+const { ind } = Astro.props as { ind: Industry };
+const others = industries.filter((i) => i.slug !== ind.slug);
+---
+<Base title={`${ind.name} IT Recruitment`} description={`IT recruitment for ${ind.name.toLowerCase()} in Canada. ${ind.short}`}>
+  <PageHero eyebrow={`Industry · ${ind.name}`} title={ind.headline} lede={ind.intro} crumbs={[{ label: 'Industries' }, { label: ind.name }]} tone="ivory">
+    <p class="small muted">A target market for Swypro. This page describes the work we recruit for in this sector; it does not refer to specific clients.</p>
+    <div slot="aside" class="ind-aside"><IndustryArt name={ind.art} /></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="block-head">
+        <Split as="h2" class="display d-4" text="What technology teams / are *working on*" />
+        <p class="lede" data-reveal>The programs that shape hiring demand in this sector, and the skills they draw on.</p>
+      </div>
+      <ul class="tiles" role="list">
+        {ind.themes.map((t, i) => (
+          <li class="tile" data-reveal style={`--i:${i}`}>
+            <span class="mono-num">0{i + 1}</span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">Roles in demand</p>
+        <Split as="h2" class="display d-4" text="Who we *recruit* / for this sector" />
+      </div>
+      <ul class="ticks ind-roles" role="list">
+        {ind.roles.map((r, i) => <li data-reveal style={`--i:${i}`}>{r}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">What we plan for</p>
+        <Split as="h2" class="display d-4" text="Sector *requirements,* / confirmed early" />
+      </div>
+      <div class="stack" style="--flow: var(--s-6)">
+        <ul class="ticks" role="list">
+          {ind.considerations.map((c, i) => <li data-reveal style={`--i:${i}`}>{c}</li>)}
+        </ul>
+        <div data-reveal>
+          <p class="eyebrow eyebrow--plain">Related expertise</p>
+          <div class="related" style="margin-top: var(--s-4)">
+            {ind.expertise.map((s) => getExpertise(s)).filter(Boolean).map((e) => <a href={`/expertise/${e!.slug}/`}>{e!.name} <Arrow /></a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--ivory">
+    <div class="container">
+      <p class="eyebrow" data-reveal="fade">Other industries</p>
+      <ul class="other-ind" role="list">
+        {others.map((o, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <a href={`/industries/${o.slug}/`}>
+              <IndustryArt name={o.art} />
+              <span class="h-1">{o.name} <Arrow /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .ind-aside { color: var(--c-indigo); }
+  @media (max-width: 999px) { .ind-aside { max-width: 360px; } }
+  .ind-roles { font-size: var(--step-1); gap: var(--s-4); align-content: start; }
+  .other-ind { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+  @media (min-width: 760px) { .other-ind { grid-template-columns: repeat(3, 1fr); } }
+  .other-ind a { display: grid; gap: var(--s-4); padding: var(--s-5); background: var(--c-white); border: 1px solid var(--c-line); text-decoration: none; transition: border-color 400ms, color 400ms; }
+  .other-ind a:hover { border-color: var(--c-indigo); color: var(--c-indigo); }
+</style>

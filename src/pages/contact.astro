@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import Split from '../components/Split.astro';
+import Arrow from '../components/Arrow.astro';
+import ReviewNote from '../components/ReviewNote.astro';
+import { site, mail } from '../data/site';
+import { expertise } from '../data/expertise';
+---
+<Base title="Contact" description="Contact Swypro about hiring technology talent, finding your next IT role, or partnering with us. Email info@swypro.com or call +1 647-872-7236.">
+  <section class="contact section">
+    <div class="container contact__grid">
+      <div class="contact__intro">
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">Contact</p>
+        <Split as="h1" class="display d-5" text="Let’s talk about / *the role.*" />
+        <p class="lede" data-reveal style="--i:3">Tell us a little about what you need. We reply personally, usually within one business day.</p>
+        <ReviewNote>Confirm the reply-time commitment before launch.</ReviewNote>
+
+        <dl class="contact__direct" data-reveal style="--i:4">
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} target="_blank" rel="noopener">Message us<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href={site.linkedin} target="_blank" rel="noopener">Swypro Inc.<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+          <div>
+            <dt>Address</dt>
+            <dd><address>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}<br />{site.address.country}</address></dd>
+          </div>
+        </dl>
+        <ReviewNote>The address comes from the current website. Confirm it is suitable to publish as a business address; if it is a residence, show only “Mississauga, Ontario”.</ReviewNote>
+      </div>
+
+      <div class="contact__panel" data-reveal style="--i:2">
+        <form class="composer" id="composer" action={`mailto:${site.email}`} method="post" enctype="text/plain" novalidate>
+          <fieldset class="composer__who">
+            <legend class="composer__label">I am</legend>
+            <div class="seg">
+              <label><input type="radio" name="for" value="employers" checked /><span>Hiring</span></label>
+              <label><input type="radio" name="for" value="professionals" /><span>An IT professional</span></label>
+              <label><input type="radio" name="for" value="partners" /><span>A partner or MSP</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="c-name" class="composer__label">Your name</label>
+            <input id="c-name" name="name" autocomplete="name" required />
+          </div>
+          <div class="field" data-show="employers partners">
+            <label for="c-org" class="composer__label">Organization</label>
+            <input id="c-org" name="organization" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="c-topic" class="composer__label">Area of technology</label>
+            <select id="c-topic" name="topic">
+              <option value="">Select (optional)</option>
+              {expertise.map((e) => <option>{e.name}</option>)}
+              <option>Contract IT Staffing</option>
+              <option>Permanent Recruitment</option>
+              <option>Contract-to-Hire</option>
+              <option>MSP & VMS Partnerships</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-msg" class="composer__label">Message</label>
+            <textarea id="c-msg" name="message" rows="5" required placeholder="The role, team, timeline, or what you are looking for next."></textarea>
+          </div>
+          <p class="composer__hint" data-show="professionals">Please attach your résumé in the email that opens.</p>
+
+          <button class="btn btn--accent composer__submit" type="submit">Open in my email app <Arrow /></button>
+          <p class="composer__note" id="composer-note">
+            This form does not send anything from the website. It prepares an email to {site.email} in your own email app, where you can review it and press send. Nothing is stored here.
+          </p>
+          <p class="composer__error" role="alert" hidden data-error>Please add your name and a short message.</p>
+        </form>
+        <p class="small muted contact__alt">Prefer not to use the form? <a href={mail('Enquiry')}>Email us directly</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#composer');
+  if (form) {
+    const email = form.action.replace(/^mailto:/, '');
+    const params = new URLSearchParams(location.search);
+    const preset = params.get('for');
+    const topic = params.get('topic');
+    if (preset) {
+      const r = form.querySelector<HTMLInputElement>(`input[name="for"][value="${CSS.escape(preset)}"]`);
+      if (r) r.checked = true;
+    }
+    if (topic) {
+      const sel = form.querySelector<HTMLSelectElement>('#c-topic')!;
+      const opt = Array.from(sel.options).find((o) => o.text === topic);
+      if (opt) sel.value = opt.value || opt.text;
+    }
+    const sync = () => {
+      const who = (form.querySelector<HTMLInputElement>('input[name="for"]:checked')?.value) ?? 'employers';
+      form.querySelectorAll<HTMLElement>('[data-show]').forEach((el) => {
+        el.hidden = !el.dataset.show!.split(' ').includes(who);
+      });
+    };
+    form.addEventListener('change', sync);
+    sync();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = String(fd.get('name') ?? '').trim();
+      const msg = String(fd.get('message') ?? '').trim();
+      const err = form.querySelector<HTMLElement>('[data-error]')!;
+      if (!name || !msg) {
+        err.hidden = false;
+        (name ? form.querySelector<HTMLElement>('#c-msg') : form.querySelector<HTMLElement>('#c-name'))?.focus();
+        return;
+      }
+      err.hidden = true;
+      const who = String(fd.get('for'));
+      const label = who === 'professionals' ? 'IT professional' : who === 'partners' ? 'Partnership' : 'Hiring';
+      const t = String(fd.get('topic') ?? '');
+      const org = String(fd.get('organization') ?? '').trim();
+      const subject = `${label} enquiry${t ? `: ${t}` : ''}${org ? ` (${org})` : ''}`;
+      const body = `${msg}\n\n${name}${org ? `\n${org}` : ''}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+</script>
+
+<style>
+  .contact { padding-top: clamp(3rem, 2rem + 4vw, 6rem); }
+  .contact__grid { display: grid; gap: var(--s-8); }
+  @media (min-width: 1000px) { .contact__grid { grid-template-columns: 5fr 6fr; gap: var(--s-9); } }
+  .contact__intro { display: grid; gap: var(--s-5); align-content: start; }
+  .contact__intro :global(em) { color: var(--c-indigo); }
+  .contact__direct { border-top: 1px solid var(--c-line); margin-top: var(--s-4); }
+  .contact__direct > div { display: grid; grid-template-columns: 8rem 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--c-line); }
+  .contact__direct dt { color: var(--c-muted); font-size: var(--step--1); }
+  .contact__direct address { font-style: normal; }
+  .contact__direct a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 300ms var(--ease-out); }
+  .contact__direct a:hover { background-size: 100% 1px; }
+
+  .contact__panel { background: var(--c-ivory); padding: clamp(1.25rem, 0.5rem + 3vw, 3rem); align-self: start; }
+  .composer { display: grid; gap: var(--s-5); }
+  .composer__who { border: 0; padding: 0; }
+  .composer__label { display: block; font-size: var(--step--1); font-weight: 560; margin-bottom: var(--s-2); }
+  .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2px; background: var(--c-line); border: 1px solid var(--c-line); }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg span { display: grid; place-items: center; min-height: 48px; padding: 0.5rem; font-size: var(--step--1); font-weight: 520; background: var(--c-white); text-align: center; transition: background 300ms, color 300ms; }
+  .seg input:checked + span { background: var(--c-obsidian); color: var(--c-white); }
+  .seg input:focus-visible + span { outline: 2px solid var(--c-indigo); outline-offset: -4px; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 0.8rem 0.9rem; background: var(--c-white); border: 1px solid var(--c-line-strong); border-radius: var(--radius); transition: border-color 300ms, box-shadow 300ms; }
+  .field textarea { resize: vertical; min-height: 140px; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--c-indigo); box-shadow: 0 0 0 3px rgba(81, 70, 166, 0.18); }
+  .composer__submit { justify-self: start; }
+  .composer__note { font-size: var(--step--1); color: var(--c-muted); max-width: 56ch; }
+  .composer__hint { font-size: var(--step--1); color: var(--c-indigo); }
+  .composer__error { color: #9b1c1c; font-size: var(--step--1); font-weight: 560; }
+  .contact__alt { margin-top: var(--s-4); }
+</style>

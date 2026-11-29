@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Wordmark from '../../components/Wordmark.astro';
+import ReviewNote from '../../components/ReviewNote.astro';
+import { expertise } from '../../data/expertise';
+import { solutions } from '../../data/solutions';
+import { site } from '../../data/site';
+
+const method = [
+  ['Intake', 'Structured requirement call: scope, must-haves, team context, rate, location, start.'],
+  ['Search', 'Direct sourcing from our network and the market against defined competencies.'],
+  ['Technical screening', 'Structured technical conversation covering systems built, design reasoning and delivery context.'],
+  ['Verification', 'Right to represent, work authorization, availability and references confirmed before submission.'],
+  ['Submission', 'Documented profile with evaluation notes; no duplicates or unauthorized submissions.'],
+  ['Onboarding', 'Background checks, documentation and start logistics coordinated with the client or program.'],
+];
+// Readiness items: status must be confirmed with evidence before publication.
+const readiness = [
+  ['Business registration (federal / Ontario)', 'Confirm'],
+  ['WSIB account and clearance certificate', 'Confirm'],
+  ['Commercial general liability insurance', 'Confirm'],
+  ['Professional liability / errors & omissions insurance', 'Confirm'],
+  ['Cyber liability insurance', 'Confirm'],
+  ['Contractor payroll and employment model', 'Confirm'],
+  ['Background check provider', 'Confirm'],
+  ['Privacy policy and personal information handling (PIPEDA)', 'Draft prepared'],
+  ['Accessibility (AODA) customer service policy', 'Confirm'],
+  ['Supplier diversity certification (if any)', 'Confirm'],
+];
+---
+<Base title="Supplier Capability Statement" description="Swypro supplier capability statement for procurement teams and MSP program managers: technology specializations, methodology, screening process, delivery model and onboarding readiness.">
+  <div class="no-print">
+    <PageHero
+      eyebrow="Partnerships · Supplier capability"
+      title="Supplier capability / *statement*"
+      lede="A one-page summary for procurement teams, MSP program managers and vendor onboarding. Print it or save it as a PDF from the button below."
+      crumbs={[{ label: 'Partnerships' }, { label: 'Supplier capability' }]}
+    >
+      <div class="btn-row">
+        <button class="btn btn--accent" type="button" data-print>Print or save as PDF</button>
+        <a class="btn btn--ghost" href="/contact/?for=partners">Request supplier documents</a>
+      </div>
+    </PageHero>
+  </div>
+
+  <section class="section section--ivory cap-wrap">
+    <div class="container">
+      <div class="no-print" style="margin-bottom: var(--s-6)">
+        <ReviewNote>Every item marked “Confirm” must be verified with documents before this statement is shared externally. Never list licences, insurance, certifications, clients or supplier approvals that cannot be evidenced.</ReviewNote>
+      </div>
+
+      <article class="sheet" aria-label="Swypro supplier capability statement">
+        <header class="sheet__head">
+          <Wordmark size="lg" />
+          <div class="sheet__meta">
+            <p class="sheet__doc">Supplier capability statement</p>
+            <p>{site.legalName} · {site.address.city}, Ontario, Canada</p>
+            <p>{site.email} · {site.phone}</p>
+          </div>
+        </header>
+
+        <section class="sheet__intro">
+          <h2 class="display">Specialized IT recruitment for enterprise technology teams.</h2>
+          <p>Swypro recruits exclusively for information technology roles. We supply contract, permanent and contract-to-hire professionals, with a structured technical evaluation completed before every submission.</p>
+        </section>
+
+        <div class="sheet__grid">
+          <section>
+            <h3>Technology specializations</h3>
+            <ul>{expertise.map((e) => <li>{e.name}</li>)}</ul>
+          </section>
+          <section>
+            <h3>Engagement models</h3>
+            <ul>{solutions.map((s) => <li>{s.name}</li>)}<li>MSP / VMS program supply (intended)</li></ul>
+          </section>
+          <section>
+            <h3>Target sectors</h3>
+            <ul><li>Banking & financial services</li><li>Insurance</li><li>Government & public sector</li><li>Technology</li></ul>
+          </section>
+          <section>
+            <h3>Geographic coverage</h3>
+            <p>Canada, with a primary focus on Ontario and the Greater Toronto Area. Remote and hybrid roles across Canada.</p>
+            <p class="sheet__flag">Coverage to be confirmed by Swypro.</p>
+          </section>
+        </div>
+
+        <section class="sheet__section">
+          <h3>Recruitment methodology & technical screening</h3>
+          <ol class="sheet__method">
+            {method.map(([t, d], i) => <li><span class="n">0{i + 1}</span><strong>{t}</strong><span>{d}</span></li>)}
+          </ol>
+        </section>
+
+        <section class="sheet__section">
+          <h3>Intended delivery model</h3>
+          <p>Single accountable contact per client or program; documented submissions; regular status updates; check-ins with contractors through each assignment; reporting in the client’s or program’s required format.</p>
+        </section>
+
+        <section class="sheet__section">
+          <h3>Supplier onboarding readiness</h3>
+          <table class="sheet__table">
+            <thead><tr><th scope="col">Item</th><th scope="col">Status</th></tr></thead>
+            <tbody>{readiness.map(([k, v]) => <tr><td>{k}</td><td class:list={{ 'is-confirm': v === 'Confirm' }}>{v}</td></tr>)}</tbody>
+          </table>
+        </section>
+
+        <footer class="sheet__foot">
+          <p>Swypro does not currently claim approved or preferred supplier status with any organization, MSP or VMS program. Client references are available on request where clients have agreed.</p>
+          <p>Contact: {site.email} · {site.phone} · swypro.com</p>
+        </footer>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cap-wrap { padding-top: var(--s-8); }
+  .sheet { background: var(--c-white); max-width: 900px; margin-inline: auto; padding: clamp(1.5rem, 1rem + 3vw, 3.5rem); box-shadow: var(--shadow-2); border: 1px solid var(--c-line); font-size: 0.92rem; line-height: 1.55; }
+  .sheet__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-5); align-items: flex-end; padding-bottom: var(--s-5); border-bottom: 2px solid var(--c-ink); }
+  .sheet__meta { text-align: right; color: var(--c-muted); font-size: 0.82rem; }
+  .sheet__doc { text-transform: uppercase; letter-spacing: 0.12em; font-weight: 650; color: var(--c-indigo); font-size: 0.72rem; }
+  .sheet__intro { padding-block: var(--s-6); border-bottom: 1px solid var(--c-line); display: grid; gap: var(--s-3); }
+  .sheet__intro h2 { font-size: 2rem; line-height: 1.1; max-width: 26ch; }
+  .sheet__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s-5); padding-block: var(--s-6); border-bottom: 1px solid var(--c-line); }
+  .sheet h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 650; margin-bottom: var(--s-3); }
+  .sheet ul { padding-left: 1em; display: grid; gap: 0.15rem; }
+  .sheet__flag { color: var(--c-indigo); font-size: 0.78rem; margin-top: 0.4rem; }
+  .sheet__section { padding-block: var(--s-6); border-bottom: 1px solid var(--c-line); }
+  .sheet__method { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+  .sheet__method li { display: grid; grid-template-columns: 2rem 9rem 1fr; gap: var(--s-3); }
+  @media (max-width: 600px) { .sheet__method li { grid-template-columns: 2rem 1fr; } .sheet__method li > span:last-child { grid-column: 2; } }
+  .sheet__method .n { color: var(--c-indigo); font-variant-numeric: tabular-nums; }
+  .sheet__table { width: 100%; border-collapse: collapse; }
+  .sheet__table th, .sheet__table td { text-align: left; padding: 0.45rem 0; border-bottom: 1px solid var(--c-line); }
+  .sheet__table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--c-muted); }
+  .sheet__table td:last-child { text-align: right; white-space: nowrap; }
+  .is-confirm { color: var(--c-indigo); font-weight: 600; }
+  .sheet__foot { padding-top: var(--s-5); color: var(--c-muted); font-size: 0.8rem; display: grid; gap: var(--s-2); }
+
+  @media print {
+    @page { size: letter; margin: 14mm; }
+    .cap-wrap { padding: 0 !important; background: #fff !important; }
+    .cap-wrap .container { padding: 0; max-width: none; }
+    .sheet { box-shadow: none; border: 0; padding: 0; max-width: none; font-size: 9.5pt; }
+    .sheet__section, .sheet__grid { break-inside: avoid; }
+    .sheet * { color: #000 !important; }
+    .sheet__doc, .is-confirm, .sheet__method .n { color: #3f3589 !important; }
+    :global(.wordmark__dot) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>

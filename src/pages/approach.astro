@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+const stages = [
+  { title: 'Understand the requirement', text: 'We start with a structured intake. Beyond skills, we ask about the team, the systems, the stakeholders and what success looks like at three and twelve months.', points: ['Must-have versus valued skills', 'Team, architecture and delivery context', 'Engagement model, rate or salary, start date'] },
+  { title: 'Identify specialized talent', text: 'We search against competencies and domain experience. Our network, direct outreach and the market each play a part.', points: ['Competency-based search criteria', 'Direct approach to passive candidates', 'Early check on availability and location'] },
+  { title: 'Technical evaluation', text: 'Every candidate we submit has had a structured technical conversation with us, and an experience check against the requirement.', points: ['Systems built and decisions made', 'Depth and recency of key skills', 'Communication and working style'] },
+  { title: 'Curated shortlist', text: 'You receive a small number of profiles, each with written evaluation notes and a clear rationale. Quality over volume.', points: ['Evaluation notes for each candidate', 'Right to represent confirmed', 'Honest view of gaps and risks'] },
+  { title: 'Talent delivery', text: 'We coordinate interviews, offers, checks and onboarding, and we stay in contact through the first weeks and the assignment.', points: ['Interview and feedback coordination', 'Offer, checks and documentation', 'Check-ins after day one'] },
+];
+const principles = [
+  ['Specialization over breadth', 'We only recruit for technology. It is how we stay good at it.'],
+  ['Evidence over keywords', 'A résumé is a starting point. We look for proof of the work.'],
+  ['Consent, always', 'We never submit a candidate without their explicit permission.'],
+  ['Candour', 'If a requirement is unrealistic, we say so early and suggest options.'],
+];
+---
+<Base title="Our Approach" description="How Swypro recruits technology professionals: structured intake, specialized search, technical evaluation, curated shortlists and coordinated onboarding.">
+  <PageHero
+    eyebrow="Our approach"
+    title="Five stages. / Every search. / *No shortcuts.*"
+    lede="A consistent, transparent process gives hiring managers confidence and candidates a fair hearing. This is how every Swypro search runs."
+    crumbs={[{ label: 'Our approach' }]}
+  >
+    <a class="link-arrow" href="/#talent-journey">See it as an interactive demonstration <Arrow /></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container approach">
+      <div class="approach__aside">
+        <p class="eyebrow eyebrow--accent">The Swypro Talent Journey</p>
+        <p class="display d-3">From requirement to first day.</p>
+        <ol class="approach__mini" role="list">
+          {stages.map((s, i) => <li><a href={`#stage-${i + 1}`}><span class="mono-num">0{i + 1}</span>{s.title}</a></li>)}
+        </ol>
+      </div>
+      <ol class="approach__stages" role="list" data-progress>
+        {stages.map((s, i) => (
+          <li id={`stage-${i + 1}`} class="approach__stage" data-reveal>
+            <span class="approach__n display">0{i + 1}</span>
+            <h2 class="display d-3">{s.title}</h2>
+            <p class="lede">{s.text}</p>
+            <ul class="ticks" role="list">{s.points.map((p) => <li>{p}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="block-head">
+        <Split as="h2" class="display d-4" text="The principles / *behind* the process" />
+        <p class="lede" data-reveal>Process is only as good as the judgement behind it. These are the rules we hold ourselves to.</p>
+      </div>
+      <dl class="facts">
+        {principles.map(([k, v], i) => <div data-reveal style={`--i:${i}`}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .approach { display: grid; gap: var(--s-8); }
+  @media (min-width: 1000px) {
+    .approach { grid-template-columns: 4fr 7fr; gap: var(--s-9); }
+    .approach__aside { position: sticky; top: calc(var(--header-h) + 2.5rem); align-self: start; }
+  }
+  .approach__aside { display: grid; gap: var(--s-4); }
+  .approach__mini { display: grid; border-top: 1px solid var(--c-line); margin-top: var(--s-4); }
+  .approach__mini a { display: flex; gap: var(--s-4); padding: 0.75rem 0; border-bottom: 1px solid var(--c-line); text-decoration: none; font-size: 0.95rem; }
+  .approach__mini a:hover { color: var(--c-indigo); }
+  .approach__stages { position: relative; display: grid; gap: var(--s-10); padding-left: var(--s-7); }
+  .approach__stages::before, .approach__stages::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--c-line); }
+  .approach__stages::after { background: var(--c-indigo); transform-origin: top; transform: scaleY(var(--p, 0)); }
+  .approach__stage { display: grid; gap: var(--s-5); max-width: 60ch; scroll-margin-top: calc(var(--header-h) + 2rem); }
+  .approach__n { font-size: var(--step-5); line-height: 1; color: var(--c-indigo); }
+</style>

@@ -1,0 +1,22 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { site } from '../../data/site';
+---
+<Legal title="Terms of Use" description="Draft terms of use for the Swypro website." updated="December 2026">
+  <p>These terms govern your use of swypro.com (the “site”), operated by {site.legalName}. By using the site you agree to them.</p>
+  <h2>Information on this site</h2>
+  <p>Content on this site is provided for general information about Swypro’s services. It is not an offer of employment or a binding commercial proposal. Engagements with Swypro are governed by separate written agreements.</p>
+  <h2>Illustrative content</h2>
+  <p>Some content, including the Swypro Talent Journey demonstration, uses fictional candidates, requirements and data to illustrate our process. It does not describe real people, clients or results, and it does not represent a software product.</p>
+  <h2>Intellectual property</h2>
+  <p>The Swypro name, wordmark, text, illustrations and design of this site belong to Swypro or its licensors. You may not reuse them without permission, except for personal, non-commercial reference.</p>
+  <h2>Links</h2>
+  <p>The site links to third-party services such as LinkedIn and WhatsApp. We are not responsible for their content or privacy practices.</p>
+  <h2>Limitation of liability</h2>
+  <p>The site is provided “as is”. To the extent permitted by law, Swypro is not liable for losses arising from use of the site.</p>
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the Province of Ontario and the federal laws of Canada applicable there.</p>
+  <h2>Contact</h2>
+  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <p><em>To confirm before publication: review by legal counsel.</em></p>
+</Legal>

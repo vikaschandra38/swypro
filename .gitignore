@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+tests/screenshots/
+.DS_Store
+tests/lighthouse/

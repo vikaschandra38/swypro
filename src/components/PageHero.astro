@@ -1,0 +1,39 @@
+---
+import Split from './Split.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  crumbs?: { label: string; href?: string }[];
+  tone?: 'white' | 'ivory' | 'dark';
+  index?: string;
+}
+const { eyebrow, title, lede, crumbs, tone = 'white', index } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<section class:list={['page-hero', { 'section--ivory': tone === 'ivory', 'section--dark': tone === 'dark' }]}>
+  <div class="container">
+    {crumbs && <div class="page-hero__crumbs" data-reveal="fade"><Breadcrumbs items={crumbs} /></div>}
+    <div class:list={['page-hero__grid', { 'has-aside': hasAside }]}>
+      <div class="page-hero__main">
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">{index && <span class="mono-num">{index}</span>}{eyebrow}</p>
+        <Split as="h1" class="display d-5 page-hero__title" text={title} />
+        {lede && <p class="lede page-hero__lede" data-reveal style="--i:3">{lede}</p>}
+        <div class="page-hero__extra" data-reveal style="--i:4"><slot /></div>
+      </div>
+      {hasAside && <div class="page-hero__aside" data-reveal style="--i:5"><slot name="aside" /></div>}
+    </div>
+  </div>
+</section>
+<style>
+  .page-hero { padding-block: clamp(3rem, 2rem + 5vw, 7rem) clamp(3.5rem, 2rem + 6vw, 8rem); border-bottom: 1px solid var(--c-line); }
+  .page-hero__crumbs { margin-bottom: var(--s-7); }
+  .page-hero__grid { display: grid; gap: var(--s-7); }
+  @media (min-width: 1000px) { .page-hero__grid.has-aside { grid-template-columns: 7fr 4fr; align-items: end; gap: var(--s-9); } }
+  .page-hero__title { margin-top: var(--s-5); max-width: 17ch; }
+  .page-hero__lede { margin-top: var(--s-6); }
+  .page-hero__extra:empty { display: none; }
+  .page-hero__extra { margin-top: var(--s-6); }
+  .page-hero .eyebrow .mono-num { color: inherit; }
+</style>

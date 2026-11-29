@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Split from '../../components/Split.astro';
+import ReviewNote from '../../components/ReviewNote.astro';
+import { mail } from '../../data/site';
+const audiences = [
+  { title: 'Procurement leaders', text: 'A specialist IT supplier with a narrow focus, documented process and straightforward commercial terms.' },
+  { title: 'MSP program managers', text: 'Submissions that respect your rules: right to represent, rate guidance, duplicate checks and response windows.' },
+  { title: 'VMS administrators', text: 'Clean, complete candidate records and timely status updates inside your platform.' },
+  { title: 'Hiring managers in programs', text: 'Fewer, better-qualified profiles, each with evaluation notes you can read in minutes.' },
+];
+const flow = [
+  { title: 'Requisition received', text: 'We review the requisition and confirm quickly whether we can supply qualified candidates.' },
+  { title: 'Calibration', text: 'Where the program allows, we clarify must-haves, rate and logistics with the program office.' },
+  { title: 'Search and evaluation', text: 'Candidates are assessed against the requirement and their right to represent is confirmed in writing.' },
+  { title: 'Submission', text: 'Complete submissions within the program window, with no duplicates and no unauthorized profiles.' },
+  { title: 'Onboarding & compliance', text: 'Checks, documentation and start logistics coordinated to the program’s requirements.' },
+];
+---
+<Base title="MSP & VMS Partnerships" description="How Swypro intends to work as a specialist IT supplier inside managed service provider (MSP) and vendor management system (VMS) programs.">
+  <PageHero
+    eyebrow="Partnerships · MSP & VMS"
+    title="A specialist IT supplier, / built for *program discipline.*"
+    lede="For workforce programs that need dependable technology supply: we focus on fewer, better submissions and on following your program rules precisely."
+    crumbs={[{ label: 'Partnerships' }, { label: 'MSP & VMS' }]}
+    tone="dark"
+  >
+    <div class="btn-row">
+      <a class="btn btn--light" href="/partnerships/supplier-capability/" data-magnetic>Supplier capability statement <Arrow /></a>
+      <a class="btn btn--ghost-light" href={mail('Supplier enquiry: MSP / VMS program')}>Contact our supplier team</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <ReviewNote>Swypro must not claim approved, preferred or tiered supplier status with any MSP, VMS or end client (for example any program run on platforms such as SAP Fieldglass, Beeline or Flextrack) without documented authorization. This page describes intended capability only.</ReviewNote>
+      <div class="block-head" style="margin-top: var(--s-7)">
+        <Split as="h2" class="display d-4" text="Who this page / is *for*" />
+        <p class="lede" data-reveal>Each role in a workforce program needs something slightly different from a supplier. Here is what we aim to give each of them.</p>
+      </div>
+      <ul class="tiles" role="list">
+        {audiences.map((a, i) => (
+          <li class="tile" data-reveal style={`--i:${i}`}>
+            <span class="mono-num">0{i + 1}</span>
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="block-head">
+        <Split as="h2" class="display d-4" text="From requisition / to *start date*" />
+        <p class="lede" data-reveal>Our intended supplier workflow. We adapt it to each program’s rules and tools.</p>
+      </div>
+      <ol class="steps" role="list" data-progress>
+        {flow.map((f, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <span class="mono-num">0{i + 1}</span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">Our commitments</p>
+        <Split as="h2" class="display d-4" text="What a program / can *hold us to*" />
+      </div>
+      <dl class="facts">
+        <div data-reveal><dt>Right to represent</dt><dd>Written candidate consent before every submission. No duplicate or speculative profiles.</dd></div>
+        <div data-reveal><dt>Rate transparency</dt><dd>Submissions within the program’s rate guidance, with any exceptions flagged rather than hidden.</dd></div>
+        <div data-reveal><dt>Specialization</dt><dd>We only respond to technology requisitions where we can supply qualified people.</dd></div>
+        <div data-reveal><dt>Responsiveness</dt><dd>Prompt acknowledgement of requisitions and status updates inside the VMS.</dd></div>
+        <div data-reveal><dt>Accountability</dt><dd>One named contact for the program office, with escalation to Swypro leadership.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand title="Add a *specialist* IT supplier to your program." text="We are happy to complete supplier questionnaires and share our capability statement." primary={{ label: 'Contact our supplier team', href: '/contact/?for=partners' }} secondary={{ label: 'Capability statement', href: '/partnerships/supplier-capability/' }} />
+</Base>

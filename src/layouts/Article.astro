@@ -1,0 +1,40 @@
+---
+import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Split from '../components/Split.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ReviewNote from '../components/ReviewNote.astro';
+const { frontmatter } = Astro.props as { frontmatter: { title: string; description: string; kicker: string; date: string; read: string } };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: frontmatter.title,
+  description: frontmatter.description,
+  datePublished: frontmatter.date,
+  publisher: { '@id': 'https://swypro.com/#organization' },
+};
+---
+<Base title={frontmatter.title} description={frontmatter.description} schema={[schema]}>
+  <article>
+    <header class="article-head">
+      <div class="container container--narrow">
+        <div data-reveal="fade"><Breadcrumbs items={[{ label: 'Insights', href: '/insights/' }, { label: frontmatter.kicker }]} /></div>
+        <p class="eyebrow eyebrow--accent" style="margin-top: var(--s-7)" data-reveal="fade">{frontmatter.kicker} · {frontmatter.read}</p>
+        <Split as="h1" class="display d-5 article-title" text={frontmatter.title} />
+        <p class="lede" data-reveal style="--i:4">{frontmatter.description}</p>
+      </div>
+    </header>
+    <div class="section section--tight">
+      <div class="container container--narrow">
+        <ReviewNote>Draft article written for launch. Review, edit in Swypro’s own voice and set the publication date before publishing.</ReviewNote>
+        <div class="prose article-body" style="margin-top: var(--s-6)"><slot /></div>
+      </div>
+    </div>
+  </article>
+  <CtaBand />
+</Base>
+<style>
+  .article-head { padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--s-7); border-bottom: 1px solid var(--c-line); }
+  .article-title { margin-block: var(--s-5); }
+  .article-body { font-size: 1.075rem; line-height: 1.75; }
+</style>

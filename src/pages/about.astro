@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ReviewNote from '../components/ReviewNote.astro';
+const values = [
+  { word: 'Knowledge', text: 'We learn the technology and the business context behind every role, so our questions are the right ones.' },
+  { word: 'Talent', text: 'We respect the people we represent: their time, their privacy and their ambitions.' },
+  { word: 'Mindset', text: 'We are candid about what is possible, and we would rather say no than send the wrong person.' },
+];
+---
+<Base title="About Swypro" description="Swypro is a Canadian IT recruitment firm focused exclusively on technology talent for enterprise teams.">
+  <PageHero
+    eyebrow="About Swypro"
+    title="A recruitment firm that / *only* does technology."
+    lede="Swypro connects enterprise technology teams with the specialists they need: engineers, architects, data and security professionals, and technology leaders. We are based in Mississauga, Ontario, and we work across Canada."
+    crumbs={[{ label: 'About' }]}
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div><p class="eyebrow eyebrow--accent" data-reveal="fade">Why we exist</p></div>
+      <div class="stack" style="--flow: var(--s-6)">
+        <p class="pull" data-reveal>Technology hiring fails when the recruiter cannot tell a strong engineer from a strong résumé. <em>We built Swypro to close that gap.</em></p>
+        <p class="lede" data-reveal>We identify, connect and partner with technology professionals and the organizations that need them. Our focus on information technology is deliberate: it lets us understand the work, evaluate candidates properly and give honest advice to both sides.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="block-head">
+        <Split as="h2" class="display d-4" text="What we *believe*" />
+        <p class="lede" data-reveal>Three words have guided Swypro since the beginning.</p>
+      </div>
+      <ol class="values" role="list">
+        {values.map((v, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <span class="mono-num">0{i + 1}</span>
+            <p class="display values__word">{v.word}</p>
+            <p class="muted">{v.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal="fade">What we do</p>
+        <Split as="h2" class="display d-4" text="Identify. Connect. / *Partner.*" />
+      </div>
+      <dl class="facts">
+        <div data-reveal><dt>Identify</dt><dd>We find technology professionals with the skills, experience and judgement a role actually needs, including people who are not actively looking.</dd></div>
+        <div data-reveal><dt>Connect</dt><dd>We introduce a small number of well-evaluated candidates, with clear notes on why each one fits.</dd></div>
+        <div data-reveal><dt>Partner</dt><dd>We stay involved through onboarding and the assignment, because a placement is the start of the relationship, not the end.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--tight section--ivory">
+    <div class="container">
+      <ReviewNote>Add verifiable company facts before launch: founding year, founders’ backgrounds, team size and any registrations. Do not add figures (placements, clients, revenue) without evidence.</ReviewNote>
+      <div class="related" style="margin-top: var(--s-6)">
+        <a href="/approach/">Our approach <Arrow /></a>
+        <a href="/leadership/">Leadership <Arrow /></a>
+        <a href="/careers/">Careers <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .values { display: grid; gap: var(--s-6); border-top: 1px solid var(--c-dark-line); padding-top: var(--s-6); }
+  @media (min-width: 900px) { .values { grid-template-columns: repeat(3, 1fr); } }
+  .values li { display: grid; gap: var(--s-3); }
+  .values__word { font-size: var(--step-5); line-height: 1; }
+  .values li:nth-child(2) .values__word { font-style: italic; color: var(--c-lavender-ink); }
+</style>

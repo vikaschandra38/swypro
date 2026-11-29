@@ -1,0 +1,25 @@
+---
+/**
+ * Kinetic headline. Words wrapped in masks and revealed in sequence.
+ * Use *word* or *several words* for italic emphasis and " / " for a line break.
+ */
+interface Props { text: string; as?: 'h1' | 'h2' | 'h3' | 'p' | 'span'; class?: string; delay?: number; id?: string }
+const { text, as: Tag = 'h2', class: cls = '', delay = 0, id } = Astro.props;
+type Tok = { word: string; em: boolean; br: boolean };
+const toks: Tok[] = [];
+let inEm = false;
+for (const raw of text.split(/\s+/)) {
+  if (raw === '/') { toks.push({ word: '', em: false, br: true }); continue; }
+  let w = raw;
+  let em = inEm;
+  if (w.startsWith('*')) { em = true; inEm = true; w = w.slice(1); }
+  if (w.endsWith('*')) { inEm = false; w = w.slice(0, -1); }
+  toks.push({ word: w, em, br: false });
+}
+let n = 0;
+---
+<Tag id={id} class:list={['kinetic', cls]} style={delay ? `--delay:${delay}ms` : undefined}>
+  {toks.map((t, idx) => t.br ? <br /> : (
+    <Fragment><span class="w"><span style={`--i:${n++}`}>{t.em ? <em>{t.word}</em> : t.word}</span></span>{idx < toks.length - 1 && !toks[idx + 1]?.br ? ' ' : ''}</Fragment>
+  ))}
+</Tag>

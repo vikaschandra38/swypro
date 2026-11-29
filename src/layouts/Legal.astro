@@ -1,0 +1,19 @@
+---
+import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+interface Props { title: string; description: string; updated: string }
+const { title, description, updated } = Astro.props;
+---
+<Base title={`${title} (Draft)`} description={description} noindex>
+  <div class="draft-banner">
+    <div class="container"><strong>Draft</strong>This document is a draft prepared for review by Swypro and its legal adviser. It is not yet in effect.</div>
+  </div>
+  <section class="section section--tight">
+    <div class="container container--narrow">
+      <Breadcrumbs items={[{ label: 'Legal' }, { label: title }]} />
+      <h1 class="display d-5" style="margin-top: var(--s-7)">{title}</h1>
+      <p class="muted small" style="margin-top: var(--s-4)">Draft version · last edited {updated}</p>
+      <div class="prose" style="margin-top: var(--s-7)"><slot /></div>
+    </div>
+  </section>
+</Base>
