@@ -23,7 +23,15 @@ export const site = {
     country: 'Canada',
   },
   /** While true, "For founder review" notes render on the site. Set to false before launch. */
-  reviewMode: true,
+  reviewMode: false,
+  /**
+   * Form delivery: FormSubmit (free) relays submissions to info@swypro.com.
+   * This endpoint was already in use on the legacy site.
+   */
+  form: {
+    ajax: 'https://formsubmit.co/ajax/8205485e31d736b526edde8e2314aa53',
+    post: 'https://formsubmit.co/8205485e31d736b526edde8e2314aa53',
+  },
 } as const;
 
 export const mail = (subject: string, body = '') =>
@@ -137,7 +145,7 @@ export const nav: NavItem[] = [
         links: [
           { label: 'About Swypro', href: '/about/' },
           { label: 'Our Approach', href: '/approach/' },
-          { label: 'Leadership', href: '/leadership/' },
+          { label: 'Careers', href: '/careers/' },
         ],
       },
       {
@@ -178,7 +186,6 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: 'About', href: '/about/' },
       { label: 'Our Approach', href: '/approach/' },
-      { label: 'Leadership', href: '/leadership/' },
       { label: 'Careers', href: '/careers/' },
       { label: 'Insights', href: '/insights/' },
       { label: 'FAQ', href: '/faq/' },

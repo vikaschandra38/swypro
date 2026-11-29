@@ -5,7 +5,7 @@ import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Split from '../../components/Split.astro';
 import ReviewNote from '../../components/ReviewNote.astro';
-import { mail } from '../../data/site';
+
 const audiences = [
   { title: 'Procurement leaders', text: 'A specialist IT supplier with a narrow focus, documented process and straightforward commercial terms.' },
   { title: 'MSP program managers', text: 'Submissions that respect your rules: right to represent, rate guidance, duplicate checks and response windows.' },
@@ -30,7 +30,7 @@ const flow = [
   >
     <div class="btn-row">
       <a class="btn btn--light" href="/partnerships/supplier-capability/" data-magnetic>Supplier capability statement <Arrow /></a>
-      <a class="btn btn--ghost-light" href={mail('Supplier enquiry: MSP / VMS program')}>Contact our supplier team</a>
+      <a class="btn btn--ghost-light" href="/contact/?for=partners&topic=MSP%20%26%20VMS%20Partnerships#form">Contact our supplier team</a>
     </div>
   </PageHero>
 
@@ -87,5 +87,5 @@ const flow = [
     </div>
   </section>
 
-  <CtaBand title="Add a *specialist* IT supplier to your program." text="We are happy to complete supplier questionnaires and share our capability statement." primary={{ label: 'Contact our supplier team', href: '/contact/?for=partners' }} secondary={{ label: 'Capability statement', href: '/partnerships/supplier-capability/' }} />
+  <CtaBand title="Add a *specialist* IT supplier to your program." text="We are happy to complete supplier questionnaires and share our capability statement." primary={{ label: 'Contact our supplier team', href: '/contact/?for=partners#form' }} secondary={{ label: 'Capability statement', href: '/partnerships/supplier-capability/' }} />
 </Base>

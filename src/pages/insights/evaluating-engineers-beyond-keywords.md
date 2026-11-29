@@ -3,7 +3,7 @@ layout: ../../layouts/Article.astro
 title: "Evaluating engineers beyond keywords"
 description: "What a structured technical conversation reveals that a résumé cannot, and why we do one before every submission."
 kicker: "Our approach"
-date: "2026-12-01"
+date: "2026-11-29"
 read: "4 min read"
 ---
 

@@ -4,16 +4,16 @@ import PageHero from '../components/PageHero.astro';
 import Split from '../components/Split.astro';
 import Arrow from '../components/Arrow.astro';
 import CtaBand from '../components/CtaBand.astro';
-import ReviewNote from '../components/ReviewNote.astro';
+
 import { expertise } from '../data/expertise';
-import { site, mail } from '../data/site';
+import { site } from '../data/site';
 const promises = [
   ['We talk about the work', 'Expect questions about systems you built and decisions you made, not a keyword checklist.'],
   ['We ask before we submit', 'Your profile never goes to an employer without your explicit permission for that specific role.'],
   ['We tell you what we know', 'Rate or salary range, location, team and interview steps, shared upfront where we have them.'],
   ['We follow up', 'Win or lose, you hear back. If a role is not right, we tell you why.'],
 ];
-const resumeHref = mail('Résumé: IT professional', 'Hello Swypro,\n\nMy résumé is attached.\n\nArea of expertise:\nYears of experience:\nPreferred engagement (contract / permanent / either):\nLocation and work preference:\nAvailability:\n');
+const resumeHref = '/contact/?for=professionals#form';
 ---
 <Base title="Careers for IT Professionals" description="Swypro works with software, cloud, data, security and infrastructure professionals across Canada on contract and permanent technology roles.">
   <PageHero
@@ -26,7 +26,6 @@ const resumeHref = mail('Résumé: IT professional', 'Hello Swypro,\n\nMy résum
       <a class="btn btn--accent" href={resumeHref} data-magnetic>Send your résumé <Arrow /></a>
       <a class="btn btn--ghost" href={site.linkedin} target="_blank" rel="noopener">Follow us on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
-    <p class="small muted" style="margin-top: var(--s-3)">Opens your email app, addressed to {site.email}.</p>
   </PageHero>
 
   <section class="section">
@@ -70,12 +69,12 @@ const resumeHref = mail('Résumé: IT professional', 'Hello Swypro,\n\nMy résum
         <Split as="h2" class="display d-4" text="Open roles" />
       </div>
       <div class="stack" style="--flow: var(--s-5)">
-        <div class="placeholder" data-reveal>
-          <span class="placeholder__tag">Job listings · to be decided</span>
-          <p>Current roles are not listed on this site yet. Send us your résumé and we will contact you when a role matches your experience.</p>
+        <p class="lede" data-reveal>Many of the roles we work on are filled before they are ever advertised. The best way to hear about them is to send us your résumé once. We will contact you when a role matches your experience and what you want next.</p>
+        <p class="muted" data-reveal>We also share selected openings on our LinkedIn page.</p>
+        <div class="btn-row" data-reveal>
+          <a class="btn" href={resumeHref}>Send your résumé <Arrow /></a>
+          <a class="btn btn--ghost" href={site.linkedin} target="_blank" rel="noopener">See openings on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
-        <ReviewNote>Decide how to publish open roles (for example LinkedIn job posts linked from here, or a free job-board embed). A static page of roles would go stale quickly.</ReviewNote>
-        <a class="link-arrow" href={resumeHref} data-reveal>Send your résumé <Arrow /></a>
       </div>
     </div>
   </section>
@@ -83,11 +82,11 @@ const resumeHref = mail('Résumé: IT professional', 'Hello Swypro,\n\nMy résum
   <section class="section section--tight section--ivory">
     <div class="container split">
       <div><p class="eyebrow eyebrow--accent">Your information</p></div>
-      <p class="muted" style="max-width: 62ch">We use the information you send only to consider you for technology roles and to contact you about them. See our <a href="/legal/privacy/">privacy policy (draft)</a> for how we handle personal information and how to ask us to delete it.</p>
+      <p class="muted" style="max-width: 62ch">We use the information you send only to consider you for technology roles and to contact you about them. See our <a href="/legal/privacy/">privacy policy</a> for how we handle personal information and how to ask us to delete it.</p>
     </div>
   </section>
 
-  <CtaBand title="Ready for a *better-fitting* role?" primary={{ label: 'Send your résumé', href: resumeHref }} secondary={{ label: 'Contact us', href: '/contact/?for=professionals' }} />
+  <CtaBand title="Ready for a *better-fitting* role?" primary={{ label: 'Send your résumé', href: resumeHref }} secondary={{ label: 'Contact us', href: '/contact/?for=professionals#form' }} />
 </Base>
 <style>
   .career-disc { display: grid; border-top: 1px solid var(--c-dark-line); }

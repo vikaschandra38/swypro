@@ -2,125 +2,286 @@
 import Base from '../layouts/Base.astro';
 import Split from '../components/Split.astro';
 import Arrow from '../components/Arrow.astro';
-import ReviewNote from '../components/ReviewNote.astro';
-import { site, mail } from '../data/site';
+import { site } from '../data/site';
 import { expertise } from '../data/expertise';
 ---
-<Base title="Contact" description="Contact Swypro about hiring technology talent, finding your next IT role, or partnering with us. Email info@swypro.com or call +1 647-872-7236.">
+<Base title="Contact" description="Contact Swypro about hiring technology talent, finding your next IT role, or partnering with us. Send a message, email info@swypro.com or call +1 647-872-7236.">
   <section class="contact section">
     <div class="container contact__grid">
       <div class="contact__intro">
         <p class="eyebrow eyebrow--accent" data-reveal="fade">Contact</p>
         <Split as="h1" class="display d-5" text="Let’s talk about / *the role.*" />
-        <p class="lede" data-reveal style="--i:3">Tell us a little about what you need. We reply personally, usually within one business day.</p>
-        <ReviewNote>Confirm the reply-time commitment before launch.</ReviewNote>
+        <p class="lede" data-reveal style="--i:3">Tell us a little about what you need. Every message is read and answered by a person on the Swypro team.</p>
 
         <dl class="contact__direct" data-reveal style="--i:4">
           <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
           <div><dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
           <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} target="_blank" rel="noopener">Message us<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
-          <div><dt>LinkedIn</dt><dd><a href={site.linkedin} target="_blank" rel="noopener">Swypro Inc.<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href={site.linkedin} target="_blank" rel="noopener">Swypro<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
           <div>
-            <dt>Address</dt>
+            <dt>Location</dt>
             <dd><address>{site.address.city}, Ontario, {site.address.country}</address></dd>
           </div>
         </dl>
-        <ReviewNote>Only the city is shown. Add a street address here if Swypro opens a Toronto office.</ReviewNote>
       </div>
 
-      <div class="contact__panel" data-reveal style="--i:2">
-        <form class="composer" id="composer" action={`mailto:${site.email}`} method="post" enctype="text/plain" novalidate>
-          <fieldset class="composer__who">
-            <legend class="composer__label">I am</legend>
+      <div class="contact__panel" id="form" data-reveal style="--i:2">
+        <form
+          class="cform"
+          id="contact-form"
+          action={site.form.post}
+          method="post"
+          enctype="multipart/form-data"
+          novalidate
+          data-endpoint={site.form.ajax}
+        >
+          <h2 class="cform__title">Send us a message</h2>
+          <p class="cform__req">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+          <fieldset class="cform__who">
+            <legend class="cform__label">I am <span aria-hidden="true">*</span></legend>
             <div class="seg">
-              <label><input type="radio" name="for" value="employers" checked /><span>Hiring</span></label>
-              <label><input type="radio" name="for" value="professionals" /><span>An IT professional</span></label>
-              <label><input type="radio" name="for" value="partners" /><span>A partner or MSP</span></label>
+              <label><input type="radio" name="enquiry_type" value="employers" checked /><span>Hiring</span></label>
+              <label><input type="radio" name="enquiry_type" value="professionals" /><span>An IT professional</span></label>
+              <label><input type="radio" name="enquiry_type" value="partners" /><span>A partner or MSP</span></label>
             </div>
           </fieldset>
 
-          <div class="field">
-            <label for="c-name" class="composer__label">Your name</label>
-            <input id="c-name" name="name" autocomplete="name" required />
+          <div class="cform__row">
+            <div class="field">
+              <label for="c-name" class="cform__label">Full name <span aria-hidden="true">*</span></label>
+              <input id="c-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="c-name-err" />
+              <p class="field__err" id="c-name-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="c-email" class="cform__label">Email <span aria-hidden="true">*</span></label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="c-email-err" />
+              <p class="field__err" id="c-email-err" hidden></p>
+            </div>
           </div>
-          <div class="field" data-show="employers partners">
-            <label for="c-org" class="composer__label">Organization</label>
-            <input id="c-org" name="organization" autocomplete="organization" />
+
+          <div class="cform__row">
+            <div class="field">
+              <label for="c-phone" class="cform__label">Phone <span class="opt">(optional)</span></label>
+              <input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="c-phone-err" />
+              <p class="field__err" id="c-phone-err" hidden></p>
+            </div>
+            <div class="field" data-show="employers partners">
+              <label for="c-org" class="cform__label">Organization <span class="opt">(optional)</span></label>
+              <input id="c-org" name="organization" autocomplete="organization" maxlength="160" />
+            </div>
+            <div class="field" data-show="professionals">
+              <label for="c-linkedin" class="cform__label">LinkedIn profile <span class="opt">(optional)</span></label>
+              <input id="c-linkedin" name="linkedin" type="url" inputmode="url" maxlength="200" placeholder="https://linkedin.com/in/…" />
+            </div>
           </div>
+
           <div class="field">
-            <label for="c-topic" class="composer__label">Area of technology</label>
+            <label for="c-topic" class="cform__label">Area of technology <span class="opt">(optional)</span></label>
             <select id="c-topic" name="topic">
-              <option value="">Select (optional)</option>
+              <option value="">Select an area</option>
               {expertise.map((e) => <option>{e.name}</option>)}
               <option>Contract IT Staffing</option>
               <option>Permanent Recruitment</option>
               <option>Contract-to-Hire</option>
               <option>MSP & VMS Partnerships</option>
+              <option>Partnership</option>
               <option>Other</option>
             </select>
           </div>
-          <div class="field">
-            <label for="c-msg" class="composer__label">Message</label>
-            <textarea id="c-msg" name="message" rows="5" required placeholder="The role, team, timeline, or what you are looking for next."></textarea>
-          </div>
-          <p class="composer__hint" data-show="professionals">Please attach your résumé in the email that opens.</p>
 
-          <button class="btn btn--accent composer__submit" type="submit">Open in my email app <Arrow /></button>
-          <p class="composer__note" id="composer-note">
-            This form does not send anything from the website. It prepares an email to {site.email} in your own email app, where you can review it and press send. Nothing is stored here.
-          </p>
-          <p class="composer__error" role="alert" hidden data-error>Please add your name and a short message.</p>
+          <div class="field">
+            <label for="c-msg" class="cform__label" data-label-for="employers">Tell us about the role <span aria-hidden="true">*</span></label>
+            <textarea id="c-msg" name="message" rows="5" required minlength="10" maxlength="4000" aria-describedby="c-msg-hint c-msg-err"></textarea>
+            <p class="field__hint" id="c-msg-hint">The role, skills, team and timeline. A few lines is enough.</p>
+            <p class="field__err" id="c-msg-err" hidden></p>
+          </div>
+
+          <div class="field" data-show="professionals">
+            <label for="c-resume" class="cform__label">Résumé <span class="opt">(optional · PDF or Word, up to 5 MB)</span></label>
+            <input id="c-resume" name="attachment" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="c-resume-err" />
+            <p class="field__err" id="c-resume-err" hidden></p>
+          </div>
+
+          <div class="field field--check">
+            <label class="check">
+              <input type="checkbox" id="c-consent" name="consent" value="Yes" required aria-describedby="c-consent-err" />
+              <span>I agree that Swypro may use the information I send to respond to me, as described in the <a href="/legal/privacy/">privacy policy</a>. <span aria-hidden="true">*</span></span>
+            </label>
+            <p class="field__err" id="c-consent-err" hidden></p>
+          </div>
+
+          <!-- Spam trap: hidden from people, filled in by bots -->
+          <div class="hp" aria-hidden="true">
+            <label for="c-honey">Leave this field empty</label>
+            <input id="c-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="_subject" value="New enquiry from swypro.com" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value={`${site.url}/contact/thanks/`} />
+
+          <div class="cform__actions">
+            <button class="btn btn--accent cform__submit" type="submit" data-submit>
+              <span data-submit-label>Send message</span> <Arrow />
+            </button>
+          </div>
+          <p class="cform__error" role="alert" hidden data-form-error></p>
+          <p class="cform__note">Your message goes straight to the Swypro team at {site.email}. We never share it without your permission.</p>
         </form>
-        <p class="small muted contact__alt">Prefer not to use the form? <a href={mail('Enquiry')}>Email us directly</a>.</p>
+
+        <div class="cform__done" hidden tabindex="-1" data-form-done>
+          <span class="cform__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h2 class="display d-3">Thank you, <span data-done-name>there</span>.</h2>
+          <p>Your message has reached the Swypro team. We will reply to <strong data-done-email></strong>.</p>
+          <button class="link-arrow" type="button" data-form-again>Send another message <Arrow /></button>
+        </div>
       </div>
     </div>
   </section>
 </Base>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('#composer');
+  import { sendToSwypro, EMAIL_RE } from '../scripts/send';
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
   if (form) {
-    const email = form.action.replace(/^mailto:/, '');
+    const endpoint = form.dataset.endpoint!;
+    const done = document.querySelector<HTMLElement>('[data-form-done]')!;
+    const errBox = form.querySelector<HTMLElement>('[data-form-error]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const msgLabel = form.querySelector<HTMLElement>('label[for="c-msg"]')!;
+    const msgHint = form.querySelector<HTMLElement>('#c-msg-hint')!;
+    const MAX_FILE = 5 * 1024 * 1024;
+    const FILE_OK = /\.(pdf|docx?)$/i;
+
+    const copy: Record<string, { label: string; hint: string; topic?: string }> = {
+      employers: { label: 'Tell us about the role', hint: 'The role, skills, team and timeline. A few lines is enough.' },
+      professionals: { label: 'What are you looking for?', hint: 'Your area of expertise, years of experience, contract or permanent, and location.' },
+      partners: { label: 'Tell us about the partnership', hint: 'Your organization, your program or clients, and the kind of roles you need.', topic: 'Partnership' },
+    };
+
+    // Preset from the URL: /contact/?for=professionals&topic=Data%20Engineering
     const params = new URLSearchParams(location.search);
     const preset = params.get('for');
-    const topic = params.get('topic');
     if (preset) {
-      const r = form.querySelector<HTMLInputElement>(`input[name="for"][value="${CSS.escape(preset)}"]`);
+      const r = form.querySelector<HTMLInputElement>(`input[name="enquiry_type"][value="${CSS.escape(preset)}"]`);
       if (r) r.checked = true;
     }
+    const topic = params.get('topic');
     if (topic) {
       const sel = form.querySelector<HTMLSelectElement>('#c-topic')!;
       const opt = Array.from(sel.options).find((o) => o.text === topic);
       if (opt) sel.value = opt.value || opt.text;
     }
+
+    const who = () => form.querySelector<HTMLInputElement>('input[name="enquiry_type"]:checked')?.value ?? 'employers';
     const sync = () => {
-      const who = (form.querySelector<HTMLInputElement>('input[name="for"]:checked')?.value) ?? 'employers';
+      const w = who();
       form.querySelectorAll<HTMLElement>('[data-show]').forEach((el) => {
-        el.hidden = !el.dataset.show!.split(' ').includes(who);
+        const show = el.dataset.show!.split(' ').includes(w);
+        el.hidden = !show;
+        el.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.disabled = !show));
       });
+      msgLabel.firstChild!.textContent = copy[w].label + ' ';
+      msgHint.textContent = copy[w].hint;
+      const sel = form.querySelector<HTMLSelectElement>('#c-topic')!;
+      if (copy[w].topic && !sel.value) sel.value = copy[w].topic!;
     };
-    form.addEventListener('change', sync);
+    form.addEventListener('change', (e) => {
+      if ((e.target as HTMLInputElement).name === 'enquiry_type') sync();
+    });
     sync();
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+    const setErr = (id: string, msg: string) => {
+      const input = form.querySelector<HTMLElement>('#' + id)!;
+      const out = form.querySelector<HTMLElement>('#' + id + '-err');
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (out) { out.textContent = msg; out.hidden = !msg; }
+    };
+
+    const validate = (): string | null => {
       const fd = new FormData(form);
-      const name = String(fd.get('name') ?? '').trim();
-      const msg = String(fd.get('message') ?? '').trim();
-      const err = form.querySelector<HTMLElement>('[data-error]')!;
-      if (!name || !msg) {
-        err.hidden = false;
-        (name ? form.querySelector<HTMLElement>('#c-msg') : form.querySelector<HTMLElement>('#c-name'))?.focus();
+      const v = (k: string) => String(fd.get(k) ?? '').trim();
+      const errors: [string, string][] = [];
+      if (!v('name')) errors.push(['c-name', 'Please enter your name.']);
+      else if (v('name').length < 2) errors.push(['c-name', 'Please enter your full name.']);
+      if (!v('email')) errors.push(['c-email', 'Please enter your email address.']);
+      else if (!EMAIL_RE.test(v('email'))) errors.push(['c-email', 'Please enter a valid email address, like name@company.com.']);
+      if (v('phone') && !/^[+()\-.\s\d]{7,40}$/.test(v('phone'))) errors.push(['c-phone', 'Please enter a valid phone number, or leave it empty.']);
+      if (!v('message')) errors.push(['c-msg', 'Please add a short message.']);
+      else if (v('message').length < 10) errors.push(['c-msg', 'Please add a little more detail (at least 10 characters).']);
+      const file = (form.querySelector<HTMLInputElement>('#c-resume')!).files?.[0];
+      if (file && who() === 'professionals') {
+        if (!FILE_OK.test(file.name)) errors.push(['c-resume', 'Please attach a PDF or Word document.']);
+        else if (file.size > MAX_FILE) errors.push(['c-resume', 'This file is larger than 5 MB. Please attach a smaller file.']);
+      }
+      if (!(form.querySelector<HTMLInputElement>('#c-consent')!).checked) errors.push(['c-consent', 'Please confirm you agree so we can reply to you.']);
+
+      ['c-name', 'c-email', 'c-phone', 'c-msg', 'c-resume', 'c-consent'].forEach((id) => setErr(id, ''));
+      errors.forEach(([id, m]) => setErr(id, m));
+      return errors.length ? errors[0][0] : null;
+    };
+
+    // Re-validate a field as soon as the person fixes it
+    form.addEventListener('input', (e) => {
+      const el = e.target as HTMLElement;
+      if (el.getAttribute('aria-invalid') === 'true') validate();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      const firstBad = validate();
+      if (firstBad) {
+        form.querySelector<HTMLElement>('#' + firstBad)?.focus();
         return;
       }
-      err.hidden = true;
-      const who = String(fd.get('for'));
-      const label = who === 'professionals' ? 'IT professional' : who === 'partners' ? 'Partnership' : 'Hiring';
+      const fd = new FormData(form);
+      if (String(fd.get('_honey') ?? '')) return; // bot
+      const w = who();
+      const label = w === 'professionals' ? 'IT professional' : w === 'partners' ? 'Partner / MSP' : 'Hiring';
       const t = String(fd.get('topic') ?? '');
       const org = String(fd.get('organization') ?? '').trim();
-      const subject = `${label} enquiry${t ? `: ${t}` : ''}${org ? ` (${org})` : ''}`;
-      const body = `${msg}\n\n${name}${org ? `\n${org}` : ''}`;
-      location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      fd.set('_subject', `Swypro website: ${label} enquiry${t ? ` · ${t}` : ''}${org ? ` · ${org}` : ''}`);
+      fd.set('enquiry_type', label);
+      fd.delete('_next');
+      const file = fd.get('attachment');
+      if (file instanceof File && !file.size) fd.delete('attachment');
+
+      submit.disabled = true;
+      submit.setAttribute('aria-busy', 'true');
+      submitLabel.textContent = 'Sending…';
+      try {
+        await sendToSwypro(endpoint, fd);
+        done.querySelector('[data-done-name]')!.textContent = String(fd.get('name')).trim().split(/\s+/)[0];
+        done.querySelector('[data-done-email]')!.textContent = String(fd.get('email')).trim();
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        form.reset();
+        sync();
+      } catch (err) {
+        errBox.innerHTML = '';
+        errBox.append((err as Error).message + ' You can also email us directly at ');
+        const a = document.createElement('a');
+        a.href = 'mailto:info@swypro.com';
+        a.textContent = 'info@swypro.com';
+        errBox.append(a, '.');
+        errBox.hidden = false;
+        errBox.focus?.();
+      } finally {
+        submit.disabled = false;
+        submit.removeAttribute('aria-busy');
+        submitLabel.textContent = 'Send message';
+      }
+    });
+
+    done.querySelector('[data-form-again]')?.addEventListener('click', () => {
+      done.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLElement>('#c-name')?.focus();
     });
   }
 </script>
@@ -138,22 +299,45 @@ import { expertise } from '../data/expertise';
   .contact__direct a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 300ms var(--ease-out); }
   .contact__direct a:hover { background-size: 100% 1px; }
 
-  .contact__panel { background: var(--c-ivory); padding: clamp(1.25rem, 0.5rem + 3vw, 3rem); align-self: start; }
-  .composer { display: grid; gap: var(--s-5); }
-  .composer__who { border: 0; padding: 0; }
-  .composer__label { display: block; font-size: var(--step--1); font-weight: 560; margin-bottom: var(--s-2); }
+  .contact__panel { background: var(--c-ivory); padding: clamp(1.25rem, 0.5rem + 3vw, 3rem); align-self: start; scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .cform { display: grid; gap: var(--s-5); }
+  .cform__title { font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); line-height: 1.05; }
+  .cform__req { font-size: var(--step--1); color: var(--c-muted); margin-top: calc(var(--s-4) * -1); }
+  .cform__who { border: 0; padding: 0; }
+  .cform__label { display: block; font-size: var(--step--1); font-weight: 560; margin-bottom: var(--s-2); }
+  .opt { font-weight: 400; color: var(--c-muted); }
+  .cform__row { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .cform__row { grid-template-columns: 1fr 1fr; } }
   .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2px; background: var(--c-line); border: 1px solid var(--c-line); }
   .seg label { position: relative; }
   .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
   .seg span { display: grid; place-items: center; min-height: 48px; padding: 0.5rem; font-size: var(--step--1); font-weight: 520; background: var(--c-white); text-align: center; transition: background 300ms, color 300ms; }
   .seg input:checked + span { background: var(--c-obsidian); color: var(--c-white); }
   .seg input:focus-visible + span { outline: 2px solid var(--c-indigo); outline-offset: -4px; }
-  .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 0.8rem 0.9rem; background: var(--c-white); border: 1px solid var(--c-line-strong); border-radius: var(--radius); transition: border-color 300ms, box-shadow 300ms; }
+  .field input:not([type='checkbox']):not([type='file']), .field select, .field textarea { width: 100%; min-height: 50px; padding: 0.8rem 0.9rem; background: var(--c-white); border: 1px solid var(--c-line-strong); border-radius: var(--radius); transition: border-color 300ms, box-shadow 300ms; }
   .field textarea { resize: vertical; min-height: 140px; }
+  .field input[type='file'] { width: 100%; padding: 0.7rem; background: var(--c-white); border: 1px dashed var(--c-line-strong); font-size: var(--step--1); }
   .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--c-indigo); box-shadow: 0 0 0 3px rgba(81, 70, 166, 0.18); }
-  .composer__submit { justify-self: start; }
-  .composer__note { font-size: var(--step--1); color: var(--c-muted); max-width: 56ch; }
-  .composer__hint { font-size: var(--step--1); color: var(--c-indigo); }
-  .composer__error { color: #9b1c1c; font-size: var(--step--1); font-weight: 560; }
-  .contact__alt { margin-top: var(--s-4); }
+  .field [aria-invalid='true'] { border-color: #b42318 !important; }
+  .field__hint { font-size: var(--step--1); color: var(--c-muted); margin-top: var(--s-2); }
+  .field__err { font-size: var(--step--1); color: #b42318; font-weight: 560; margin-top: var(--s-2); }
+  .check { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--step--1); line-height: 1.5; cursor: pointer; }
+  .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--c-indigo); }
+  .check a { color: var(--c-indigo); }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .cform__submit[disabled] { opacity: 0.7; cursor: progress; }
+  .cform__error { padding: var(--s-4); border: 1px solid #f1b3ab; background: #fdf1ef; color: #8f1d12; font-size: var(--step--1); }
+  .cform__error a { color: inherit; font-weight: 600; }
+  .cform__note { font-size: var(--step--1); color: var(--c-muted); max-width: 56ch; }
+
+  .cform__done { display: grid; gap: var(--s-4); justify-items: start; padding-block: var(--s-6); outline: none; }
+  .cform__done[hidden] { display: none; }
+  .cform__tick { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--c-indigo); }
+  .cform__tick svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.2; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cform__done:not([hidden]) { animation: doneIn 600ms var(--ease-out); }
+    .cform__tick svg path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: tick 700ms 200ms var(--ease-out) forwards; }
+  }
+  @keyframes doneIn { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes tick { to { stroke-dashoffset: 0; } }
 </style>

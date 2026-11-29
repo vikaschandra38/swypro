@@ -21,7 +21,7 @@ const others = solutions.filter((x) => x.slug !== s.slug);
 >
   <PageHero eyebrow={`Solutions · ${s.name}`} index={s.index} title={s.headline} lede={s.intro} crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.name }]}>
     <div class="btn-row">
-      <a class="btn btn--accent" href={`/contact/?for=employers&topic=${encodeURIComponent(s.name)}`} data-magnetic>Discuss a requirement <Arrow /></a>
+      <a class="btn btn--accent" href={`/contact/?for=employers&topic=${encodeURIComponent(s.name)}#form`} data-magnetic>Discuss a requirement <Arrow /></a>
       <a class="btn btn--ghost" href="/solutions/">Compare models</a>
     </div>
     <div slot="aside" class="sol-aside">

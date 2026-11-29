@@ -8,5 +8,5 @@ export default defineConfig({
   devToolbar: { enabled: false },
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') })],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.includes('/contact/thanks/') })],
 });

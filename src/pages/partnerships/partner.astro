@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Arrow from '../../components/Arrow.astro';
 import Split from '../../components/Split.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { mail } from '../../data/site';
+
 const types = [
   { title: 'Managed service providers', text: 'Add a focused IT supplier to your program for hard-to-fill technology requisitions.' },
   { title: 'Prime contractors', text: 'Specialist subcontract supply for technology roles on larger engagements.' },
@@ -20,7 +20,7 @@ const types = [
     crumbs={[{ label: 'Partnerships' }, { label: 'Partner with Swypro' }]}
   >
     <div class="btn-row">
-      <a class="btn btn--accent" href={mail('Partnership enquiry')} data-magnetic>Start a partnership conversation <Arrow /></a>
+      <a class="btn btn--accent" href="/contact/?for=partners#form" data-magnetic>Start a partnership conversation <Arrow /></a>
     </div>
   </PageHero>
 
@@ -69,7 +69,7 @@ const types = [
     </div>
   </section>
 
-  <CtaBand title="Let’s see if we are a *good fit.*" primary={{ label: 'Contact us', href: '/contact/?for=partners' }} secondary={{ label: 'Capability statement', href: '/partnerships/supplier-capability/' }} />
+  <CtaBand title="Let’s see if we are a *good fit.*" primary={{ label: 'Contact us', href: '/contact/?for=partners#form' }} secondary={{ label: 'Capability statement', href: '/partnerships/supplier-capability/' }} />
 </Base>
 <style>
   .partner-list { font-size: var(--step-1); gap: var(--s-4); }

@@ -44,6 +44,8 @@ Discipline, industry and solution pages are generated from `src/data/*.ts`, so c
 
 `public/_headers` (Cloudflare Pages / Netlify format): HSTS, nosniff, frame denial, a strict referrer policy, Permissions-Policy, COOP and a Content-Security-Policy with `script-src 'self'` plus SHA-256 hashes of Astro's small inline scripts, added automatically by `scripts/csp-hashes.mjs` after each build. There are no third-party scripts, analytics or cookies.
 
-## Contact without a backend
+## Forms and assistant without a backend
 
-The contact page is a "composer": it validates input and opens the visitor's own email app with a prepared message to info@swypro.com. It states clearly that nothing is sent or stored by the website. Without JavaScript the form falls back to a `mailto:` form action. The legacy site's formsubmit.co endpoint was **not** carried over; it can be reconnected if the founder approves that service.
+- **Contact form** (`/contact/`): validated in the browser, then sent with `fetch` to FormSubmit (free), which emails info@swypro.com. Success is shown only when FormSubmit confirms delivery; failures show an honest error with a fallback email link. Supports an optional résumé (PDF or Word, up to 5 MB), a honeypot spam trap and a consent checkbox. Without JavaScript the form posts directly to FormSubmit and returns to `/contact/thanks/`.
+- **Swypro Assistant** (every page): a free, client-side assistant (`src/scripts/assistant.ts`). It answers from the content published on this site using keyword matching, links to the right page or form, and can take a message that is delivered through the same FormSubmit endpoint. It does not use a paid AI model. Upgrading it to a generative model would need a paid API and a small serverless proxy to keep the key secret.
+- The endpoint lives in `site.form` in `src/data/site.ts`. Shared delivery code: `src/scripts/send.ts`.

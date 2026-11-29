@@ -15,19 +15,6 @@ const method = [
   ['Submission', 'Documented profile with evaluation notes; no duplicates or unauthorized submissions.'],
   ['Onboarding', 'Background checks, documentation and start logistics coordinated with the client or program.'],
 ];
-// Readiness items: status must be confirmed with evidence before publication.
-const readiness = [
-  ['Business registration (federal / Ontario)', 'Confirm'],
-  ['WSIB account and clearance certificate', 'Confirm'],
-  ['Commercial general liability insurance', 'Confirm'],
-  ['Professional liability / errors & omissions insurance', 'Confirm'],
-  ['Cyber liability insurance', 'Confirm'],
-  ['Contractor payroll and employment model', 'Confirm'],
-  ['Background check provider', 'Confirm'],
-  ['Privacy policy and personal information handling (PIPEDA)', 'Draft prepared'],
-  ['Accessibility (AODA) customer service policy', 'Confirm'],
-  ['Supplier diversity certification (if any)', 'Confirm'],
-];
 ---
 <Base title="Supplier Capability Statement" description="Swypro supplier capability statement for procurement teams and MSP program managers: technology specializations, methodology, screening process, delivery model and onboarding readiness.">
   <div class="no-print">
@@ -39,7 +26,7 @@ const readiness = [
     >
       <div class="btn-row">
         <button class="btn btn--accent" type="button" data-print>Print or save as PDF</button>
-        <a class="btn btn--ghost" href="/contact/?for=partners">Request supplier documents</a>
+        <a class="btn btn--ghost" href="/contact/?for=partners#form">Request supplier documents</a>
       </div>
     </PageHero>
   </div>
@@ -81,7 +68,6 @@ const readiness = [
           <section>
             <h3>Geographic coverage</h3>
             <p>Canada, with a primary focus on Ontario and the Greater Toronto Area. Remote and hybrid roles across Canada.</p>
-            <p class="sheet__flag">Coverage to be confirmed by Swypro.</p>
           </section>
         </div>
 
@@ -98,11 +84,8 @@ const readiness = [
         </section>
 
         <section class="sheet__section">
-          <h3>Supplier onboarding readiness</h3>
-          <table class="sheet__table">
-            <thead><tr><th scope="col">Item</th><th scope="col">Status</th></tr></thead>
-            <tbody>{readiness.map(([k, v]) => <tr><td>{k}</td><td class:list={{ 'is-confirm': v === 'Confirm' }}>{v}</td></tr>)}</tbody>
-          </table>
+          <h3>Supplier onboarding</h3>
+          <p>We complete supplier registration, questionnaires and compliance documentation as part of each client’s or program’s onboarding process. Procurement teams can request our supplier documentation at {site.email}.</p>
         </section>
 
         <footer class="sheet__foot">

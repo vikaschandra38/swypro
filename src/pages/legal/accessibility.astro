@@ -1,22 +1,37 @@
 ---
 import Legal from '../../layouts/Legal.astro';
 import { site } from '../../data/site';
+const mailto = `mailto:${site.email}`;
 ---
-<Legal title="Accessibility Statement" description="Draft accessibility statement for the Swypro website." updated="December 2026">
-  <p>Swypro is committed to making this website usable by as many people as possible, including people with disabilities, and to meeting our obligations under Ontario’s <em>Accessibility for Ontarians with Disabilities Act</em> (AODA).</p>
+<Legal title="Accessibility Statement" description="Swypro's commitment to an accessible website, the standard we follow, and how to request help or an alternative format." updated="November 29, 2026">
+  <p>Swypro is committed to providing a website that everyone can use, including people with disabilities, and to meeting our responsibilities under Ontario’s <em>Accessibility for Ontarians with Disabilities Act, 2005</em> (AODA).</p>
+
   <h2>Our standard</h2>
-  <p>We design and test this site against the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA.</p>
+  <p>We design, build and test swypro.com to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA.</p>
+
   <h2>What we have done</h2>
   <ul>
-    <li>Semantic structure, headings and landmarks for assistive technology.</li>
-    <li>Full keyboard operation, including menus and the interactive Talent Journey demonstration.</li>
-    <li>Colour contrast that meets AA requirements for text.</li>
-    <li>Animation that respects your device’s “reduce motion” setting, and a pause control for the autoplaying demonstration.</li>
-    <li>All content available without JavaScript.</li>
+    <li>Clear page structure with headings, landmarks and a “skip to content” link.</li>
+    <li>Every menu, form, tab and interactive element works with a keyboard alone, with a visible focus indicator.</li>
+    <li>Text colour contrast that meets Level AA.</li>
+    <li>Form fields have visible labels, required fields are marked, and errors are described in text next to the field.</li>
+    <li>Animation respects your device’s “reduce motion” setting, and the autoplaying demonstration on our homepage has a pause button.</li>
+    <li>Important content remains available when JavaScript is turned off.</li>
+    <li>The website assistant can be opened, used and closed with a keyboard, and works with screen readers.</li>
+    <li>Automated accessibility testing is part of every release.</li>
   </ul>
+
   <h2>Known limitations</h2>
-  <p>We review the site regularly. If something does not work for you, please tell us.</p>
+  <p>We review the site regularly. Some third-party content we link to, such as LinkedIn, is outside our control and may not meet the same standard.</p>
+
   <h2>Feedback and alternative formats</h2>
-  <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phoneHref}>{site.phone}</a>. We will respond and, where needed, provide information in an alternative format.</p>
-  <p><em>To confirm before publication: AODA customer service policy, feedback process and review by legal counsel.</em></p>
+  <p>If anything on this site is difficult to use, or you would like information in another format, please contact us. We will respond within five business days and work with you to provide the information in a way that meets your needs.</p>
+  <ul>
+    <li>Email: <a href={mailto}>{site.email}</a></li>
+    <li>Phone: <a href={site.phoneHref}>{site.phone}</a></li>
+    <li>Contact form: <a href="/contact/">swypro.com/contact</a></li>
+  </ul>
+
+  <h2>Accommodation in recruitment</h2>
+  <p>Candidates may request accommodation at any stage of the recruitment process, including interviews and assessments. Tell us what you need and we will work with you and the employer to arrange it.</p>
 </Legal>

@@ -9,7 +9,7 @@ import ReviewNote from '../components/ReviewNote.astro';
 import { expertise } from '../data/expertise';
 import { industries } from '../data/industries';
 import { solutions } from '../data/solutions';
-import { site, mail } from '../data/site';
+import { site } from '../data/site';
 
 const rotating = ['Java engineers', 'cloud architects', 'data engineers', 'security analysts', 'SRE leads', 'QA automation engineers'];
 const ticker = ['Java', 'Spring Boot', '.NET', 'React', 'Kubernetes', 'Terraform', 'Azure', 'AWS', 'Databricks', 'Snowflake', 'Kafka', 'Python', 'Spark', 'Okta', 'Splunk', 'ServiceNow', 'Salesforce', 'Guidewire', 'Playwright', 'Go'];
@@ -52,7 +52,7 @@ const programs = [
           Swypro is a specialized IT recruitment firm. We find, evaluate and deliver software, cloud, data and security professionals for organizations across Canada.
         </p>
         <div class="hero__ctas" data-reveal style="--i:8">
-          <a href="/contact/?for=employers" class="btn btn--accent" data-magnetic>I’m hiring <Arrow /></a>
+          <a href="/contact/?for=employers#form" class="btn btn--accent" data-magnetic>I’m hiring <Arrow /></a>
           <a href="/careers/" class="btn btn--ghost" data-magnetic>I’m an IT professional <Arrow /></a>
         </div>
       </div>
@@ -275,10 +275,9 @@ const programs = [
           {['Contract assignments', 'Permanent roles', 'Contract-to-hire', 'Hybrid in the GTA', 'Remote within Canada', 'Leadership tracks'].map((c) => <li class="chip">{c}</li>)}
         </ul>
         <div class="btn-row" data-reveal>
-          <a class="btn" href={mail('Résumé: IT professional', 'Hello Swypro,\n\nI am interested in technology roles. My résumé is attached.\n\nArea of expertise:\nPreferred engagement (contract / permanent):\nLocation and work preference:\n')} data-magnetic>Send your résumé <Arrow /></a>
+          <a class="btn" href="/contact/?for=professionals#form" data-magnetic>Send your résumé <Arrow /></a>
           <a class="btn btn--ghost" href="/careers/">How we work with candidates</a>
         </div>
-        <p class="small muted" data-reveal>Opens your email app, addressed to {site.email}.</p>
       </div>
     </div>
   </section>
@@ -288,7 +287,7 @@ const programs = [
     <div class="container">
       <Split id="cta-title" as="h2" class="display d-6 contact-cta__title" text="Let’s talk about / the *role.*" />
       <div class="contact-cta__paths">
-        <a class="path" href="/contact/?for=employers" data-reveal>
+        <a class="path" href="/contact/?for=employers#form" data-reveal>
           <span class="eyebrow eyebrow--plain">Employers</span>
           <span class="path__title display">Hire technology talent</span>
           <span class="muted">Tell us about the role, the team and the timeline.</span>

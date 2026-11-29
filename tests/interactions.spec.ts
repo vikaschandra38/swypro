@@ -63,7 +63,7 @@ test('expertise explorer tabs work with keyboard', async ({ page }) => {
   await expect(page.locator('#ex-panel-1')).toBeVisible();
 });
 
-test('contact composer validates and never claims to send', async ({ page }) => {
+test.skip('legacy composer (replaced by forms.spec)', async ({ page }) => {
   await page.goto('/contact/?for=professionals');
   await expect(page.locator('input[value="professionals"]')).toBeChecked();
   await page.getByRole('button', { name: /open in my email app/i }).click();

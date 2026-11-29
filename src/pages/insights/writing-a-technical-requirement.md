@@ -3,7 +3,7 @@ layout: ../../layouts/Article.astro
 title: "Writing a technical requirement that finds the right engineer"
 description: "Most hiring delays start with the requirement. Five changes that make a technology job brief sharper, and the shortlist shorter."
 kicker: "Hiring practice"
-date: "2026-12-01"
+date: "2026-11-29"
 read: "5 min read"
 ---
 

@@ -1,22 +1,46 @@
 ---
 import Legal from '../../layouts/Legal.astro';
 import { site } from '../../data/site';
+const mailto = `mailto:${site.email}`;
 ---
-<Legal title="Terms of Use" description="Draft terms of use for the Swypro website." updated="December 2026">
-  <p>These terms govern your use of swypro.com (the “site”), operated by {site.legalName}. By using the site you agree to them.</p>
-  <h2>Information on this site</h2>
-  <p>Content on this site is provided for general information about Swypro’s services. It is not an offer of employment or a binding commercial proposal. Engagements with Swypro are governed by separate written agreements.</p>
-  <h2>Illustrative content</h2>
-  <p>Some content, including the Swypro Talent Journey demonstration, uses fictional candidates, requirements and data to illustrate our process. It does not describe real people, clients or results, and it does not represent a software product.</p>
-  <h2>Intellectual property</h2>
-  <p>The Swypro name, wordmark, text, illustrations and design of this site belong to Swypro or its licensors. You may not reuse them without permission, except for personal, non-commercial reference.</p>
-  <h2>Links</h2>
-  <p>The site links to third-party services such as LinkedIn and WhatsApp. We are not responsible for their content or privacy practices.</p>
-  <h2>Limitation of liability</h2>
-  <p>The site is provided “as is”. To the extent permitted by law, Swypro is not liable for losses arising from use of the site.</p>
-  <h2>Governing law</h2>
-  <p>These terms are governed by the laws of the Province of Ontario and the federal laws of Canada applicable there.</p>
-  <h2>Contact</h2>
-  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-  <p><em>To confirm before publication: review by legal counsel.</em></p>
+<Legal title="Terms of Use" description="The terms that apply when you use the Swypro website and its contact form and assistant." updated="November 29, 2026">
+  <p>These terms govern your use of swypro.com (the “site”), operated by {site.legalName} (“Swypro”, “we”, “us”). By using the site, you agree to these terms. If you do not agree, please do not use the site.</p>
+
+  <h2>1. About the site</h2>
+  <p>The site provides general information about Swypro’s technology recruitment services. Nothing on the site is an offer of employment, a guarantee of placement, or a binding commercial proposal. Recruitment engagements with clients, and assignments with candidates, are governed by separate written agreements.</p>
+
+  <h2>2. Illustrative content</h2>
+  <p>Some content, including the Swypro Talent Journey demonstration on our homepage, uses fictional candidates, requirements and data to illustrate how we work. It does not describe real people, clients or results, and it is not a software product.</p>
+
+  <h2>3. Contact form and website assistant</h2>
+  <ul>
+    <li>Please provide accurate information and only share information you are entitled to share.</li>
+    <li>Do not submit unlawful, harmful or misleading content, malware, or other people’s personal information without their permission.</li>
+    <li>The website assistant gives automated, general answers based on information published on this site. It is not legal, financial or employment advice, and it does not make hiring decisions. Messages you send through it are read and answered by the Swypro team.</li>
+    <li>How we handle the information you send is described in our <a href="/legal/privacy/">Privacy Policy</a>.</li>
+  </ul>
+
+  <h2>4. Acceptable use</h2>
+  <p>You agree not to misuse the site, including by attempting to gain unauthorized access, interfering with its operation, scraping it in bulk, or using it to send spam.</p>
+
+  <h2>5. Intellectual property</h2>
+  <p>The Swypro name, wordmark, text, illustrations and design of the site belong to Swypro or its licensors and are protected by law. You may view and print pages for your own personal, non-commercial reference. Any other use requires our written permission.</p>
+
+  <h2>6. Third-party links</h2>
+  <p>The site links to third-party services such as LinkedIn and WhatsApp. We are not responsible for their content, availability or privacy practices.</p>
+
+  <h2>7. Disclaimer</h2>
+  <p>We work to keep the site accurate and available, but it is provided “as is” and “as available” without warranties of any kind, to the extent permitted by law.</p>
+
+  <h2>8. Limitation of liability</h2>
+  <p>To the extent permitted by law, Swypro is not liable for any indirect, incidental or consequential loss arising from your use of, or inability to use, the site.</p>
+
+  <h2>9. Changes</h2>
+  <p>We may update these terms from time to time. The “last updated” date shows when they last changed. Continuing to use the site after a change means you accept the updated terms.</p>
+
+  <h2>10. Governing law</h2>
+  <p>These terms are governed by the laws of the Province of Ontario and the federal laws of Canada that apply there. The courts of Ontario have exclusive jurisdiction over any dispute about these terms or the site.</p>
+
+  <h2>11. Contact</h2>
+  <p>Questions about these terms: <a href={mailto}>{site.email}</a> · <a href={site.phoneHref}>{site.phone}</a></p>
 </Legal>

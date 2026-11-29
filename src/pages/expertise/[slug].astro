@@ -22,7 +22,7 @@ const next = expertise[(idx + 1) % expertise.length];
 >
   <PageHero eyebrow={e.name} index={e.index} title={e.headline} lede={e.intro} crumbs={[{ label: 'Expertise', href: '/expertise/' }, { label: e.name }]}>
     <div class="btn-row">
-      <a class="btn btn--accent" href={`/contact/?for=employers&topic=${encodeURIComponent(e.name)}`} data-magnetic>Hire {e.name.toLowerCase()} talent <Arrow /></a>
+      <a class="btn btn--accent" href={`/contact/?for=employers&topic=${encodeURIComponent(e.name)}#form`} data-magnetic>Hire {e.name.toLowerCase()} talent <Arrow /></a>
       <a class="btn btn--ghost" href="/careers/">I work in {e.name.toLowerCase()}</a>
     </div>
     <div slot="aside" class="exp-aside">

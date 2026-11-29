@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+---
+<Base title="Message received" description="Thank you for contacting Swypro. Your message has reached our team and we will reply by email." noindex>
+  <section class="section">
+    <div class="container container--narrow">
+      <p class="eyebrow eyebrow--accent">Contact</p>
+      <h1 class="display d-5 accent-em" style="margin-top: var(--s-5)">Thank you. <em>Your message has reached us.</em></h1>
+      <p class="lede" style="margin-top: var(--s-6)">A member of the Swypro team will reply to the email address you provided.</p>
+      <div class="btn-row" style="margin-top: var(--s-6)">
+        <a class="btn" href="/">Back to the homepage <Arrow /></a>
+        <a class="btn btn--ghost" href="/expertise/">Explore our expertise</a>
+      </div>
+    </div>
+  </section>
+</Base>

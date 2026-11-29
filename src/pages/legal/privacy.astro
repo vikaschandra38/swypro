@@ -1,31 +1,116 @@
 ---
 import Legal from '../../layouts/Legal.astro';
 import { site } from '../../data/site';
+const mailto = `mailto:${site.email}`;
 ---
-<Legal title="Privacy Policy" description="Draft privacy policy describing how Swypro collects, uses and protects personal information." updated="December 2026">
-  <p>{site.legalName} (“Swypro”, “we”) respects your privacy. This policy explains how we collect, use, disclose and protect personal information in connection with our recruitment services and this website, in line with Canada’s <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA).</p>
-  <h2>Information we collect</h2>
+<Legal title="Privacy Policy" description="How Swypro collects, uses, shares and protects personal information, and how to access, correct or delete yours." updated="November 29, 2026">
+  <p>{site.legalName} (“<strong>Swypro</strong>”, “we”, “us”) is a technology recruitment firm based in {site.address.city}, Ontario, Canada. We respect your privacy and handle personal information in accordance with Canada’s <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA) and other applicable privacy laws.</p>
+  <p>This policy explains what personal information we collect, why we collect it, how we use and share it, how long we keep it and the choices you have. It applies to this website (swypro.com), our website assistant, and our recruitment services for candidates, clients and partners.</p>
+
+  <ol class="toc">
+    <li><a href="#accountability">1. Accountability</a></li>
+    <li><a href="#collect">2. Information we collect</a></li>
+    <li><a href="#use">3. How we use it</a></li>
+    <li><a href="#consent">4. Consent</a></li>
+    <li><a href="#share">5. When we share it</a></li>
+    <li><a href="#providers">6. Service providers</a></li>
+    <li><a href="#transfers">7. Storage outside Canada</a></li>
+    <li><a href="#retention">8. Retention</a></li>
+    <li><a href="#security">9. Security</a></li>
+    <li><a href="#rights">10. Your rights</a></li>
+    <li><a href="#cookies">11. Cookies and analytics</a></li>
+    <li><a href="#children">12. Children</a></li>
+    <li><a href="#changes">13. Changes</a></li>
+    <li><a href="#contact">14. Contact us</a></li>
+  </ol>
+
+  <h2 id="accountability">1. Accountability</h2>
+  <p>Swypro is responsible for personal information under its control. We have designated a Privacy Officer who is accountable for our compliance with this policy. You can reach the Privacy Officer at <a href={mailto}>{site.email}</a>.</p>
+
+  <h2 id="collect">2. Information we collect</h2>
+  <h3>Information you give us</h3>
   <ul>
-    <li><strong>Candidates:</strong> contact details, résumé, work history, skills, education, work authorization, compensation expectations, references and notes from our conversations with you.</li>
-    <li><strong>Clients and partners:</strong> business contact details and information about roles you ask us to fill.</li>
-    <li><strong>Website visitors:</strong> this website does not use analytics or advertising cookies, and it has no forms that store data. If you email us, we receive what you choose to send.</li>
+    <li><strong>Contact form and website assistant:</strong> your name, email address, optional phone number, organization, LinkedIn profile, the area of technology you are interested in, your message, and any résumé you choose to attach.</li>
+    <li><strong>Candidates:</strong> your résumé and work history, skills, education, certifications, work authorization, availability, location preferences, compensation expectations, references, and notes from our conversations and technical evaluations with you.</li>
+    <li><strong>Clients and partners:</strong> business contact details and information about the roles, teams and programs you ask us to support.</li>
   </ul>
-  <h2>How we use it</h2>
+  <h3>Information collected when you use the website</h3>
   <ul>
-    <li>To assess and contact you about technology roles that may suit you.</li>
-    <li>To submit your profile to a specific employer, only with your explicit consent for that role.</li>
-    <li>To coordinate interviews, offers, background and reference checks, and onboarding.</li>
-    <li>To respond to enquiries and manage our business relationships.</li>
+    <li>Our web host (GitHub Pages) automatically processes technical information such as your IP address, browser type and the pages requested, in order to deliver the website and keep it secure.</li>
+    <li>We do not use advertising cookies, analytics trackers or social media pixels on this website.</li>
   </ul>
-  <h2>Consent</h2>
-  <p>We collect and use personal information with your consent, which you may withdraw at any time, subject to legal or contractual restrictions.</p>
-  <h2>Disclosure</h2>
-  <p>We share candidate information with prospective employers or workforce programs only with your consent, and with service providers (for example background check providers) who are bound to protect it. We do not sell personal information.</p>
-  <h2>Retention and security</h2>
-  <p>We keep personal information only as long as needed for the purposes above or as required by law, and we protect it with reasonable administrative, technical and physical safeguards.</p>
-  <h2>Your rights</h2>
-  <p>You may ask to access, correct or delete your personal information, or withdraw consent, by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. You may also contact the Office of the Privacy Commissioner of Canada.</p>
-  <h2>Contact</h2>
-  <p>Privacy Officer, {site.legalName}, {site.address.city}, Ontario. Email: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-  <p><em>To confirm before publication: privacy officer name, data storage locations (including any cross-border transfers), retention periods, background check providers, and review by legal counsel.</em></p>
+  <h3>Information from other sources</h3>
+  <p>With your knowledge, we may receive information about candidates from references you name, from background check providers you authorize, and from professional profiles you have made public, such as LinkedIn.</p>
+
+  <h2 id="use">3. How we use personal information</h2>
+  <ul>
+    <li>To respond to your enquiries and messages.</li>
+    <li>To assess candidates for technology roles, including structured technical evaluations.</li>
+    <li>To present a candidate to a specific employer or workforce program, <strong>only with the candidate’s explicit consent for that role</strong>.</li>
+    <li>To coordinate interviews, offers, reference and background checks, onboarding and assignments.</li>
+    <li>To manage our relationships with clients and partners, including contracts and invoicing.</li>
+    <li>To meet our legal, regulatory and contractual obligations.</li>
+    <li>To keep our website and services secure and to prevent spam and misuse.</li>
+  </ul>
+  <p>We do not sell personal information, and we do not use it for unrelated purposes without your consent.</p>
+
+  <h2 id="consent">4. Consent</h2>
+  <p>We collect, use and disclose personal information with your consent, except where the law allows otherwise. When you submit our contact form you confirm that we may use the information you provide to respond to you. You may withdraw your consent at any time, subject to legal or contractual restrictions, by emailing <a href={mailto}>{site.email}</a>. Withdrawing consent may limit our ability to help you, for example by preventing us from presenting you for roles.</p>
+
+  <h2 id="share">5. When we share personal information</h2>
+  <ul>
+    <li><strong>Prospective employers and workforce programs:</strong> we share a candidate’s profile only after the candidate agrees to be presented for a specific role.</li>
+    <li><strong>Service providers</strong> who help us operate (see section 6), under obligations to protect the information and use it only for the services they provide to us.</li>
+    <li><strong>Background check and reference providers</strong>, only with the candidate’s authorization.</li>
+    <li><strong>Legal requirements:</strong> where required or permitted by law, for example in response to a valid court order.</li>
+    <li><strong>Business transfers:</strong> if Swypro is involved in a merger or sale, personal information may be transferred to the new owner, who will be bound to protect it in line with this policy.</li>
+  </ul>
+
+  <h2 id="providers">6. Service providers</h2>
+  <table>
+    <thead><tr><th scope="col">Provider</th><th scope="col">Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>FormSubmit (formsubmit.co)</td><td>Delivers messages and attachments sent through our contact form and website assistant to our email inbox.</td></tr>
+      <tr><td>Our email service provider</td><td>Stores and handles email sent to {site.email}.</td></tr>
+      <tr><td>GitHub Pages (GitHub, Inc.)</td><td>Hosts this website and processes technical request data to deliver it.</td></tr>
+      <tr><td>LinkedIn and WhatsApp</td><td>Only if you choose to contact us through those services, under their own privacy policies.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="transfers">7. Storage and processing outside Canada</h2>
+  <p>Some of our service providers, including FormSubmit and GitHub, may store or process information outside Canada, including in the United States. While it is outside Canada, personal information is subject to the laws of that country and may be accessible to its courts and authorities. We choose providers that protect information with appropriate safeguards.</p>
+
+  <h2 id="retention">8. Retention</h2>
+  <ul>
+    <li><strong>Enquiries</strong> are kept for up to 24 months after our last contact, unless they lead to an ongoing relationship.</li>
+    <li><strong>Candidate records</strong> are kept for up to 36 months after our last contact with you, so that we can consider you for future roles. You can ask us to delete your record sooner at any time.</li>
+    <li><strong>Records related to placements and contracts</strong> are kept as long as needed to meet legal, tax and contractual obligations.</li>
+  </ul>
+  <p>When information is no longer needed, we delete it or make it anonymous.</p>
+
+  <h2 id="security">9. Security</h2>
+  <p>We protect personal information with safeguards appropriate to its sensitivity, including encrypted connections (HTTPS) for this website, access limited to Swypro staff who need it, and account security measures on the systems we use. No method of transmission or storage is completely secure, so we cannot guarantee absolute security. If a breach creates a real risk of significant harm, we will notify affected individuals and the Office of the Privacy Commissioner of Canada as required by law.</p>
+
+  <h2 id="rights">10. Your rights</h2>
+  <p>You may ask us to:</p>
+  <ul>
+    <li>tell you what personal information we hold about you and how it has been used and shared;</li>
+    <li>give you access to it;</li>
+    <li>correct information that is inaccurate or incomplete;</li>
+    <li>delete your information, or stop presenting you for roles;</li>
+    <li>withdraw your consent.</li>
+  </ul>
+  <p>Email <a href={mailto}>{site.email}</a> with “Privacy request” in the subject line. We may ask you to confirm your identity. We will respond within 30 days, as required by PIPEDA. If you are not satisfied with our response, you may contact the <a href="https://www.priv.gc.ca/" rel="noopener" target="_blank">Office of the Privacy Commissioner of Canada<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+
+  <h2 id="cookies">11. Cookies and analytics</h2>
+  <p>This website does not set advertising or analytics cookies. Your browser may store small technical items needed for the site to work, such as remembering that our website assistant is open. Third-party sites we link to, such as LinkedIn, have their own cookie practices.</p>
+
+  <h2 id="children">12. Children</h2>
+  <p>Our services are intended for adults seeking or offering professional employment. We do not knowingly collect personal information from anyone under 16.</p>
+
+  <h2 id="changes">13. Changes to this policy</h2>
+  <p>We may update this policy from time to time. The “last updated” date at the top shows when it last changed. Significant changes will be highlighted on this page.</p>
+
+  <h2 id="contact">14. Contact us</h2>
+  <p>Privacy Officer<br />{site.legalName}<br />{site.address.city}, Ontario, Canada<br />Email: <a href={mailto}>{site.email}</a><br />Phone: <a href={site.phoneHref}>{site.phone}</a></p>
 </Legal>

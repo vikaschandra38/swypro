@@ -1,0 +1,119 @@
+---
+import { site } from '../data/site';
+import { expertise } from '../data/expertise';
+import { industries } from '../data/industries';
+// Knowledge the assistant can answer from (all published on this site).
+const kb = {
+  expertise: expertise.map((e) => ({ slug: e.slug, name: e.name, short: e.short, stack: e.stack, roles: e.roles })),
+  industries: industries.map((i) => ({ slug: i.slug, name: i.name, short: i.short })),
+  email: site.email,
+  phone: site.phone,
+  city: site.address.city,
+};
+---
+<div class="asst" data-assistant data-endpoint={site.form.ajax}>
+  <button class="asst__launch" type="button" aria-label="Ask Swypro" aria-expanded="false" aria-controls="asst-panel" data-asst-open>
+    <span class="asst__launch-icon" aria-hidden="true">
+      <svg class="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4v-14z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </span>
+    <span class="asst__launch-label">Ask Swypro</span>
+  </button>
+
+  <section class="asst__panel" id="asst-panel" role="dialog" aria-modal="false" aria-labelledby="asst-title" hidden data-asst-panel>
+    <header class="asst__head">
+      <span class="asst__avatar" aria-hidden="true">S<i></i></span>
+      <div>
+        <h2 class="asst__title" id="asst-title">Swypro Assistant</h2>
+        <p class="asst__sub"><span class="asst__dot" aria-hidden="true"></span>Instant answers · a person replies to messages</p>
+      </div>
+      <button class="asst__x" type="button" aria-label="Close assistant" data-asst-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="asst__log" role="log" aria-live="polite" aria-relevant="additions" data-asst-log></div>
+
+    <div class="asst__chips" data-asst-chips></div>
+
+    <form class="asst__input" data-asst-form autocomplete="off">
+      <label for="asst-text" class="sr-only">Type your question</label>
+      <input id="asst-text" type="text" maxlength="500" placeholder="Ask about hiring, jobs, services…" data-asst-text />
+      <button type="submit" aria-label="Send" data-asst-send>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="asst__foot">Automated assistant. See our <a href="/legal/privacy/">privacy policy</a>.</p>
+  </section>
+  <script type="application/json" data-asst-kb set:html={JSON.stringify(kb)}></script>
+</div>
+
+<style>
+  .asst { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 90; font-family: var(--font-sans); }
+  .asst__launch { display: inline-flex; align-items: center; gap: 0.6rem; height: 54px; padding: 0 1.15rem 0 0.95rem; border-radius: 999px; background: var(--c-obsidian); color: #fff; box-shadow: 0 10px 30px -10px rgba(17,17,19,.55), 0 0 0 1px rgba(255,255,255,.06); transition: transform 300ms var(--ease-out), background 300ms; }
+  .asst__launch:hover { transform: translateY(-2px); background: #1d1b2e; }
+  .asst__launch:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 3px; }
+  .asst__launch-icon { position: relative; width: 24px; height: 24px; }
+  .asst__launch-icon svg { position: absolute; inset: 0; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: opacity 250ms, transform 300ms var(--ease-out); }
+  .asst__launch-icon .i-close { opacity: 0; transform: rotate(-45deg); }
+  .asst__launch[aria-expanded='true'] .i-chat { opacity: 0; transform: rotate(45deg); }
+  .asst__launch[aria-expanded='true'] .i-close { opacity: 1; transform: none; }
+  .asst__launch-label { font-size: 0.875rem; font-weight: 560; }
+  @media (max-width: 520px) { .asst__launch { width: 54px; padding: 0; justify-content: center; } .asst__launch-label { display: none; } }
+
+  .asst__panel { position: absolute; right: 0; bottom: 68px; width: min(390px, calc(100vw - 32px)); height: min(600px, calc(100vh - 110px)); height: min(600px, calc(100dvh - 110px)); display: flex; flex-direction: column; background: #fff; color: var(--c-ink); border: 1px solid var(--c-line); border-radius: 4px; box-shadow: 0 30px 80px -30px rgba(17,17,19,.5), 0 2px 8px rgba(17,17,19,.06); overflow: hidden; transform-origin: bottom right; }
+  .asst__panel[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) { .asst__panel:not([hidden]) { animation: asstIn 380ms var(--ease-out); } }
+  @keyframes asstIn { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+  @media (max-width: 520px) { .asst__panel { position: fixed; left: 8px; right: 8px; bottom: 80px; width: auto; height: calc(100dvh - 96px); } }
+
+  .asst__head { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; background: var(--c-obsidian); color: #fff; }
+  .asst__avatar { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #222029; font-family: var(--font-display); font-size: 1.35rem; flex: none; }
+  .asst__avatar i { position: absolute; right: 8px; bottom: 10px; width: 5px; height: 5px; background: var(--c-lavender-ink); }
+  .asst__title { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.005em; line-height: 1.2; }
+  .asst__sub { font-size: 0.75rem; color: var(--c-dark-muted); display: flex; align-items: center; gap: 0.4rem; }
+  .asst__dot { width: 7px; height: 7px; border-radius: 50%; background: #3fb27f; }
+  .asst__x { margin-left: auto; width: 36px; height: 36px; display: grid; place-items: center; color: #fff; border-radius: 50%; }
+  .asst__x:hover { background: rgba(255,255,255,.1); }
+  .asst__x:focus-visible { outline: 2px solid var(--c-lavender); }
+  .asst__x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+  .asst__log { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; background: linear-gradient(#fbfaf8, #fff 120px); overscroll-behavior: contain; }
+  .asst__log :global(.m) { max-width: 86%; padding: 0.65rem 0.85rem; font-size: 0.875rem; line-height: 1.5; border-radius: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+  .asst__log :global(.m--bot) { align-self: flex-start; background: var(--c-ivory); border-bottom-left-radius: 4px; }
+  .asst__log :global(.m--me) { align-self: flex-end; background: var(--c-obsidian); color: #fff; border-bottom-right-radius: 4px; }
+  .asst__log :global(.m--ok) { background: #eaf6ef; color: #17533a; }
+  .asst__log :global(.m--err) { background: #fdf1ef; color: #8f1d12; }
+  .asst__log :global(.m a) { color: var(--c-indigo); font-weight: 560; }
+  .asst__log :global(.links) { display: flex; flex-wrap: wrap; gap: 0.4rem; align-self: flex-start; max-width: 92%; }
+  .asst__log :global(.links a) { display: inline-flex; align-items: center; min-height: 34px; padding: 0.35rem 0.8rem; border: 1px solid var(--c-indigo); color: var(--c-indigo); border-radius: 999px; font-size: 0.8rem; font-weight: 560; text-decoration: none; background: #fff; transition: background 200ms, color 200ms; }
+  .asst__log :global(.links a:hover) { background: var(--c-indigo); color: #fff; }
+  .asst__log :global(.typing) { align-self: flex-start; display: inline-flex; gap: 4px; padding: 0.8rem 0.9rem; background: var(--c-ivory); border-radius: 14px; border-bottom-left-radius: 4px; }
+  .asst__log :global(.typing i) { width: 6px; height: 6px; border-radius: 50%; background: var(--c-graphite); animation: blink 1.2s infinite; }
+  .asst__log :global(.typing i:nth-child(2)) { animation-delay: .2s; }
+  .asst__log :global(.typing i:nth-child(3)) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+  .asst__chips { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.55rem 1rem; border-top: 1px solid var(--c-line); scrollbar-width: none; }
+  .asst__chips:empty { display: none; }
+  .asst__chips :global(button) { flex: none; min-height: 34px; padding: 0.3rem 0.8rem; border: 1px solid var(--c-line-strong); border-radius: 999px; font-size: 0.8rem; font-weight: 520; background: #fff; transition: border-color 200ms, background 200ms; }
+  .asst__chips :global(button:hover) { border-color: var(--c-indigo); background: var(--c-indigo-wash); }
+  .asst__chips :global(button:focus-visible) { outline: 2px solid var(--c-indigo); outline-offset: 1px; }
+
+  .asst__input { display: flex; gap: 0.5rem; padding: 0.7rem 0.8rem; border-top: 1px solid var(--c-line); }
+  .asst__input input { flex: 1; min-width: 0; height: 44px; padding: 0 0.85rem; border: 1px solid var(--c-line-strong); border-radius: 999px; font-size: 0.9rem; background: #fff; }
+  .asst__input input:focus { outline: none; border-color: var(--c-indigo); box-shadow: 0 0 0 3px rgba(81,70,166,.18); }
+  .asst__input button { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--c-indigo); color: #fff; }
+  .asst__input button:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 2px; }
+  .asst__input button[disabled] { opacity: .5; }
+  .asst__input svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .asst__foot { font-size: 0.7rem; color: var(--c-muted); text-align: center; padding: 0 0.8rem 0.6rem; }
+  .asst__foot a { color: inherit; }
+
+  @media print { .asst { display: none; } }
+</style>
+
+<script>
+  import { initAssistant } from '../scripts/assistant';
+  initAssistant();
+</script>

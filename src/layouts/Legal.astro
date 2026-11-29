@@ -4,16 +4,21 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 interface Props { title: string; description: string; updated: string }
 const { title, description, updated } = Astro.props;
 ---
-<Base title={`${title} (Draft)`} description={description} noindex>
-  <div class="draft-banner">
-    <div class="container"><strong>Draft</strong>This document is a draft prepared for review by Swypro and its legal adviser. It is not yet in effect.</div>
-  </div>
+<Base title={title} description={description}>
   <section class="section section--tight">
     <div class="container container--narrow">
       <Breadcrumbs items={[{ label: 'Legal' }, { label: title }]} />
       <h1 class="display d-5" style="margin-top: var(--s-7)">{title}</h1>
-      <p class="muted small" style="margin-top: var(--s-4)">Draft version · last edited {updated}</p>
-      <div class="prose" style="margin-top: var(--s-7)"><slot /></div>
+      <p class="muted small" style="margin-top: var(--s-4)">Last updated: {updated}</p>
+      <div class="prose legal" style="margin-top: var(--s-7)"><slot /></div>
     </div>
   </section>
 </Base>
+<style>
+  .legal :global(table) { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .legal :global(th), .legal :global(td) { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--c-line); }
+  .legal :global(th) { font-weight: 600; }
+  .legal :global(.toc) { list-style: none; padding: var(--s-5); background: var(--c-ivory); columns: 2; column-gap: var(--s-6); }
+  @media (max-width: 600px) { .legal :global(.toc) { columns: 1; } }
+  .legal :global(.toc li) { margin: 0 0 0.35rem; break-inside: avoid; }
+</style>
