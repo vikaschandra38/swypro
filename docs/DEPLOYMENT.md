@@ -1,6 +1,6 @@
 # Deployment
 
-**Nothing has been deployed.** The live swypro.com site is still served from the `main` branch's legacy files. Do not change DNS or merge to `main` without founder approval.
+The live swypro.com is served by GitHub Pages from this repository.
 
 ## Build locally
 
@@ -13,7 +13,19 @@ npm test           # Playwright (uses installed Google Chrome)
 
 Requires Node 22+.
 
-## Recommended: Cloudflare Pages (free plan)
+## Chosen setup: GitHub Pages via GitHub Actions (free, no DNS change)
+
+swypro.com already points to GitHub Pages (185.199.108–111.153), so the new site keeps the same host:
+
+1. **Repository owner, once:** Settings → Pages → Build and deployment → Source: **GitHub Actions**. The current site stays up until the next deployment.
+2. Merge the redesign PR into `main`. `.github/workflows/deploy.yml` builds the site and publishes `dist/` (including `CNAME` = swypro.com).
+3. Check the run under the Actions tab, then visit https://swypro.com.
+
+**Rollback:** set the Pages source back to "Deploy from a branch: main / (root)" and revert the merge.
+
+Limitation: GitHub Pages ignores `public/_headers`, so the CSP and security headers apply only if the site later moves to Cloudflare Pages.
+
+## Alternative: Cloudflare Pages (free plan)
 
 1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → select this repository.
 2. Build command `npm run build`; output directory `dist`; environment variable `NODE_VERSION=22`.
@@ -22,10 +34,6 @@ Requires Node 22+.
 5. `public/_headers` is applied automatically (security headers and the CSP).
 
 Check Cloudflare's current free-plan limits at the time of setup.
-
-## Alternative: GitHub Pages (current host)
-
-GitHub Pages does not read `_headers`, so the CSP and security headers would not apply. If you stay on GitHub Pages, deploy with the official Astro GitHub Action (`withastro/action`), keep `public/CNAME` containing `swypro.com`, and accept the weaker header setup.
 
 ## Before launch checklist
 
