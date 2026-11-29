@@ -6,7 +6,7 @@
 |---|---|---|
 | Email | info@swypro.com | Contact, footer, mailto links, JSON-LD |
 | Phone / WhatsApp | +1 647-872-7236 | Contact, footer, JSON-LD |
-| Address | 36 Elm Dr, Mississauga, ON L5B 0N3 | Contact page only (**confirm it is a business address**) |
+| Headquarters | Toronto, Ontario (matches LinkedIn) | Footer, contact, about, FAQ. The legacy Mississauga street address is no longer published. |
 | LinkedIn | linkedin.com/company/swypro-inc | Footer, contact, JSON-LD |
 | Facebook | facebook.com/people/Swypro-Inc/100094009957394 | Footer, JSON-LD |
 | Positioning | "Identify, Connect, Partner" | About page |
@@ -22,7 +22,7 @@ Home · About · Our Approach · Leadership · Contact · Careers · Solutions o
 ## Needed from the founder before launch
 
 1. **Legal name** as registered ("Swypro Inc." vs "SWIPRO INC." in the legacy footer).
-2. **Address:** publish the full street address, or only "Mississauga, Ontario"?
+2. **Address:** decided: Toronto, Ontario, city only.
 3. **Leadership profiles:** names, titles, bios, LinkedIn and professional photos with consent.
 4. **Founding year, team size and company story** (About page).
 5. **Service readiness:** contractor employment model (employees vs incorporated contractors), payroll, insurance (CGL, E&O, cyber), WSIB, fee and guarantee terms, conversion fees.

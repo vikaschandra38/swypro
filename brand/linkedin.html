@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'IS'; src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'IS'; font-style: italic; src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: #888; }
+  .art { position: relative; overflow: hidden; }
+  .dot { display: inline-block; background: #5146A6; }
+
+  /* 1. Logo: monogram (best at small sizes) */
+  #logo-mark { width: 400px; height: 400px; background: #111113; display: grid; place-items: center; }
+  #logo-mark .m { font-family: 'IS'; color: #fff; font-size: 300px; line-height: 1; letter-spacing: -0.04em; display: flex; align-items: baseline; transform: translate(4px, -14px); }
+  #logo-mark .dot { width: 46px; height: 46px; margin-left: 6px; background: #8C82D6; }
+
+  /* 2. Logo: full wordmark on white */
+  #logo-word { width: 400px; height: 400px; background: #fff; display: grid; place-items: center; }
+  #logo-word .w { font-family: 'IS'; color: #111113; font-size: 118px; letter-spacing: -0.03em; display: flex; align-items: baseline; transform: translateY(-6px); }
+  #logo-word .dot { width: 19px; height: 19px; margin-left: 5px; }
+
+  /* 3. Cover banner 1128 x 191 */
+  #banner { width: 1128px; height: 191px; background: #111113; color: #fff; }
+  #banner .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; mask-image: linear-gradient(90deg, transparent 20%, #000 70%); -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 70%); }
+  #banner svg.orbit { position: absolute; right: -60px; top: 50%; transform: translateY(-50%); }
+  #banner .copy { position: absolute; left: 330px; top: 38px; }
+  #banner h1 { white-space: nowrap; font-family: 'IS'; font-weight: 400; font-size: 46px; line-height: 1.0; letter-spacing: -0.02em; }
+  #banner h1 em { color: #B9B2DD; }
+  #banner p { font-family: 'Inter'; font-size: 13px; font-weight: 520; letter-spacing: 0.14em; text-transform: uppercase; color: #A8A8B2; margin-top: 20px; white-space: nowrap; display: flex; gap: 14px; align-items: center; }
+  #banner p i { width: 4px; height: 4px; background: #8C82D6; display: inline-block; }
+</style>
+</head>
+<body>
+  <div class="art" id="logo-mark"><span class="m">S<span class="dot"></span></span></div>
+  <br />
+  <div class="art" id="logo-word"><span class="w">Swypro<span class="dot"></span></span></div>
+  <br />
+  <div class="art" id="banner">
+    <div class="grid"></div>
+    <svg class="orbit" width="420" height="420" viewBox="0 0 420 420" fill="none" stroke="rgba(255,255,255,.18)">
+      <circle cx="210" cy="210" r="200" /><circle cx="210" cy="210" r="150" /><circle cx="210" cy="210" r="100" stroke="rgba(185,178,221,.45)" />
+      <circle cx="210" cy="10" r="5" fill="#8C82D6" stroke="none" /><circle cx="60" cy="210" r="3.5" fill="#fff" stroke="none" /><circle cx="281" cy="139" r="4" fill="#fff" stroke="none" />
+    </svg>
+    <div class="copy">
+      <h1>Technology talent,<br />chosen with an <em>engineer’s eye.</em></h1>
+      <p>IT Staffing <i></i> Permanent Recruitment <i></i> Contract-to-Hire</p>
+    </div>
+  </div>
+</body>
+</html>

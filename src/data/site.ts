@@ -16,12 +16,10 @@ export const site = {
   whatsapp: 'https://api.whatsapp.com/send?phone=16478727236',
   linkedin: 'https://www.linkedin.com/company/swypro-inc',
   facebook: 'https://www.facebook.com/people/Swypro-Inc/100094009957394',
-  /** From the legacy contact page. Confirm it is a business address suitable for publication. */
+  /** Headquarters city, matching the LinkedIn page. No street address is published. */
   address: {
-    street: '36 Elm Dr',
-    city: 'Mississauga',
+    city: 'Toronto',
     region: 'ON',
-    postal: 'L5B 0N3',
     country: 'Canada',
   },
   /** While true, "For founder review" notes render on the site. Set to false before launch. */

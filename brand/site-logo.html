@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'IS'; src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'IS'; font-style: italic; src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); }
+  :root { --white:#fff; --ink:#111113; --ivory:#F5F3EF; --indigo:#5146A6; --lav:#B9B2DD; --muted:#5B5B64; }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: #888; padding: 20px; display: grid; gap: 20px; justify-items: start; }
+
+  /* The website wordmark: Instrument Serif + indigo square full stop */
+  .wm { font-family: 'IS'; font-weight: 400; letter-spacing: -0.03em; line-height: 1; display: inline-flex; align-items: baseline; }
+  .wm i { display: inline-block; width: .15em; height: .15em; margin-left: .05em; background: var(--indigo); }
+  .eyebrow { font-family: 'Inter'; font-weight: 580; text-transform: uppercase; letter-spacing: .2em; display: inline-flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; opacity: .7; }
+
+  /* ---- LinkedIn logo, light (matches website header) ---- */
+  .sq { position: relative; width: 400px; height: 400px; overflow: hidden; display: grid; align-content: center; justify-items: center; gap: 22px; }
+  .sq.light { background: var(--white); color: var(--ink); }
+  .sq.light::after { content: ''; position: absolute; inset: 0; border: 1px solid rgba(17,17,19,.08); }
+  .sq .wm { font-size: 104px; }
+  .sq .eyebrow { font-size: 11.5px; color: var(--indigo); }
+  .sq .rule { position: absolute; left: 36px; right: 36px; height: 1px; background: rgba(17,17,19,.11); }
+  .sq .rule.t { top: 36px; } .sq .rule.b { bottom: 36px; }
+  .sq .corner { position: absolute; font-family: 'Inter'; font-size: 10px; letter-spacing: .14em; color: var(--muted); font-weight: 560; }
+  .sq .corner.tl { top: 46px; left: 36px; } .sq .corner.tr { top: 46px; right: 36px; }
+  .sq .corner.bl { bottom: 46px; left: 36px; } .sq .corner.br { bottom: 46px; right: 36px; }
+
+  /* ---- LinkedIn logo, dark (matches website footer) ---- */
+  .sq.dark { background: var(--ink); color: var(--white); }
+  .sq.dark .wm i { background: var(--lav); }
+  .sq.dark .eyebrow { color: var(--lav); }
+  .sq.dark .rule { background: rgba(255,255,255,.13); }
+  .sq.dark .corner { color: #A8A8B2; }
+
+  .sq.simple { gap: 26px; }
+  .sq.simple .wm { font-size: 128px; transform: translateX(6px); }
+  .sq.simple .eyebrow { font-size: 14px; letter-spacing: .24em; }
+
+  /* ---- Horizontal logo ---- */
+  .hz { width: 900px; height: 240px; display: grid; place-items: center; }
+  .hz .wm { font-size: 150px; }
+  .hz.light { background: var(--white); color: var(--ink); }
+  .hz.dark { background: var(--ink); color: var(--white); }
+  .hz.dark .wm i { background: var(--lav); }
+
+  /* ---- LinkedIn cover 1128x191: same look as the website hero ---- */
+  #banner { position: relative; width: 1128px; height: 191px; background: var(--white); color: var(--ink); overflow: hidden; border-bottom: 1px solid rgba(17,17,19,.11); }
+  #banner .copy { position: absolute; left: 320px; top: 30px; }
+  #banner .eyebrow { font-size: 10.5px; color: var(--indigo); }
+  #banner h1 { font-family: 'IS'; font-weight: 400; font-size: 46px; line-height: .98; letter-spacing: -0.02em; margin-top: 12px; white-space: nowrap; }
+  #banner h1 em { color: var(--indigo); }
+  #banner .orbit { position: absolute; right: 40px; top: 50%; width: 330px; height: 330px; transform: translateY(-50%); }
+  #banner .orbit svg { width: 100%; height: 100%; fill: none; stroke: rgba(17,17,19,.2); }
+  #banner .lbl { position: absolute; font-family: 'Inter'; font-size: 10.5px; font-weight: 520; background: #fff; border: 1px solid rgba(17,17,19,.11); padding: 4px 9px; white-space: nowrap; box-shadow: 0 1px 2px rgba(17,17,19,.06), 0 8px 24px -12px rgba(17,17,19,.18); transform: translate(-50%, -50%); }
+  #banner .ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; border-top: 1px solid rgba(17,17,19,.11); display: flex; align-items: center; gap: 28px; padding-left: 320px; font-family: 'IS'; font-size: 15px; color: var(--muted); white-space: nowrap; background: var(--ivory); }
+</style>
+</head>
+<body>
+  <div class="sq light" id="logo-light">
+    <span class="rule t"></span><span class="rule b"></span>
+    <span class="corner tl">IT RECRUITMENT</span><span class="corner tr">CANADA</span>
+    <span class="wm">Swypro<i></i></span>
+    <span class="eyebrow">Technology talent</span>
+    <span class="corner bl">SWYPRO.COM</span><span class="corner br">CONTRACT · PERMANENT</span>
+  </div>
+
+  <div class="sq dark" id="logo-dark">
+    <span class="rule t"></span><span class="rule b"></span>
+    <span class="corner tl">IT RECRUITMENT</span><span class="corner tr">CANADA</span>
+    <span class="wm">Swypro<i></i></span>
+    <span class="eyebrow">Technology talent</span>
+    <span class="corner bl">SWYPRO.COM</span><span class="corner br">CONTRACT · PERMANENT</span>
+  </div>
+
+  <div class="sq dark simple" id="logo-dark-simple"><span class="wm">Swypro<i></i></span><span class="eyebrow">Technology talent</span></div>
+
+  <div class="hz light" id="wordmark-light"><span class="wm">Swypro<i></i></span></div>
+  <div class="hz dark" id="wordmark-dark"><span class="wm">Swypro<i></i></span></div>
+
+  <div id="banner">
+    <div class="copy">
+      <span class="eyebrow">IT Recruitment · Canada</span>
+      <h1>Technology talent,<br />chosen with an <em>engineer’s eye.</em></h1>
+    </div>
+    <div class="orbit">
+      <svg viewBox="0 0 330 330"><circle cx="165" cy="165" r="150"/><circle cx="165" cy="165" r="105"/><circle cx="165" cy="165" r="55" fill="#F5F3EF" stroke="rgba(17,17,19,.11)"/><circle cx="165" cy="15" r="4.5" fill="#111113" stroke="none"/><circle cx="165" cy="60" r="4" fill="#5146A6" stroke="none"/><circle cx="270" cy="165" r="3" fill="#74747D" stroke="none"/></svg>
+      <span class="lbl" style="left:22%;top:36%">Software Engineering</span>
+      <span class="lbl" style="left:84%;top:40%">Cloud &amp; DevOps</span>
+      <span class="lbl" style="left:50%;top:58%">Data Engineering</span>
+      <span class="lbl" style="left:78%;top:66%">Cybersecurity</span>
+    </div>
+    <div class="ticker"><span>Java</span><span>·</span><span>Kubernetes</span><span>·</span><span>Azure</span><span>·</span><span>Databricks</span><span>·</span><span>Kafka</span><span>·</span><span>Okta</span><span>·</span><span>Salesforce</span><span>·</span><span>Playwright</span></div>
+  </div>
+</body>
+</html>
