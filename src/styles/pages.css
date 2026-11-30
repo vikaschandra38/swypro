@@ -57,9 +57,6 @@ a.tile:hover { background: var(--c-ivory); }
 .pull em { color: var(--c-indigo); }
 .section--dark .pull em { color: var(--c-lavender-ink); }
 
-/* Placeholder block (missing business content) */
-.placeholder { border: 1px dashed var(--c-line-strong); padding: var(--s-6); display: grid; gap: var(--s-3); background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(81, 70, 166, 0.035) 10px 20px); }
-.placeholder__tag { font-size: var(--step--2); text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-indigo); font-weight: 650; }
 
 /* Accordion (FAQ) */
 .qa { border-top: 1px solid var(--c-line); }

@@ -9,7 +9,6 @@ export type Solution = {
   fit: string[];
   steps: { title: string; text: string }[];
   includes: string[];
-  review?: string;
 };
 
 export const solutions: Solution[] = [
@@ -36,8 +35,6 @@ export const solutions: Solution[] = [
       { title: 'Assignment support', text: 'We stay in contact with you and the consultant through the assignment.' },
     ],
     includes: ['Documented evaluation for each candidate', 'Reference and background check coordination', 'Single point of contact', 'Extension and transition planning'],
-    review:
-      'Confirm the employment model for contractors (incorporated vs. employee), payroll arrangements and insurance coverage before publishing operational details.',
   },
   {
     slug: 'permanent-recruitment',
@@ -62,7 +59,6 @@ export const solutions: Solution[] = [
       { title: 'Offer and onboarding', text: 'We help close the offer and stay in touch through the first months.' },
     ],
     includes: ['Role and market calibration', 'Direct candidate outreach', 'Structured evaluation notes', 'Offer and resignation support'],
-    review: 'Confirm fee model and replacement guarantee terms before publishing them.',
   },
   {
     slug: 'contract-to-hire',
@@ -87,7 +83,6 @@ export const solutions: Solution[] = [
       { title: 'Permanent hire', text: 'We manage the transition to your payroll.' },
     ],
     includes: ['Conversion terms agreed in advance', 'Check-ins during the contract', 'Structured conversion review', 'Transition coordination'],
-    review: 'Confirm conversion fee structure and minimum contract term before publishing.',
   },
 ];
 

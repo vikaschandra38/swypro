@@ -77,7 +77,7 @@ const profiles = [
                     {['Kafka', 'Terraform', 'Financial services'].map((c) => <li class="jp-chip" data-at="2">{c}</li>)}
                   </ul>
                   <div class="jp-actions" data-at="2">
-                    <span class="jp-btn" data-pt="confirm">Confirm intake</span>
+                    <button type="button" class="jp-btn" data-pt="confirm" data-act="3">Confirm intake</button>
                     <span class="jp-status" data-at="3"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Intake confirmed with hiring manager</span>
                   </div>
                 </div>
@@ -90,9 +90,9 @@ const profiles = [
                 <div class="jp2__criteria">
                   <p class="jp-label">Sourcing criteria</p>
                   <ul class="jp2__filters" role="list">
-                    <li class="jp-filter" data-on="2" data-pt="f1">Spark + Azure data stack</li>
-                    <li class="jp-filter" data-on="3" data-pt="f2">Regulated financial data</li>
-                    <li class="jp-filter" data-on="3">7+ years</li>
+                    <li><button type="button" class="jp-filter" data-on="2" data-pt="f1" data-act="2">Spark + Azure data stack</button></li>
+                    <li><button type="button" class="jp-filter" data-on="3" data-pt="f2" data-act="4">Regulated financial data</button></li>
+                    <li><span class="jp-filter" data-on="3">7+ years</span></li>
                   </ul>
                   <p class="jp-label">Competency weighting</p>
                   <ul class="jp2__bars" role="list">
@@ -105,7 +105,7 @@ const profiles = [
                 </div>
                 <ul class="jp2__profiles" role="list">
                   {profiles.map((p, i) => (
-                    <li class:list={['jp-profile', { 'is-fit': p.fit }]} data-at="1" style={`--i:${i}`}>
+                    <li class:list={['jp-profile', { 'is-fit': p.fit }]} data-at="1" style={`--i:${i}`}><button type="button" class="jp-pick" aria-pressed="false" data-pick={p.id}><span class="sr-only">Select fictional candidate {p.id}</span></button>
                       <span class="jp-avatar" aria-hidden="true">{p.id}</span>
                       <span class="jp-profile__body">
                         <span class="jp-profile__name">Candidate {p.id} <span class="jp-profile__yrs">{p.yrs} yrs</span></span>
@@ -147,7 +147,7 @@ const profiles = [
                   </ul>
                   <p class="jp3__note" data-at="3">“Clear, practical answers on partitioning and late-arriving data.”</p>
                   <div class="jp-actions" data-at="1">
-                    <span class="jp-btn" data-pt="add">Add to shortlist</span>
+                    <button type="button" class="jp-btn" data-pt="add" data-act="4">Add to shortlist</button>
                     <span class="jp-status" data-at="4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Added</span>
                   </div>
                 </div>
@@ -173,7 +173,7 @@ const profiles = [
                   ))}
                 </ol>
                 <div class="jp-actions">
-                  <span class="jp-btn" data-pt="share">Share shortlist</span>
+                  <button type="button" class="jp-btn" data-pt="share" data-act="4">Share shortlist</button>
                   <span class="jp-status" data-at="4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Shared with the hiring manager, with evaluation notes</span>
                 </div>
               </div>
@@ -189,6 +189,7 @@ const profiles = [
                       <li data-done={i + 2} style={`--i:${i}`}><span class="jp5__dot" aria-hidden="true"></span><span>{t}</span></li>
                     ))}
                   </ol>
+                  <div class="jp-actions"><button type="button" class="jp-btn jp5__advance" data-advance>Advance onboarding</button></div>
                 </div>
                 <div class="jp5__start" data-at="6" data-pt="start">
                   <p class="jp-label">Assignment start</p>
@@ -214,6 +215,9 @@ const profiles = [
               <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5 11 7l-7 4.5z" fill="currentColor"/></svg>
             </button>
             <button class="journey__ctrl" data-journey-next aria-label="Next stage"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+            <button class="journey__ctrl journey__ctrl--text" data-journey-replay>Replay</button>
+            <button class="journey__ctrl journey__ctrl--text" data-journey-reset>Reset</button>
+            
           </div>
           <p class="journey__disclaimer">Illustrative only. Candidates, scores and requirement details are fictional. This shows how our recruiters work through a search; it is not a software product or an automated matching tool.</p>
         </div>
@@ -269,6 +273,14 @@ const profiles = [
   .jp-chip.is-strong { background: var(--c-indigo-wash); border-color: #cbc5ea; color: var(--c-indigo-deep); }
   .jp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-5); }
   .jp-btn { display: inline-flex; align-items: center; min-height: 38px; padding: 0.45rem 0.95rem; background: var(--c-obsidian); color: var(--c-white); font-size: 0.8rem; font-weight: 560; border-radius: 2px; transition: transform 160ms var(--ease-out), background 300ms; }
+  .jp-btn:hover { background: var(--c-indigo); }
+  .jp-btn:focus-visible, .jp-filter:focus-visible, .jp-pick:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 2px; }
+  .jp-profile { position: relative; }
+  .jp-pick { position: absolute; inset: 0; width: 100%; border-radius: 2px; cursor: pointer; }
+  .jp-profile.is-picked { border-color: var(--c-indigo) !important; box-shadow: 0 0 0 2px var(--c-indigo) inset; opacity: 1 !important; filter: none !important; }
+  .jp-profile.is-picked::after { content: "Selected"; position: absolute; right: 6px; top: 6px; font-size: 0.62rem; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; color: var(--c-indigo); }
+  .jp-filter { width: 100%; text-align: left; cursor: pointer; }
+  .jp5__advance { justify-self: start; }
   .jp-btn.is-pressed { transform: scale(0.95); background: var(--c-indigo); }
   .jp-status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: #23633f; font-weight: 520; }
   .jp-status svg, .jp3__checks svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; flex: none; }
@@ -375,6 +387,8 @@ const profiles = [
   .journey__controls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-4) var(--s-6); margin-top: var(--s-5); }
   .journey__buttons { display: flex; gap: 0.4rem; }
   .journey__ctrl { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--c-dark-line); color: var(--c-white); border-radius: 50%; transition: background 300ms, border-color 300ms, color 300ms; }
+  .journey__ctrl--text { width: auto; padding: 0 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 560; }
+  .journey__ctrl:focus-visible { outline: 2px solid var(--c-lavender); outline-offset: 2px; }
   .journey__ctrl:hover { background: var(--c-white); color: var(--c-obsidian); border-color: var(--c-white); }
   .journey__ctrl--play .i-play { display: none; }
   .journey__ctrl--play.is-paused .i-play { display: block; }

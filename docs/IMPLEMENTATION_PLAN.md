@@ -8,7 +8,7 @@
 | 4. Design system and motion | Done | Tokens, primitives, page kit, motion runtime |
 | 5. Homepage and Talent Journey | Done | 10 sections plus the signature demo |
 | 6. Remaining pages | Done | 34 pages |
-| 7. Accessibility, SEO, performance | Done | See TEST_REPORT.md |
+| 7. Accessibility, SEO, performance | Done | See FUNCTIONAL_TEST_REPORT.md |
 | 8. Playwright and screenshots | Done | 165 tests; screenshots at 390, 820 and 1440 px |
 | 9. Visual audit | Done, first pass | Fixed: headline class collision, hidden panels overridden by CSS, rotator gap, mobile hero label overlap, missing mobile stage titles, invisible footer button text, faint chip borders, two contrast and ARIA findings |
 | 10. Deployment-ready build | Done | `npm run build` produces `dist/`; not deployed |

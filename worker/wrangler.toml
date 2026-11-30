@@ -1,0 +1,27 @@
+# Swypro forms Worker. NOT deployed. See DEPLOYMENT_GUIDE.md, section "Forms Worker".
+name = "swypro-forms"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Public settings. Secrets (RESEND_API_KEY, TURNSTILE_SECRET, SCAN_TOKEN) are added with
+# `npx wrangler secret put NAME`, never written in this file.
+[vars]
+MODE = "test"                       # "test" sends nothing. Switch to "live" only after FOUNDER_DECISIONS.md D-01.
+ALLOWED_ORIGINS = "https://swypro.com,https://www.swypro.com"
+TO_EMAIL = "info@swypro.com"
+FROM_EMAIL = "Swypro Website <forms@swypro.com>"   # domain must be verified in Resend
+# SCAN_URL = "https://your-scanner.example/scan"   # required before accepting live attachments (D-07)
+# ALLOW_UNSCANNED = "false"
+
+# Private storage for résumés and job descriptions (no public access).
+# [[r2_buckets]]
+# binding = "ATTACHMENTS"
+# bucket_name = "swypro-attachments"
+
+# Workers rate limiting binding (check current Cloudflare docs for syntax):
+# [[ratelimits]]
+# name = "RATE_LIMITER"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 5
+#   period = 600

@@ -4,7 +4,6 @@ import PageHero from '../../components/PageHero.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Split from '../../components/Split.astro';
-import ReviewNote from '../../components/ReviewNote.astro';
 import { solutions, type Solution } from '../../data/solutions';
 import { expertise } from '../../data/expertise';
 
@@ -68,7 +67,6 @@ const others = solutions.filter((x) => x.slug !== s.slug);
       </div>
       <div class="stack" style="--flow: var(--s-6)">
         <ul class="ticks" role="list">{s.includes.map((x, i) => <li data-reveal style={`--i:${i}`}>{x}</li>)}</ul>
-        {s.review && <ReviewNote>{s.review}</ReviewNote>}
         <div data-reveal>
           <p class="eyebrow eyebrow--plain">Available across</p>
           <div class="related" style="margin-top: var(--s-4)">

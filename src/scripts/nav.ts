@@ -8,6 +8,8 @@ export function initNav() {
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   let openItem: HTMLElement | null = null;
   let hoverTimer = 0;
+  /** When the open menu was opened by hover; a click right after hovering should not close it. */
+  let hoverOpenedAt = 0;
 
   const setOpen = (item: HTMLElement | null) => {
     if (openItem === item) return;
@@ -25,11 +27,19 @@ export function initNav() {
 
   items.forEach((item) => {
     const trigger = item.querySelector<HTMLButtonElement>('[data-mega-trigger]')!;
-    trigger.addEventListener('click', () => setOpen(openItem === item ? null : item));
+    trigger.addEventListener('click', () => {
+      clearTimeout(hoverTimer);
+      if (openItem === item && performance.now() - hoverOpenedAt < 600) return; // just opened by hover: keep it open
+      hoverOpenedAt = 0;
+      setOpen(openItem === item ? null : item);
+    });
     if (finePointer) {
       item.addEventListener('pointerenter', () => {
         clearTimeout(hoverTimer);
-        hoverTimer = window.setTimeout(() => setOpen(item), openItem ? 0 : 120);
+        hoverTimer = window.setTimeout(() => {
+          if (openItem !== item) hoverOpenedAt = performance.now();
+          setOpen(item);
+        }, openItem ? 0 : 120);
       });
       item.addEventListener('pointerleave', () => {
         clearTimeout(hoverTimer);

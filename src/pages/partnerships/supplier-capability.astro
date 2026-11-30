@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Wordmark from '../../components/Wordmark.astro';
-import ReviewNote from '../../components/ReviewNote.astro';
 import { expertise } from '../../data/expertise';
 import { solutions } from '../../data/solutions';
 import { site } from '../../data/site';
@@ -21,11 +20,12 @@ const method = [
     <PageHero
       eyebrow="Partnerships · Supplier capability"
       title="Supplier capability / *statement*"
-      lede="A one-page summary for procurement teams, MSP program managers and vendor onboarding. Print it or save it as a PDF from the button below."
+      lede="A concise summary for procurement teams, MSP program managers and vendor onboarding. Download it as a PDF or print it."
       crumbs={[{ label: 'Partnerships' }, { label: 'Supplier capability' }]}
     >
       <div class="btn-row">
-        <button class="btn btn--accent" type="button" data-print>Print or save as PDF</button>
+        <a class="btn btn--accent" href="/swypro-supplier-capability.pdf" download>Download PDF</a>
+        <button class="btn btn--ghost" type="button" data-print>Print</button>
         <a class="btn btn--ghost" href="/contact/?for=partners#form">Request supplier documents</a>
       </div>
     </PageHero>
@@ -33,9 +33,6 @@ const method = [
 
   <section class="section section--ivory cap-wrap">
     <div class="container">
-      <div class="no-print" style="margin-bottom: var(--s-6)">
-        <ReviewNote>Every item marked “Confirm” must be verified with documents before this statement is shared externally. Never list licences, insurance, certifications, clients or supplier approvals that cannot be evidenced.</ReviewNote>
-      </div>
 
       <article class="sheet" aria-label="Swypro supplier capability statement">
         <header class="sheet__head">
@@ -79,17 +76,22 @@ const method = [
         </section>
 
         <section class="sheet__section">
+          <h3>Candidate consent and right to represent</h3>
+          <p>Every candidate gives explicit, documented consent before Swypro presents them for a specific role. We confirm right to represent in writing, check for duplicate submissions, and never submit speculative or unauthorized profiles. Candidates can withdraw consent at any time.</p>
+        </section>
+
+        <section class="sheet__section">
           <h3>Intended delivery model</h3>
           <p>Single accountable contact per client or program; documented submissions; regular status updates; check-ins with contractors through each assignment; reporting in the client’s or program’s required format.</p>
         </section>
 
         <section class="sheet__section">
           <h3>Supplier onboarding</h3>
-          <p>We complete supplier registration, questionnaires and compliance documentation as part of each client’s or program’s onboarding process. Procurement teams can request our supplier documentation at {site.email}.</p>
+          <p>We complete supplier registration, questionnaires and compliance documentation as part of each client’s or program’s onboarding process. Compliance, insurance and registration details are confirmed directly with each procurement team during onboarding. Contact {site.email}.</p>
         </section>
 
         <footer class="sheet__foot">
-          <p>Swypro does not currently claim approved or preferred supplier status with any organization, MSP or VMS program. Client references are available on request where clients have agreed.</p>
+          <p>Swypro does not currently claim approved or preferred supplier status with any organization, MSP or VMS program.</p>
           <p>Contact: {site.email} · {site.phone} · swypro.com</p>
         </footer>
       </article>

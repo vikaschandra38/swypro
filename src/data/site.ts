@@ -1,11 +1,11 @@
 /**
  * Verified company facts. Everything here was taken from the existing swypro.com
- * site (legacy/) unless it is marked `review`. Do not add claims (clients,
+ * site (legacy/) or the Swypro LinkedIn page. Do not add claims (clients,
  * licences, certifications, supplier approvals) without documented evidence.
  */
 export const site = {
   name: 'Swypro',
-  /** Legacy footer read "SWIPRO INC."; Facebook page reads "Swypro Inc". Confirm the registered legal name. */
+  /** Registered legal name to be confirmed: FOUNDER_DECISIONS.md D-03. */
   legalName: 'Swypro Inc.',
   url: 'https://swypro.com',
   description:
@@ -22,17 +22,31 @@ export const site = {
     region: 'ON',
     country: 'Canada',
   },
-  /** While true, "For founder review" notes render on the site. Set to false before launch. */
-  reviewMode: false,
-  /**
-   * Form delivery: FormSubmit (free) relays submissions to info@swypro.com.
-   * This endpoint was already in use on the legacy site.
-   */
-  form: {
+} as const;
+
+/**
+ * Form delivery mode, chosen at build time (see DEPLOYMENT_GUIDE.md):
+ *  - 'test'       (default) nothing leaves the browser; the UI says so clearly.
+ *  - 'worker'     posts to Swypro's own Cloudflare Worker (worker/), which validates,
+ *                 rate-limits, checks files and forwards to the inbox.
+ *  - 'formsubmit' legacy relay through formsubmit.co.
+ * Live collection of personal information must stay off until FOUNDER_DECISIONS.md D-01 is approved.
+ */
+export type FormMode = 'test' | 'worker' | 'formsubmit';
+const envMode = (import.meta.env.PUBLIC_FORMS_MODE ?? 'test') as string;
+export const forms = {
+  mode: (['test', 'worker', 'formsubmit'].includes(envMode) ? envMode : 'test') as FormMode,
+  workerEndpoint: (import.meta.env.PUBLIC_FORMS_ENDPOINT ?? '') as string,
+  turnstileSiteKey: (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '') as string,
+  formsubmit: {
     ajax: 'https://formsubmit.co/ajax/8205485e31d736b526edde8e2314aa53',
     post: 'https://formsubmit.co/8205485e31d736b526edde8e2314aa53',
   },
-} as const;
+  maxFileMB: 5,
+};
+/** Where the browser sends submissions, or '' in test mode. */
+export const formEndpoint =
+  forms.mode === 'worker' ? forms.workerEndpoint : forms.mode === 'formsubmit' ? forms.formsubmit.ajax : '';
 
 export const mail = (subject: string, body = '') =>
   `mailto:${site.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;

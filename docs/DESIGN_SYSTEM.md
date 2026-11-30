@@ -34,8 +34,6 @@ Editorial Ledger won on premium feel, staffing relevance (it reads like a seriou
 | Facts `.facts` | commitments | Definition rows |
 | `.ticks` | lists | Indigo check marks |
 | `.qa` | FAQ | Native `<details>` |
-| `ReviewNote` | anywhere | Dashed lavender note, shown while `site.reviewMode` is true |
-| `.placeholder` | missing content | Striped box with "content needed" tag |
 | `PageHero`, `CtaBand`, `Breadcrumbs`, `Split`, `Glyph`, `IndustryArt`, `Wordmark` | `src/components` | |
 
 ## Iconography and illustration

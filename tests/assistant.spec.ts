@@ -1,6 +1,10 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
 
-const FORM_URL = /formsubmit\.co\/ajax\//;
+const FORM_URL = 'https://forms.swypro.test/api/submit';
+const useLive = (page: Page) =>
+  page.evaluate((u) => {
+    document.querySelector<HTMLElement>('[data-assistant]')!.dataset.endpoint = u;
+  }, FORM_URL);
 
 async function openAssistant(page: Page) {
   await page.getByRole('button', { name: /Ask Swypro/ }).click();
@@ -83,6 +87,7 @@ test.describe('Swypro Assistant', () => {
   test('takes a message: validates name and email, then delivers it', async ({ page }) => {
     const calls: Request[] = [];
     await page.route(FORM_URL, (route) => { calls.push(route.request()); route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }); });
+    await useLive(page);
     const panel = await openAssistant(page);
     await panel.locator('.asst__chips').getByRole('button', { name: 'Talk to a person' }).click();
     await expect(panel.locator('.m--bot').last()).toContainText('What is your name?');
@@ -101,6 +106,7 @@ test.describe('Swypro Assistant', () => {
 
   test('reports a failed delivery honestly and offers the contact form', async ({ page }) => {
     await page.route(FORM_URL, (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }));
+    await useLive(page);
     const panel = await openAssistant(page);
     await panel.locator('.asst__chips').getByRole('button', { name: 'Talk to a person' }).click();
     await expect(panel.locator('.m--bot').last()).toContainText('What is your name?');
@@ -111,6 +117,20 @@ test.describe('Swypro Assistant', () => {
     await expect(panel.locator('.m--err')).toContainText('not sent');
     await expect(panel.locator('.asst__log a[href="/contact/#form"]').last()).toBeVisible();
     await expect(panel.locator('.m--ok')).toHaveCount(0);
+  });
+
+  test('in test mode the assistant says plainly that nothing was sent', async ({ page }) => {
+    let posts = 0;
+    page.on('request', (r) => { if (r.method() === 'POST') posts++; });
+    const panel = await openAssistant(page);
+    await panel.locator('.asst__chips').getByRole('button', { name: 'Talk to a person' }).click();
+    await expect(panel.locator('.m--bot').last()).toContainText('What is your name?');
+    await ask(page, 'Priya Nair');
+    await ask(page, 'priya@example.com');
+    await panel.getByLabel('Type your question').fill('Need a cloud architect.');
+    await panel.getByRole('button', { name: 'Send' }).click();
+    await expect(panel.locator('.m--test')).toContainText('nothing was sent');
+    expect(posts).toBe(0);
   });
 
   test('message flow can be cancelled', async ({ page }) => {

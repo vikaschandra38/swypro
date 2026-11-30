@@ -50,8 +50,11 @@ export function initJourney() {
   let last = 0;
   let raf = 0;
   let pos = { x: 40, y: 40 };
+  /** True after Reset: the visitor is exploring stages by hand. */
+  let handsOn = false;
 
   const setStep = (panel: HTMLElement, n: number) => {
+    panel.dataset.step = String(n);
     for (let i = 1; i <= FINAL; i++) panel.classList.toggle(`s${i}`, i <= n);
     panel.querySelectorAll<HTMLElement>('[data-on]').forEach((el) => el.classList.toggle('is-on', Number(el.dataset.on) <= n));
     panel.querySelectorAll<HTMLElement>('[data-done]').forEach((el) => el.classList.toggle('is-done', Number(el.dataset.done) <= n));
@@ -94,8 +97,9 @@ export function initJourney() {
     elapsed = 0;
     nextStep = 0;
     if (reduced || !playing) {
-      setStep(panels[current], FINAL);
-      tabs[current].style.setProperty('--prog', '1');
+      // After Reset, stages open at their current hands-on step; otherwise show them complete.
+      setStep(panels[current], handsOn && !reduced ? Math.max(Number(panels[current].dataset.step || 1), 1) : FINAL);
+      tabs[current].style.setProperty('--prog', handsOn ? '0' : '1');
     } else {
       setStep(panels[current], 0);
     }
@@ -139,6 +143,7 @@ export function initJourney() {
       cancelAnimationFrame(raf);
       raf = 0;
     } else {
+      handsOn = false;
       show(current);
       run();
     }
@@ -174,6 +179,93 @@ export function initJourney() {
     if (visible) run();
   }, { threshold: 0.35 }).observe(win);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
+
+  /* ---------- Hands-on demo controls (fictional data, nothing is sent) ---------- */
+  const stepOf = (p: HTMLElement) => Number(p.dataset.step || 0);
+  const announce = (msg: string) => (live.textContent = msg);
+  // A visitor interacting with the demo takes over from autoplay without skipping ahead.
+  const takeOver = () => {
+    if (!playing) return;
+    playing = false;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    playBtn.classList.add('is-paused');
+    playBtn.setAttribute('aria-label', 'Play the demonstration');
+    win.classList.remove('has-pointer');
+    tabs[current].style.setProperty('--prog', '1');
+  };
+  const press = (b: HTMLElement) => {
+    b.classList.add('is-pressed');
+    setTimeout(() => b.classList.remove('is-pressed'), 220);
+  };
+
+  root.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) =>
+    b.addEventListener('click', () => {
+      takeOver();
+      const panel = b.closest<HTMLElement>('[data-journey-panel]')!;
+      setStep(panel, Math.max(stepOf(panel), Number(b.dataset.act)));
+      press(b);
+      announce(`${b.textContent?.trim()}: done. This is a demonstration with fictional data; nothing is sent.`);
+    }),
+  );
+
+  const picks = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pick]'));
+  picks.forEach((b) =>
+    b.addEventListener('click', () => {
+      takeOver();
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      b.closest('.jp-profile')?.classList.toggle('is-picked', on);
+      announce(`Fictional candidate ${b.dataset.pick} ${on ? 'selected' : 'deselected'}.`);
+    }),
+  );
+
+  const advance = root.querySelector<HTMLButtonElement>('[data-advance]');
+  advance?.addEventListener('click', () => {
+    takeOver();
+    const panel = advance.closest<HTMLElement>('[data-journey-panel]')!;
+    const next = Math.min(Math.max(stepOf(panel), 1) + 1, 6);
+    setStep(panel, next);
+    press(advance);
+    const done = panel.querySelectorAll('.is-done');
+    const label = done[done.length - 1]?.textContent?.trim();
+    if (next >= 6) {
+      advance.disabled = true;
+      advance.textContent = 'Onboarding complete';
+      announce('Day one confirmed. Onboarding complete in this demonstration.');
+    } else if (label) announce(`${label}: complete.`);
+  });
+
+  const clearHandsOn = () => {
+    picks.forEach((b) => {
+      b.setAttribute('aria-pressed', 'false');
+      b.closest('.jp-profile')?.classList.remove('is-picked');
+    });
+    if (advance) {
+      advance.disabled = false;
+      advance.textContent = 'Advance onboarding';
+    }
+  };
+
+  root.querySelector('[data-journey-replay]')?.addEventListener('click', () => {
+    clearHandsOn();
+    handsOn = false;
+    show(0, true);
+    if (!reduced) setPlaying(true);
+    run();
+  });
+  root.querySelector('[data-journey-reset]')?.addEventListener('click', () => {
+    takeOver();
+    clearHandsOn();
+    handsOn = true;
+    // Every stage starts again from its first step.
+    panels.forEach((p) => setStep(p, reduced ? FINAL : 1));
+    show(0);
+    // Every stage starts again from its first step, ready to be explored by hand.
+    panels.forEach((p) => setStep(p, reduced ? FINAL : 1));
+    tabs.forEach((t) => t.style.setProperty('--prog', '0'));
+    announce('Demonstration reset to stage 1.');
+  });
 
   show(0);
   setPlaying(playing);
