@@ -1,7 +1,21 @@
 ---
 interface Props { items: { label: string; href?: string }[] }
 const { items } = Astro.props;
+const base = 'https://swypro.com';
+// Structured data: Google needs a URL for every crumb except the current page.
+const crumbs = [{ label: 'Home', href: '/' }, ...items.filter((it, i) => it.href || i === items.length - 1)];
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href ?? Astro.url.pathname, base).href,
+  })),
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
 <nav aria-label="Breadcrumb" class="crumbs">
   <ol role="list">
     <li><a href="/">Home</a></li>

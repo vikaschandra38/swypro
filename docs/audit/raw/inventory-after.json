@@ -1,0 +1,4312 @@
+[
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Swypro home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Compare engagement models” → /solutions/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Contract IT StaffingSpecialists for defined projects and pea” → /solutions/contract-it-staffing/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Permanent RecruitmentLong-term hires for core teams” → /solutions/permanent-recruitment/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Contract-to-HireWork together first, then convert” → /solutions/contract-to-hire/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “MSP & VMS PartnershipsSupplier approach for managed programs” → /partnerships/msp-vms/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Explore all expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Software Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Cloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Data Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Quality Engineering” → /expertise/quality-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Cybersecurity” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Infrastructure & SRE” → /expertise/infrastructure-sre/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Enterprise Applications” → /expertise/enterprise-applications/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Technology Leadership” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Start with financial services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Technology” → /industries/technology/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “View capability statement” → /partnerships/supplier-capability/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “MSP & VMS PartnershipsHow we intend to work inside your prog” → /partnerships/msp-vms/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Supplier CapabilitySpecializations, process, readiness” → /partnerships/supplier-capability/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Partner with SwyproPrimes, MSPs and delivery partners” → /partnerships/partner/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “About Swypro” → /about/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Our Approach” → /approach/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Careers” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Insights” → /insights/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “FAQ” → /faq/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Contact” → /contact/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Hire talent” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Contract IT Staffing” → /solutions/contract-it-staffing/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Permanent Recruitment” → /solutions/permanent-recruitment/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Contract-to-Hire” → /solutions/contract-to-hire/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “MSP & VMS Partnerships” → /partnerships/msp-vms/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Supplier Capability” → /partnerships/supplier-capability/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Partner with Swypro” → /partnerships/partner/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Technology talent,chosen with an enginee",
+  "interaction": "Link “I’m hiring” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Technology talent,chosen with an enginee",
+  "interaction": "Link “I’m an IT professional” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Link “Explore Software Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Link “Explore Cloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Link “Explore Data Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Link “Explore Cybersecurity” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Link “Explore Infrastructure & SRE” → /expertise/infrastructure-sre/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Link “Explore Quality Engineering” → /expertise/quality-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Link “Explore Enterprise Applications” → /expertise/enterprise-applications/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Link “Explore Technology Leadership” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "The right engagementfor the work ahead.",
+  "interaction": "Link “01Contract IT StaffingSkilled technology professionals for d” → /solutions/contract-it-staffing/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "The right engagementfor the work ahead.",
+  "interaction": "Link “02Permanent RecruitmentLong-term hires for core engineering,” → /solutions/permanent-recruitment/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "The right engagementfor the work ahead.",
+  "interaction": "Link “03Contract-to-HireBegin on contract, then convert to a perma” → /solutions/contract-to-hire/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "The right engagementfor the work ahead.",
+  "interaction": "Link “04MSP & VMS Supplier PartnershipsA disciplined supplier appr” → /partnerships/msp-vms/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Where technologyis consequential.",
+  "interaction": "Link “01Banking & Financial ServicesCore modernization, payments, ” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Where technologyis consequential.",
+  "interaction": "Link “02InsurancePolicy and claims platforms, actuarial data and d” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Where technologyis consequential.",
+  "interaction": "Link “03Government & Public SectorDigital services, modernization ” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Where technologyis consequential.",
+  "interaction": "Link “04TechnologySoftware companies, scale-ups and digital produc” → /industries/technology/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Built to workinside your program.",
+  "interaction": "Link “Supplier capability” → /partnerships/supplier-capability/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Built to workinside your program.",
+  "interaction": "Link “Our program approach” → /partnerships/msp-vms/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Your next roleshould make senseof your l",
+  "interaction": "Link “Send your résumé” → /contact/?for=professionals#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Your next roleshould make senseof your l",
+  "interaction": "Link “How we work with candidates” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Let’s talk aboutthe role.",
+  "interaction": "Link “EmployersHire technology talentTell us about the role, the t” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Let’s talk aboutthe role.",
+  "interaction": "Link “IT professionalsFind your next roleShare your experience and” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Let’s talk aboutthe role.",
+  "interaction": "Link “PartnersPartner with SwyproMSPs, primes and delivery partner” → /partnerships/partner/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “MSP & VMS” → /partnerships/msp-vms/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “All expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “About” → /about/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “info@swypro.com” → mailto:info@swypro.com",
+  "expected": "Opens email client (text link)",
+  "actual": "mailto link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “+1 647-872-7236” → tel:+16478727236",
+  "expected": "Starts a phone call",
+  "actual": "tel link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “LinkedIn (opens in a new tab)” → https://www.linkedin.com/company/swypro-inc",
+  "expected": "Opens external site",
+  "actual": "external link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “Facebook (opens in a new tab)” → https://www.facebook.com/people/Swypro-Inc/100094009957394",
+  "expected": "Opens external site",
+  "actual": "external link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “Privacy” → /legal/privacy/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “Terms” → /legal/terms/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Footer",
+  "interaction": "Link “Accessibility” → /legal/accessibility/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Assistant",
+  "interaction": "Link “privacy policy” → /legal/privacy/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Button “Solutions”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Button “Expertise”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Button “Industries”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Button “Partnerships”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Button “Company”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Button “Menu”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Button “01Software Engineering”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Button “02Cloud & DevOps”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Button “03Data Engineering”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Button “04Cybersecurity”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Button “05Infrastructure & SRE”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Button “06Quality Engineering”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Button “07Enterprise Applications”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Expertise explorer",
+  "interaction": "Button “08Technology Leadership”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “01Understand the requirementA structured intake on the work,”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “02Identify specialized talentSearch against competencies and”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “03Technical evaluationStructured technical conversation and ”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “04Curated shortlistA small number of documented profiles, ea”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “05Talent deliveryOffer, checks and onboarding coordinated th”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “Confirm intake”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Spark + Azure data stack”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Regulated financial data”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Select fictional candidate A”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Select fictional candidate B”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Select fictional candidate C”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Select fictional candidate D”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Select fictional candidate E”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Select fictional candidate F”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Select fictional candidate G”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Select fictional candidate H”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Add to shortlist”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Share shortlist”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "page",
+  "interaction": "Button “Advance onboarding”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “Previous stage”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “Pause the demonstration”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “Next stage”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “Replay”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Talent Journey",
+  "interaction": "Button “Reset”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Assistant",
+  "interaction": "Button “Ask Swypro”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Header",
+  "interaction": "Button “Close assistant”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/",
+  "component": "Assistant",
+  "interaction": "Button “Send”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/about/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/about/",
+  "component": "A recruitment firm thatonly does technol",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/about/",
+  "component": "section",
+  "interaction": "Link “Our approach” → /approach/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/about/",
+  "component": "section",
+  "interaction": "Link “Contact” → /contact/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/about/",
+  "component": "section",
+  "interaction": "Link “Careers” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/about/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/about/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "Five stages.Every search.No shortcuts.",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "Five stages.Every search.No shortcuts.",
+  "interaction": "Link “See it as an interactive demonstration” → /#talent-journey",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "Understand the requirement",
+  "interaction": "Link “01Understand the requirement” → #stage-1",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "Understand the requirement",
+  "interaction": "Link “02Identify specialized talent” → #stage-2",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "Understand the requirement",
+  "interaction": "Link “03Technical evaluation” → #stage-3",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "Understand the requirement",
+  "interaction": "Link “04Curated shortlist” → #stage-4",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "Understand the requirement",
+  "interaction": "Link “05Talent delivery” → #stage-5",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/approach/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Your next roleshould make senseof your l",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Your next roleshould make senseof your l",
+  "interaction": "Link “Send your résumé” → /contact/?for=professionals#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Your next roleshould make senseof your l",
+  "interaction": "Link “Follow us on LinkedIn (opens in a new tab)” → https://www.linkedin.com/company/swypro-inc",
+  "expected": "Opens external site",
+  "actual": "external link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Where weplace people",
+  "interaction": "Link “01Software Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Where weplace people",
+  "interaction": "Link “02Cloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Where weplace people",
+  "interaction": "Link “03Data Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Where weplace people",
+  "interaction": "Link “04Cybersecurity” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Where weplace people",
+  "interaction": "Link “05Infrastructure & SRE” → /expertise/infrastructure-sre/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Where weplace people",
+  "interaction": "Link “06Quality Engineering” → /expertise/quality-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Where weplace people",
+  "interaction": "Link “07Enterprise Applications” → /expertise/enterprise-applications/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Where weplace people",
+  "interaction": "Link “08Technology Leadership” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Open roles",
+  "interaction": "Link “Send your résumé” → /contact/?for=professionals#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Open roles",
+  "interaction": "Link “Follow Swypro on LinkedIn (opens in a new tab)” → https://www.linkedin.com/company/swypro-inc",
+  "expected": "Opens external site",
+  "actual": "external link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "section",
+  "interaction": "Link “privacy policy” → /legal/privacy/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Ready for a better-fitting role?",
+  "interaction": "Link “Send your résumé” → /contact/?for=professionals#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/careers/",
+  "component": "Ready for a better-fitting role?",
+  "interaction": "Link “Contact us” → /contact/?for=professionals#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "Let’s talk aboutthe role.",
+  "interaction": "Link “info@swypro.com” → mailto:info@swypro.com",
+  "expected": "Opens email client (text link)",
+  "actual": "mailto link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "Let’s talk aboutthe role.",
+  "interaction": "Link “+1 647-872-7236” → tel:+16478727236",
+  "expected": "Starts a phone call",
+  "actual": "tel link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "Let’s talk aboutthe role.",
+  "interaction": "Link “Message us (opens in a new tab)” → https://api.whatsapp.com/send?phone=16478727236",
+  "expected": "Opens external site",
+  "actual": "external link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "Let’s talk aboutthe role.",
+  "interaction": "Link “Swypro (opens in a new tab)” → https://www.linkedin.com/company/swypro-inc",
+  "expected": "Opens external site",
+  "actual": "external link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "Let’s talk aboutthe role.",
+  "interaction": "Link “info@swypro.com” → mailto:info@swypro.com",
+  "expected": "Opens email client (text link)",
+  "actual": "mailto link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "Let’s talk aboutthe role.",
+  "interaction": "Link “+1 647-872-7236” → tel:+16478727236",
+  "expected": "Starts a phone call",
+  "actual": "tel link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "Form",
+  "interaction": "Link “privacy policy” → /legal/privacy/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "Form",
+  "interaction": "Button “Send enquiry”",
+  "expected": "Visible, meaningful response",
+  "actual": "Updates the interface (state changed)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/contact/",
+  "component": "page",
+  "interaction": "Button “Send another enquiry”",
+  "expected": "Visible when relevant",
+  "actual": "Hidden at desktop width (shown on mobile or after another action)",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "Eight disciplines.One specialization.",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "section",
+  "interaction": "Link “01Software EngineeringBackend, full-stack, frontend and mobi” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "section",
+  "interaction": "Link “02Cloud & DevOpsCloud architects, platform and DevOps engine” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "section",
+  "interaction": "Link “03Data EngineeringData engineers, architects and analytics s” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "section",
+  "interaction": "Link “04CybersecuritySecurity architects, IAM, cloud security, SOC” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "section",
+  "interaction": "Link “05Infrastructure & SRESite reliability, network, systems and” → /expertise/infrastructure-sre/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "section",
+  "interaction": "Link “06Quality EngineeringTest automation, SDET, performance and ” → /expertise/quality-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "section",
+  "interaction": "Link “07Enterprise ApplicationsSalesforce, SAP, ServiceNow, Dynami” → /expertise/enterprise-applications/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "section",
+  "interaction": "Link “08Technology LeadershipEngineering managers, architects, pro” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "Platform people who make delivery boring",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "Platform people who make delivery boring",
+  "interaction": "Link “Expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "Platform people who make delivery boring",
+  "interaction": "Link “Hire cloud & devops talent” → /contact/?for=employers&topic=Cloud%20%26%20DevOps#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "Platform people who make delivery boring",
+  "interaction": "Link “I work in cloud & devops” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "section",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "section",
+  "interaction": "Link “Technology” → /industries/technology/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "section",
+  "interaction": "Link “Next disciplineData Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "Need cloud & devops talent?",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cloud-devops/",
+  "component": "Need cloud & devops talent?",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "Security professionals who can explain r",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "Security professionals who can explain r",
+  "interaction": "Link “Expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "Security professionals who can explain r",
+  "interaction": "Link “Hire cybersecurity talent” → /contact/?for=employers&topic=Cybersecurity#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "Security professionals who can explain r",
+  "interaction": "Link “I work in cybersecurity” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "section",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "section",
+  "interaction": "Link “Next disciplineInfrastructure & SRE” → /expertise/infrastructure-sre/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "Need cybersecurity talent?",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/cybersecurity/",
+  "component": "Need cybersecurity talent?",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "Data talent that understands where the n",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "Data talent that understands where the n",
+  "interaction": "Link “Expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "Data talent that understands where the n",
+  "interaction": "Link “Hire data engineering talent” → /contact/?for=employers&topic=Data%20Engineering#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "Data talent that understands where the n",
+  "interaction": "Link “I work in data engineering” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "section",
+  "interaction": "Link “Technology” → /industries/technology/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "section",
+  "interaction": "Link “Next disciplineCybersecurity” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "Need data engineering talent?",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/data-engineering/",
+  "component": "Need data engineering talent?",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "Platform specialists who know the produc",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "Platform specialists who know the produc",
+  "interaction": "Link “Expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "Platform specialists who know the produc",
+  "interaction": "Link “Hire enterprise applications talent” → /contact/?for=employers&topic=Enterprise%20Applications#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "Platform specialists who know the produc",
+  "interaction": "Link “I work in enterprise applications” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "section",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "section",
+  "interaction": "Link “Next disciplineTechnology Leadership” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "Need enterprise applications talent?",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/enterprise-applications/",
+  "component": "Need enterprise applications talent?",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "The people who keep critical systems run",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "The people who keep critical systems run",
+  "interaction": "Link “Expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "The people who keep critical systems run",
+  "interaction": "Link “Hire infrastructure & sre talent” → /contact/?for=employers&topic=Infrastructure%20%26%20SRE#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "The people who keep critical systems run",
+  "interaction": "Link “I work in infrastructure & sre” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "section",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "section",
+  "interaction": "Link “Next disciplineQuality Engineering” → /expertise/quality-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "Need infrastructure & sre talent?",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/infrastructure-sre/",
+  "component": "Need infrastructure & sre talent?",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "Quality engineers who build confidence i",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "Quality engineers who build confidence i",
+  "interaction": "Link “Expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "Quality engineers who build confidence i",
+  "interaction": "Link “Hire quality engineering talent” → /contact/?for=employers&topic=Quality%20Engineering#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "Quality engineers who build confidence i",
+  "interaction": "Link “I work in quality engineering” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "section",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "section",
+  "interaction": "Link “Next disciplineEnterprise Applications” → /expertise/enterprise-applications/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "Need quality engineering talent?",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/quality-engineering/",
+  "component": "Need quality engineering talent?",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "Engineers who have shipped the kind of s",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "Engineers who have shipped the kind of s",
+  "interaction": "Link “Expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "Engineers who have shipped the kind of s",
+  "interaction": "Link “Hire software engineering talent” → /contact/?for=employers&topic=Software%20Engineering#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "Engineers who have shipped the kind of s",
+  "interaction": "Link “I work in software engineering” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "section",
+  "interaction": "Link “Technology” → /industries/technology/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "section",
+  "interaction": "Link “Next disciplineCloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "Need software engineering talent?",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/software-engineering/",
+  "component": "Need software engineering talent?",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "Leaders who can hold the roadmap and the",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "Leaders who can hold the roadmap and the",
+  "interaction": "Link “Expertise” → /expertise/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "Leaders who can hold the roadmap and the",
+  "interaction": "Link “Hire technology leadership talent” → /contact/?for=employers&topic=Technology%20Leadership#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "Leaders who can hold the roadmap and the",
+  "interaction": "Link “I work in technology leadership” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "section",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "section",
+  "interaction": "Link “Technology” → /industries/technology/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "section",
+  "interaction": "Link “Next disciplineSoftware Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "Need technology leadership talent?",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/expertise/technology-leadership/",
+  "component": "Need technology leadership talent?",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/faq/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/faq/",
+  "component": "Questions,answered plainly.",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/faq/",
+  "component": "Still have a question?",
+  "interaction": "Link “Contact us” → /contact/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/faq/",
+  "component": "Still have a question?",
+  "interaction": "Link “Our approach” → /approach/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "Technology talent for institutions where",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Software Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Data Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Cybersecurity” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Cloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "section",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "section",
+  "interaction": "Link “Technology” → /industries/technology/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a hiring conversation” → /contact/?for=employers&topic=Banking%20%26%20Financial%20Services#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/banking-financial-services/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "Technology professionals for public serv",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Cloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Cybersecurity” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Infrastructure & SRE” → /expertise/infrastructure-sre/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Technology Leadership” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "section",
+  "interaction": "Link “Technology” → /industries/technology/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a hiring conversation” → /contact/?for=employers&topic=Government%20%26%20Public%20Sector#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/government-public-sector/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "Talent for insurers modernizing the syst",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Enterprise Applications” → /expertise/enterprise-applications/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Data Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Quality Engineering” → /expertise/quality-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Software Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "section",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "section",
+  "interaction": "Link “Technology” → /industries/technology/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a hiring conversation” → /contact/?for=employers&topic=Insurance#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/insurance/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "Engineers for teams whose product is the",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Software Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Cloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Data Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "Sector requirements,confirmed early",
+  "interaction": "Link “Technology Leadership” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "section",
+  "interaction": "Link “Banking & Financial Services” → /industries/banking-financial-services/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "section",
+  "interaction": "Link “Insurance” → /industries/insurance/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "section",
+  "interaction": "Link “Government & Public Sector” → /industries/government-public-sector/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a hiring conversation” → /contact/?for=employers&topic=Technology#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/industries/technology/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/",
+  "component": "Notes on hiringtechnology talent.",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/",
+  "component": "section",
+  "interaction": "Link “Our approach · 4 min readEvaluating engineers beyond keyword” → /insights/evaluating-engineers-beyond-keywords/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/",
+  "component": "section",
+  "interaction": "Link “Hiring practice · 5 min readWriting a technical requirement ” → /insights/writing-a-technical-requirement/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/evaluating-engineers-beyond-keywords/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/evaluating-engineers-beyond-keywords/",
+  "component": "page",
+  "interaction": "Link “our approach” → /approach/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/evaluating-engineers-beyond-keywords/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/evaluating-engineers-beyond-keywords/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/writing-a-technical-requirement/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/writing-a-technical-requirement/",
+  "component": "page",
+  "interaction": "Link “get in touch” → /contact/?for=employers",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/writing-a-technical-requirement/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/insights/writing-a-technical-requirement/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/accessibility/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/accessibility/",
+  "component": "Accessibility Statement",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/accessibility/",
+  "component": "Accessibility Statement",
+  "interaction": "Link “info@swypro.com” → mailto:info@swypro.com",
+  "expected": "Opens email client (text link)",
+  "actual": "mailto link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/accessibility/",
+  "component": "Accessibility Statement",
+  "interaction": "Link “+1 647-872-7236” → tel:+16478727236",
+  "expected": "Starts a phone call",
+  "actual": "tel link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/accessibility/",
+  "component": "Accessibility Statement",
+  "interaction": "Link “swypro.com/contact” → /contact/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “1. Accountability” → #accountability",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “2. Information we collect” → #collect",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “3. How we use it” → #use",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “4. Consent” → #consent",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “5. When we share it” → #share",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “6. Service providers” → #providers",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “7. Storage outside Canada” → #transfers",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “8. Retention” → #retention",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “9. Security” → #security",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “10. Your rights” → #rights",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “11. Cookies and analytics” → #cookies",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “12. Children” → #children",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “13. Changes” → #changes",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “14. Contact us” → #contact",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “info@swypro.com” → mailto:info@swypro.com",
+  "expected": "Opens email client (text link)",
+  "actual": "mailto link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “info@swypro.com” → mailto:info@swypro.com",
+  "expected": "Opens email client (text link)",
+  "actual": "mailto link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “info@swypro.com” → mailto:info@swypro.com",
+  "expected": "Opens email client (text link)",
+  "actual": "mailto link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “Office of the Privacy Commissioner of Canada (opens in a new” → https://www.priv.gc.ca/",
+  "expected": "Opens external site",
+  "actual": "external link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “info@swypro.com” → mailto:info@swypro.com",
+  "expected": "Opens email client (text link)",
+  "actual": "mailto link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/privacy/",
+  "component": "Privacy Policy",
+  "interaction": "Link “+1 647-872-7236” → tel:+16478727236",
+  "expected": "Starts a phone call",
+  "actual": "tel link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/terms/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/terms/",
+  "component": "Terms of Use",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/terms/",
+  "component": "Terms of Use",
+  "interaction": "Link “Privacy Policy” → /legal/privacy/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/terms/",
+  "component": "Terms of Use",
+  "interaction": "Link “info@swypro.com” → mailto:info@swypro.com",
+  "expected": "Opens email client (text link)",
+  "actual": "mailto link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/legal/terms/",
+  "component": "Terms of Use",
+  "interaction": "Link “+1 647-872-7236” → tel:+16478727236",
+  "expected": "Starts a phone call",
+  "actual": "tel link",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/msp-vms/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/msp-vms/",
+  "component": "A specialist IT supplier,built for progr",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/msp-vms/",
+  "component": "A specialist IT supplier,built for progr",
+  "interaction": "Link “Supplier capability statement” → /partnerships/supplier-capability/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/msp-vms/",
+  "component": "A specialist IT supplier,built for progr",
+  "interaction": "Link “Contact our supplier team” → /contact/?for=partners&topic=MSP%20%26%20VMS%20Partnerships#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/msp-vms/",
+  "component": "Add a specialist IT supplier to your pro",
+  "interaction": "Link “Contact our supplier team” → /contact/?for=partners#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/msp-vms/",
+  "component": "Add a specialist IT supplier to your pro",
+  "interaction": "Link “Capability statement” → /partnerships/supplier-capability/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/partner/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/partner/",
+  "component": "Partner with aspecialist in IT talent.",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/partner/",
+  "component": "Partner with aspecialist in IT talent.",
+  "interaction": "Link “Start a partnership conversation” → /contact/?for=partners#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/partner/",
+  "component": "Let’s see if we are a good fit.",
+  "interaction": "Link “Contact us” → /contact/?for=partners#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/partner/",
+  "component": "Let’s see if we are a good fit.",
+  "interaction": "Link “Capability statement” → /partnerships/supplier-capability/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/supplier-capability/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/supplier-capability/",
+  "component": "Supplier capabilitystatement",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/supplier-capability/",
+  "component": "Supplier capabilitystatement",
+  "interaction": "Link “Download PDF” → /swypro-supplier-capability.pdf",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/supplier-capability/",
+  "component": "Supplier capabilitystatement",
+  "interaction": "Link “Request supplier documents” → /contact/?for=partners#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/partnerships/supplier-capability/",
+  "component": "Supplier capabilitystatement",
+  "interaction": "Button “Print”",
+  "expected": "Visible, meaningful response",
+  "actual": "Opens print dialog",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "The right engagementfor the work ahead.",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "section",
+  "interaction": "Link “Contract IT Staffing” → /solutions/contract-it-staffing/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "section",
+  "interaction": "Link “Permanent Recruitment” → /solutions/permanent-recruitment/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "section",
+  "interaction": "Link “Contract-to-Hire” → /solutions/contract-to-hire/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "section",
+  "interaction": "Link “How it works” → /solutions/contract-it-staffing/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "section",
+  "interaction": "Link “How it works” → /solutions/permanent-recruitment/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "section",
+  "interaction": "Link “How it works” → /solutions/contract-to-hire/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "section",
+  "interaction": "Link “MSP & VMS partnerships” → /partnerships/msp-vms/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Specialists for the work in front of you",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Specialists for the work in front of you",
+  "interaction": "Link “Solutions” → /solutions/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Specialists for the work in front of you",
+  "interaction": "Link “Discuss a requirement” → /contact/?for=employers&topic=Contract%20IT%20Staffing#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Specialists for the work in front of you",
+  "interaction": "Link “Compare models” → /solutions/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Included inevery search",
+  "interaction": "Link “Software Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Included inevery search",
+  "interaction": "Link “Cloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Included inevery search",
+  "interaction": "Link “Data Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Included inevery search",
+  "interaction": "Link “Cybersecurity” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Included inevery search",
+  "interaction": "Link “Infrastructure & SRE” → /expertise/infrastructure-sre/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Included inevery search",
+  "interaction": "Link “Quality Engineering” → /expertise/quality-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Included inevery search",
+  "interaction": "Link “Enterprise Applications” → /expertise/enterprise-applications/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Included inevery search",
+  "interaction": "Link “Technology Leadership” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "section",
+  "interaction": "Link “Permanent RecruitmentLong-term hires for core engineering, d” → /solutions/permanent-recruitment/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "section",
+  "interaction": "Link “Contract-to-HireBegin on contract, then convert to a permane” → /solutions/contract-to-hire/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-it-staffing/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Work together first. Decide with evidenc",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Work together first. Decide with evidenc",
+  "interaction": "Link “Solutions” → /solutions/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Work together first. Decide with evidenc",
+  "interaction": "Link “Discuss a requirement” → /contact/?for=employers&topic=Contract-to-Hire#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Work together first. Decide with evidenc",
+  "interaction": "Link “Compare models” → /solutions/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Included inevery search",
+  "interaction": "Link “Software Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Included inevery search",
+  "interaction": "Link “Cloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Included inevery search",
+  "interaction": "Link “Data Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Included inevery search",
+  "interaction": "Link “Cybersecurity” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Included inevery search",
+  "interaction": "Link “Infrastructure & SRE” → /expertise/infrastructure-sre/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Included inevery search",
+  "interaction": "Link “Quality Engineering” → /expertise/quality-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Included inevery search",
+  "interaction": "Link “Enterprise Applications” → /expertise/enterprise-applications/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Included inevery search",
+  "interaction": "Link “Technology Leadership” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "section",
+  "interaction": "Link “Contract IT StaffingSkilled technology professionals for def” → /solutions/contract-it-staffing/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "section",
+  "interaction": "Link “Permanent RecruitmentLong-term hires for core engineering, d” → /solutions/permanent-recruitment/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/contract-to-hire/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "page",
+  "interaction": "Link “Skip to content” → #main",
+  "expected": "Jumps to section",
+  "actual": "target exists",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Hires your team will still be glad about",
+  "interaction": "Link “Home” → /",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Hires your team will still be glad about",
+  "interaction": "Link “Solutions” → /solutions/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Hires your team will still be glad about",
+  "interaction": "Link “Discuss a requirement” → /contact/?for=employers&topic=Permanent%20Recruitment#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Hires your team will still be glad about",
+  "interaction": "Link “Compare models” → /solutions/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Included inevery search",
+  "interaction": "Link “Software Engineering” → /expertise/software-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Included inevery search",
+  "interaction": "Link “Cloud & DevOps” → /expertise/cloud-devops/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Included inevery search",
+  "interaction": "Link “Data Engineering” → /expertise/data-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Included inevery search",
+  "interaction": "Link “Cybersecurity” → /expertise/cybersecurity/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Included inevery search",
+  "interaction": "Link “Infrastructure & SRE” → /expertise/infrastructure-sre/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Included inevery search",
+  "interaction": "Link “Quality Engineering” → /expertise/quality-engineering/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Included inevery search",
+  "interaction": "Link “Enterprise Applications” → /expertise/enterprise-applications/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Included inevery search",
+  "interaction": "Link “Technology Leadership” → /expertise/technology-leadership/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "section",
+  "interaction": "Link “Contract IT StaffingSkilled technology professionals for def” → /solutions/contract-it-staffing/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "section",
+  "interaction": "Link “Contract-to-HireBegin on contract, then convert to a permane” → /solutions/contract-to-hire/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Start a conversation” → /contact/?for=employers#form",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ },
+ {
+  "page": "/solutions/permanent-recruitment/",
+  "component": "Tell us about the role you need to fill.",
+  "interaction": "Link “Find a role” → /careers/",
+  "expected": "Navigates to a working page",
+  "actual": "HTTP 200",
+  "defect": "",
+  "severity": "",
+  "result": "pass"
+ }
+]

@@ -63,13 +63,6 @@ test('expertise explorer tabs work with keyboard', async ({ page }) => {
   await expect(page.locator('#ex-panel-1')).toBeVisible();
 });
 
-test.skip('legacy composer (replaced by forms.spec)', async ({ page }) => {
-  await page.goto('/contact/?for=professionals');
-  await expect(page.locator('input[value="professionals"]')).toBeChecked();
-  await page.getByRole('button', { name: /open in my email app/i }).click();
-  await expect(page.getByRole('alert')).toBeVisible();
-  await expect(page.locator('#composer')).toContainText('does not send anything from the website');
-});
 
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
@@ -91,4 +84,99 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#ex-panel-7')).toBeVisible();
     await expect(page.locator('h1')).toBeVisible();
   });
+});
+
+test.describe('Talent Journey hands-on controls', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.locator('.journey__window').scrollIntoViewIfNeeded();
+  });
+
+  test('Reset returns to stage 1 at its first step; Confirm intake completes it', async ({ page }) => {
+    const j = page.locator('#talent-journey');
+    await j.getByRole('button', { name: 'Reset' }).click();
+    await expect(j.getByRole('tab').first()).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#jp-0')).toHaveAttribute('data-step', '1');
+    await expect(j.getByRole('button', { name: /Play the demonstration/ })).toBeVisible();
+    await page.locator('#jp-0').getByRole('button', { name: 'Confirm intake' }).click();
+    await expect(page.locator('#jp-0')).toHaveAttribute('data-step', '3');
+    await expect(page.locator('#jp-0 .jp-status')).toBeVisible();
+  });
+
+  test('filters apply criteria and fictional candidates can be selected', async ({ page }) => {
+    const j = page.locator('#talent-journey');
+    await j.getByRole('button', { name: 'Reset' }).click();
+    await j.getByRole('tab').nth(1).click();
+    const p = page.locator('#jp-1');
+    await p.getByRole('button', { name: 'Regulated financial data' }).click();
+    await expect(p).toHaveAttribute('data-step', /^[4-9]$/);
+    const c = p.getByRole('button', { name: 'Select fictional candidate C' });
+    await c.click();
+    await expect(c).toHaveAttribute('aria-pressed', 'true');
+    await c.click();
+    await expect(c).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('Add to shortlist, Share shortlist and onboarding progression work by hand', async ({ page }) => {
+    const j = page.locator('#talent-journey');
+    await j.getByRole('button', { name: 'Reset' }).click();
+    await j.getByRole('tab').nth(2).click();
+    await page.locator('#jp-2').getByRole('button', { name: 'Add to shortlist' }).click();
+    await expect(page.locator('#jp-2')).toHaveAttribute('data-step', /^[4-9]$/);
+    await j.getByRole('tab').nth(3).click();
+    await page.locator('#jp-3').getByRole('button', { name: 'Share shortlist' }).click();
+    await expect(page.locator('#jp-3 .jp-status')).toBeVisible();
+    await j.getByRole('button', { name: 'Reset' }).click();
+    await j.getByRole('tab').nth(4).click();
+    const adv = page.locator('#jp-4').getByRole('button', { name: /Advance onboarding|Onboarding complete/ });
+    await expect(adv).toBeVisible();
+  });
+
+  test('onboarding advances one milestone per click until day one', async ({ page }) => {
+    const j = page.locator('#talent-journey');
+    await j.getByRole('button', { name: 'Reset' }).click();
+    await j.getByRole('tab').nth(4).click();
+    const panel = page.locator('#jp-4');
+    await expect(panel).toHaveAttribute('data-step', '1');
+    const adv = panel.getByRole('button', { name: 'Advance onboarding' });
+    for (let i = 0; i < 4; i++) await adv.click();
+    await expect(panel.locator('li.is-done')).toHaveCount(4);
+    await panel.getByRole('button', { name: 'Advance onboarding' }).click();
+    await expect(panel.getByRole('button', { name: 'Onboarding complete' })).toBeDisabled();
+    await expect(panel.locator('li.is-done')).toHaveCount(5);
+  });
+
+  test('Replay restarts from stage 1 and plays', async ({ page }) => {
+    const j = page.locator('#talent-journey');
+    await j.getByRole('tab').nth(3).click();
+    await j.getByRole('button', { name: 'Replay' }).click();
+    await expect(j.getByRole('tab').first()).toHaveAttribute('aria-selected', 'true');
+    await expect(j.getByRole('button', { name: /Pause the demonstration/ })).toBeVisible();
+  });
+
+  test('demo interactions never send network requests', async ({ page }) => {
+    let posts = 0;
+    page.on('request', (r) => { if (r.method() !== 'GET') posts++; });
+    const j = page.locator('#talent-journey');
+    await j.getByRole('button', { name: 'Reset' }).click();
+    await page.locator('#jp-0').getByRole('button', { name: 'Confirm intake' }).click();
+    await j.getByRole('tab').nth(3).click();
+    await page.locator('#jp-3').getByRole('button', { name: 'Share shortlist' }).click();
+    expect(posts).toBe(0);
+  });
+});
+
+test('hovering then clicking a menu keeps it open (no flash-close)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: 'Expertise' });
+  await trigger.hover();
+  await page.waitForTimeout(200);
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await page.waitForTimeout(800);
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });

@@ -86,7 +86,7 @@ const others = industries.filter((i) => i.slug !== ind.slug);
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand primary={{ label: "Start a hiring conversation", href: `/contact/?for=employers&topic=${encodeURIComponent(ind.name)}#form` }} />
 </Base>
 <style>
   .ind-aside { color: var(--c-indigo); }

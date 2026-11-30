@@ -221,7 +221,7 @@ export function initAssistant() {
       lead.step = 'message';
       input.type = 'text';
       input.placeholder = 'Your message';
-      return say({ text: 'And how can we help? A sentence or two is enough.', chips: ['Cancel'] });
+      return say({ text: 'And how can we help? A sentence or two is enough. By sending it, you agree we may use these details to reply to you, as described in our privacy policy.', chips: ['Cancel'] });
     }
     if (lead.step === 'message') {
       if (text.trim().length < 5) return say({ text: 'Please add a little more detail so the team can help.', chips: ['Cancel'] });
@@ -233,7 +233,9 @@ export function initAssistant() {
       fd.set('name', name!);
       fd.set('email', email!);
       fd.set('message', text.trim());
+      fd.set('kind', 'assistant');
       fd.set('enquiry_type', 'Website assistant');
+      fd.set('consent', 'Yes');
       fd.set('page', location.pathname);
       fd.set('conversation', transcript.slice(-12).join('\n'));
       fd.set('_subject', `Swypro website assistant: message from ${name}`);
@@ -247,9 +249,10 @@ export function initAssistant() {
       log.append(t);
       scroll();
       try {
-        await sendToSwypro(endpoint, fd);
+        const result = await sendToSwypro(root.dataset.endpoint ?? endpoint, fd);
         t.remove();
-        addMsg('bot', `Thank you, ${name!.split(/\s+/)[0]}. Your message has reached the Swypro team. We will reply to ${email}.`, 'm--ok');
+        if (result.test) addMsg('bot', `Test mode: your message passed every check, but nothing was sent. On the live site it would reach the Swypro team, who would reply to ${email}. To reach us now, email ${kb.email}.`, 'm--test');
+        else addMsg('bot', `Thank you, ${name!.split(/\s+/)[0]}. Your message has reached the Swypro team. We will reply to ${email}.`, 'm--ok');
         setChips(['Hire talent', 'Find a job', 'Services']);
       } catch (err) {
         t.remove();

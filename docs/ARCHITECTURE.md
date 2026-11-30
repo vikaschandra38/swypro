@@ -16,7 +16,7 @@ src/
   data/         site.ts (verified facts, nav), expertise.ts, industries.ts, solutions.ts
   layouts/      Base.astro (head, SEO, JSON-LD, header/footer), Article.astro, Legal.astro
   components/   Header, Footer, Wordmark, Split, PageHero, CtaBand, TalentJourney,
-                Glyph, IndustryArt, ReviewNote, Breadcrumbs, Arrow
+                Glyph, IndustryArt, Assistant, Breadcrumbs, Arrow
   scripts/      motion.ts, nav.ts, journey.ts
   styles/       global.css (tokens, primitives, motion), pages.css (page kit)
   pages/        33 routes plus 404 (expertise, industries and solutions are generated from data)
@@ -31,7 +31,7 @@ docs/           Project documentation
 
 Discipline, industry and solution pages are generated from `src/data/*.ts`, so copy changes happen in one place. Each entry has unique, substantive content (roles, stack, evaluation, themes, considerations). There are no thin duplicate pages.
 
-`site.reviewMode` toggles every "For founder review" note. Set it to `false` before launch.
+Internal decisions are tracked in `docs/FOUNDER_DECISIONS.md`, never in page source.
 
 ## SEO
 

@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, formEndpoint } from '../data/site';
 import { expertise } from '../data/expertise';
 import { industries } from '../data/industries';
 // Knowledge the assistant can answer from (all published on this site).
@@ -11,7 +11,7 @@ const kb = {
   city: site.address.city,
 };
 ---
-<div class="asst" data-assistant data-endpoint={site.form.ajax}>
+<div class="asst" data-assistant data-endpoint={formEndpoint}>
   <button class="asst__launch" type="button" aria-label="Ask Swypro" aria-expanded="false" aria-controls="asst-panel" data-asst-open>
     <span class="asst__launch-icon" aria-hidden="true">
       <svg class="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4v-14z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
@@ -83,6 +83,7 @@ const kb = {
   .asst__log :global(.m--bot) { align-self: flex-start; background: var(--c-ivory); border-bottom-left-radius: 4px; }
   .asst__log :global(.m--me) { align-self: flex-end; background: var(--c-obsidian); color: #fff; border-bottom-right-radius: 4px; }
   .asst__log :global(.m--ok) { background: #eaf6ef; color: #17533a; }
+  .asst__log :global(.m--test) { background: #fff8e6; color: #5c4300; }
   .asst__log :global(.m--err) { background: #fdf1ef; color: #8f1d12; }
   .asst__log :global(.m a) { color: var(--c-indigo); font-weight: 560; }
   .asst__log :global(.links) { display: flex; flex-wrap: wrap; gap: 0.4rem; align-self: flex-start; max-width: 92%; }

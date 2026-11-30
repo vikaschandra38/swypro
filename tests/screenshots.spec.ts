@@ -8,6 +8,9 @@ const shots = [
   '/partnerships/supplier-capability/',
   '/contact/',
   '/approach/',
+  '/careers/',
+  '/partnerships/msp-vms/',
+  '/legal/privacy/',
 ];
 const vps = [
   { name: 'mobile', width: 390, height: 844 },
@@ -27,4 +30,19 @@ test.describe('screenshots', () => {
       });
     }
   }
+  test('contact form per audience and assistant (desktop + mobile)', async ({ page }) => {
+    for (const vp of [vps[0], vps[2]]) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      for (const who of ['employers', 'professionals', 'partners']) {
+        await page.goto('/contact/?for=' + who, { waitUntil: 'networkidle' });
+        await page.locator('#form').screenshot({ path: `tests/screenshots/contact-${who}-${vp.name}.png` });
+      }
+      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: /Ask Swypro/ }).click();
+      await page.getByLabel('Type your question').fill('Do you have Java developers?');
+      await page.getByRole('button', { name: 'Send' }).click();
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `tests/screenshots/assistant-${vp.name}.png` });
+    }
+  });
 });

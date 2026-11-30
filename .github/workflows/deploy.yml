@@ -25,6 +25,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Form delivery is OFF ("test") unless the repository variable FORMS_MODE is set.
+          # See docs/DEPLOYMENT_GUIDE.md and docs/FOUNDER_DECISIONS.md (D-01).
+          PUBLIC_FORMS_MODE: ${{ vars.FORMS_MODE || 'test' }}
+          PUBLIC_FORMS_ENDPOINT: ${{ vars.FORMS_ENDPOINT }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

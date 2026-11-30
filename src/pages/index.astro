@@ -5,7 +5,6 @@ import Arrow from '../components/Arrow.astro';
 import Glyph from '../components/Glyph.astro';
 import IndustryArt from '../components/IndustryArt.astro';
 import TalentJourney from '../components/TalentJourney.astro';
-import ReviewNote from '../components/ReviewNote.astro';
 import { expertise } from '../data/expertise';
 import { industries } from '../data/industries';
 import { solutions } from '../data/solutions';
@@ -184,7 +183,6 @@ const programs = [
           </a>
         </li>
       </ul>
-      <ReviewNote class="sol-note">Confirm each service is legally and operationally ready before launch, in particular contractor employment, payroll and insurance for contract staffing, and supplier onboarding readiness for MSP/VMS programs.</ReviewNote>
     </div>
   </section>
 
@@ -416,7 +414,6 @@ const programs = [
   @media (min-width: 900px) { .sol-row__go { display: grid; } }
   .sol-row:hover .sol-row__go { background: var(--c-indigo); color: var(--c-white); border-color: var(--c-indigo); transform: rotate(-45deg); }
   .solutions .ledger { isolation: isolate; }
-  :global(.sol-note) { margin-top: var(--s-6); }
 
   /* ---------- Industries ---------- */
   .ind-grid { display: grid; gap: var(--s-4); }

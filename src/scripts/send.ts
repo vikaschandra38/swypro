@@ -1,9 +1,18 @@
 /**
- * Sends a form to Swypro's inbox through FormSubmit's AJAX endpoint.
- * Resolves only when FormSubmit confirms delivery; otherwise throws with a
- * human-readable message so the UI never claims success it did not get.
+ * Sends a form to Swypro.
+ *  - endpoint '' (test mode): nothing leaves the browser. Resolves with { test: true }
+ *    so the interface can say plainly that the message was NOT sent.
+ *  - otherwise: POSTs to the configured endpoint (Swypro Worker or FormSubmit) and
+ *    resolves only when the service confirms delivery. Any other outcome throws a
+ *    human-readable error, so the UI never shows success it did not get.
  */
-export async function sendToSwypro(endpoint: string, data: FormData, timeoutMs = 25000): Promise<void> {
+export type SendResult = { test: boolean; id?: string };
+
+export async function sendToSwypro(endpoint: string, data: FormData, timeoutMs = 25000): Promise<SendResult> {
+  if (!endpoint) {
+    await new Promise((r) => setTimeout(r, 500));
+    return { test: true };
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   let res: Response;
@@ -23,16 +32,19 @@ export async function sendToSwypro(endpoint: string, data: FormData, timeoutMs =
   } finally {
     clearTimeout(timer);
   }
-  let body: { success?: string | boolean; message?: string } = {};
+  let body: { success?: string | boolean; message?: string; error?: string; id?: string } = {};
   try {
     body = await res.json();
   } catch {
     /* non-JSON response */
   }
+  if (res.status === 429) throw new Error('Too many messages were sent from this connection. Please wait a few minutes and try again.');
   const ok = res.ok && (body.success === true || body.success === 'true');
   if (!ok) {
-    throw new Error(body.message ? `Your message was not sent: ${body.message}` : 'Your message was not sent. Please try again in a moment.');
+    const reason = body.error || body.message;
+    throw new Error(reason ? `Your message was not sent: ${reason}` : 'Your message was not sent. Please try again in a moment.');
   }
+  return { test: false, id: body.id };
 }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

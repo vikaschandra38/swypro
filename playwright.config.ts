@@ -11,7 +11,7 @@ export default defineConfig({
     channel: 'chrome',
   },
   webServer: {
-    command: 'npx astro preview --port 4322',
+    command: 'npx astro preview --port 4322 --force',
     url: 'http://localhost:4322',
     reuseExistingServer: true,
     timeout: 60_000,

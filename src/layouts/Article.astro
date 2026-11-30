@@ -3,7 +3,6 @@ import Base from './Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Split from '../components/Split.astro';
 import CtaBand from '../components/CtaBand.astro';
-import ReviewNote from '../components/ReviewNote.astro';
 const { frontmatter } = Astro.props as { frontmatter: { title: string; description: string; kicker: string; date: string; read: string } };
 const schema = {
   '@context': 'https://schema.org',
@@ -26,7 +25,6 @@ const schema = {
     </header>
     <div class="section section--tight">
       <div class="container container--narrow">
-        <ReviewNote>Draft article written for launch. Review, edit in Swypro’s own voice and set the publication date before publishing.</ReviewNote>
         <div class="prose article-body" style="margin-top: var(--s-6)"><slot /></div>
       </div>
     </div>

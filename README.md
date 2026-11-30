@@ -6,11 +6,16 @@ The new swypro.com: a static Astro site for Swypro, a specialized IT recruitment
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # static output in dist/
-npm test         # Playwright tests (uses installed Google Chrome)
+npm test         # Worker security tests + browser tests (uses installed Google Chrome)
 ```
 
 - Content lives in `src/data/` (company facts, navigation, expertise, industries, solutions).
-- "For founder review" notes appear while `reviewMode` is `true` in `src/data/site.ts`.
 - The previous site is preserved unchanged in `legacy/`.
 
-Documentation in `docs/`: [Brand](docs/BRAND_GUIDELINES.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Motion](docs/MOTION_GUIDELINES.md) · [Architecture](docs/ARCHITECTURE.md) · [Content inventory](docs/CONTENT_INVENTORY.md) · [Asset licences](docs/ASSET_LICENSES.md) · [Implementation plan](docs/IMPLEMENTATION_PLAN.md) · [Test report](docs/TEST_REPORT.md) · [Deployment](docs/DEPLOYMENT.md)
+Start here: [Founder decisions and blockers](docs/FOUNDER_DECISIONS.md) · [Production readiness checklist](docs/PRODUCTION_READINESS_CHECKLIST.md) · [Deployment guide](docs/DEPLOYMENT_GUIDE.md)
+
+Reports: [Website audit](docs/WEBSITE_AUDIT.md) · [Interaction inventory](docs/audit/interaction-inventory.md) · [Functional test report](docs/FUNCTIONAL_TEST_REPORT.md) · [SEO](docs/SEO_REPORT.md) · [Security and privacy](docs/SECURITY_AND_PRIVACY_REPORT.md)
+
+Design: [Brand](docs/BRAND_GUIDELINES.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Motion](docs/MOTION_GUIDELINES.md) · [Architecture](docs/ARCHITECTURE.md) · [Content inventory](docs/CONTENT_INVENTORY.md) · [Asset licences](docs/ASSET_LICENSES.md) · [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
+
+Forms: submissions are in **test mode** (nothing is sent) unless `PUBLIC_FORMS_MODE` is set at build time. See the deployment guide.
