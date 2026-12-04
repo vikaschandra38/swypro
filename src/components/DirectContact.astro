@@ -1,0 +1,98 @@
+---
+/**
+ * Shown on the contact page while the online form is switched off (forms.mode === 'off').
+ * Every route works in a browser: copy the address, or write in Gmail or Outlook with a
+ * short outline filled in. No desktop mail app is needed and nothing is collected here.
+ */
+import { site } from '../data/site';
+const audiences = [
+  { key: 'employers', label: 'Hiring', subject: 'Hiring enquiry', ask: ['The role and must-have skills', 'Contract, permanent or contract-to-hire', 'Location and start date'] },
+  { key: 'professionals', label: 'An IT professional', subject: 'Résumé', ask: ['Your résumé, attached as a PDF or Word file', 'Contract, permanent or either', 'Where you want to work'] },
+  { key: 'partners', label: 'A partner or MSP', subject: 'Partnership enquiry', ask: ['Your organization and program', 'The technology roles you need filled', 'The regions you cover'] },
+];
+const enc = encodeURIComponent;
+const body = (a: (typeof audiences)[number]) => 'Hello Swypro,\n\n' + a.ask.map((x) => x + ':\n').join('\n');
+const gmail = (a: (typeof audiences)[number]) => `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(site.email)}&su=${enc(a.subject)}&body=${enc(body(a))}`;
+const outlook = (a: (typeof audiences)[number]) => `https://outlook.office.com/mail/deeplink/compose?to=${enc(site.email)}&subject=${enc(a.subject)}&body=${enc(body(a))}`;
+---
+<div class="direct" data-direct>
+  <h2 class="direct__title">Write to us</h2>
+  <p class="direct__mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <button class="btn" type="button" data-copy={site.email}><span data-copy-label>Copy email address</span></button>
+  <p class="sr-only" role="status" data-copy-status></p>
+
+  <fieldset class="direct__who">
+    <legend>I am</legend>
+    <div class="direct__seg">
+      {audiences.map((a, i) => <label><input type="radio" name="audience" value={a.key} checked={i === 0} /><span>{a.label}</span></label>)}
+    </div>
+  </fieldset>
+
+  {audiences.map((a, i) => (
+    <div class="direct__group" data-audience={a.key}>
+      <p class="direct__for">{i === 0 ? 'Helpful to include if you are hiring' : i === 1 ? 'Helpful to include with your résumé' : 'Helpful to include if you are a partner'}</p>
+      <ul class="ticks" role="list">{a.ask.map((x) => <li>{x}</li>)}</ul>
+      <p class="direct__apps">
+        <a href={gmail(a)} target="_blank" rel="noopener noreferrer">Write in Gmail<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href={outlook(a)} target="_blank" rel="noopener noreferrer">Write in Outlook<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+    </div>
+  ))}
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-direct]');
+  if (root) {
+    const radios = Array.from(root.querySelectorAll<HTMLInputElement>('input[name="audience"]'));
+    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-audience]'));
+    const wanted = new URLSearchParams(location.search).get('for');
+    const match = radios.find((r) => r.value === wanted);
+    if (match) match.checked = true;
+    const sync = () => {
+      const key = radios.find((r) => r.checked)?.value;
+      groups.forEach((g) => (g.hidden = g.dataset.audience !== key));
+    };
+    radios.forEach((r) => r.addEventListener('change', sync));
+    sync();
+
+    const btn = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const label = root.querySelector<HTMLElement>('[data-copy-label]')!;
+    const status = root.querySelector<HTMLElement>('[data-copy-status]')!;
+    let timer = 0;
+    btn.addEventListener('click', async () => {
+      let ok = true;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy!);
+      } catch {
+        ok = false; // clipboard blocked: select the address so it can be copied by hand
+        const a = root.querySelector('.direct__mail a')!;
+        getSelection()?.selectAllChildren(a);
+      }
+      label.textContent = ok ? 'Copied' : 'Address selected, press Ctrl+C';
+      status.textContent = ok ? 'Email address copied.' : 'Email address selected. Press Control C to copy.';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { label.textContent = 'Copy email address'; }, 2500);
+    });
+  }
+</script>
+
+<style>
+  .direct { display: grid; gap: var(--s-5); justify-items: start; }
+  .direct__title { font-size: var(--step-1); font-weight: 560; }
+  .direct__mail { font-family: var(--font-display); font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.75rem); line-height: 1; letter-spacing: -0.02em; margin-top: calc(var(--s-4) * -1); overflow-wrap: anywhere; }
+  .direct__mail a { text-decoration: none; }
+  .direct__mail a:hover { color: var(--c-indigo); }
+  .direct__who { border: 0; padding: 0; width: 100%; margin-top: var(--s-5); }
+  .direct__who legend { font-size: var(--step--1); font-weight: 560; margin-bottom: var(--s-2); }
+  .direct__seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--c-line); border: 1px solid var(--c-line); }
+  @media (max-width: 520px) { .direct__seg { grid-template-columns: 1fr; } }
+  .direct__seg label { position: relative; }
+  .direct__seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .direct__seg span { display: grid; place-items: center; min-height: 48px; padding: 0.5rem; font-size: var(--step--1); font-weight: 520; text-align: center; background: var(--c-white); transition: background 300ms, color 300ms; }
+  .direct__seg input:checked + span { background: var(--c-obsidian); color: var(--c-white); }
+  .direct__seg input:focus-visible + span { outline: 2px solid var(--c-indigo); outline-offset: -4px; }
+  .direct__group { display: grid; gap: var(--s-4); }
+  .direct__for { font-weight: 560; }
+  .direct__apps { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-3); }
+  .direct__apps a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-indigo); font-weight: 560; }
+</style>

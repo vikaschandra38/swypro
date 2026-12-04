@@ -26,16 +26,17 @@ export const site = {
 
 /**
  * Form delivery mode, chosen at build time (see DEPLOYMENT_GUIDE.md):
- *  - 'test'       (default) nothing leaves the browser; the UI says so clearly.
+ *  - 'off'        (default) no form; the contact page shows email, phone and WhatsApp instead.
+ *  - 'test'       for development and automated tests only: the form works but sends nothing.
  *  - 'worker'     posts to Swypro's own Cloudflare Worker (worker/), which validates,
  *                 rate-limits, checks files and forwards to the inbox.
  *  - 'formsubmit' legacy relay through formsubmit.co.
  * Live collection of personal information must stay off until FOUNDER_DECISIONS.md D-01 is approved.
  */
-export type FormMode = 'test' | 'worker' | 'formsubmit';
-const envMode = (import.meta.env.PUBLIC_FORMS_MODE ?? 'test') as string;
+export type FormMode = 'off' | 'test' | 'worker' | 'formsubmit';
+const envMode = (import.meta.env.PUBLIC_FORMS_MODE ?? 'off') as string;
 export const forms = {
-  mode: (['test', 'worker', 'formsubmit'].includes(envMode) ? envMode : 'test') as FormMode,
+  mode: (['off', 'test', 'worker', 'formsubmit'].includes(envMode) ? envMode : 'off') as FormMode,
   workerEndpoint: (import.meta.env.PUBLIC_FORMS_ENDPOINT ?? '') as string,
   turnstileSiteKey: (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '') as string,
   formsubmit: {
@@ -44,7 +45,7 @@ export const forms = {
   },
   maxFileMB: 5,
 };
-/** Where the browser sends submissions, or '' in test mode. */
+/** Where the browser sends submissions, or '' when nothing is sent. */
 export const formEndpoint =
   forms.mode === 'worker' ? forms.workerEndpoint : forms.mode === 'formsubmit' ? forms.formsubmit.ajax : '';
 
@@ -144,7 +145,7 @@ export const nav: NavItem[] = [
       {
         title: 'For programs & partners',
         links: [
-          { label: 'MSP & VMS Partnerships', href: '/partnerships/msp-vms/', desc: 'How we intend to work inside your program' },
+          { label: 'MSP & VMS Partnerships', href: '/partnerships/msp-vms/', desc: 'How we work inside your program' },
           { label: 'Supplier Capability', href: '/partnerships/supplier-capability/', desc: 'Specializations, process, readiness' },
           { label: 'Partner with Swypro', href: '/partnerships/partner/', desc: 'Primes, MSPs and delivery partners' },
         ],

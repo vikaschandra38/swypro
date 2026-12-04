@@ -1,5 +1,5 @@
 ---
-import { site, formEndpoint } from '../data/site';
+import { site, forms, formEndpoint } from '../data/site';
 import { expertise } from '../data/expertise';
 import { industries } from '../data/industries';
 // Knowledge the assistant can answer from (all published on this site).
@@ -11,7 +11,7 @@ const kb = {
   city: site.address.city,
 };
 ---
-<div class="asst" data-assistant data-endpoint={formEndpoint}>
+<div class="asst" data-assistant data-endpoint={formEndpoint} data-mode={forms.mode}>
   <button class="asst__launch" type="button" aria-label="Ask Swypro" aria-expanded="false" aria-controls="asst-panel" data-asst-open>
     <span class="asst__launch-icon" aria-hidden="true">
       <svg class="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4v-14z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
@@ -25,7 +25,7 @@ const kb = {
       <span class="asst__avatar" aria-hidden="true">S<i></i></span>
       <div>
         <h2 class="asst__title" id="asst-title">Swypro Assistant</h2>
-        <p class="asst__sub"><span class="asst__dot" aria-hidden="true"></span>Instant answers · a person replies to messages</p>
+        <p class="asst__sub"><span class="asst__dot" aria-hidden="true"></span>Automated answers about Swypro</p>
       </div>
       <button class="asst__x" type="button" aria-label="Close assistant" data-asst-close>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -50,7 +50,10 @@ const kb = {
 
 <style>
   .asst { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 90; font-family: var(--font-sans); }
-  .asst__launch { display: inline-flex; align-items: center; gap: 0.6rem; height: 54px; padding: 0 1.15rem 0 0.95rem; border-radius: 999px; background: var(--c-obsidian); color: #fff; box-shadow: 0 10px 30px -10px rgba(17,17,19,.55), 0 0 0 1px rgba(255,255,255,.06); transition: transform 300ms var(--ease-out), background 300ms; }
+  /* Tucked away while reading down the page and at the footer, so it never covers content. */
+  .asst__launch { opacity: 1; }
+  .asst.is-tucked:not(:focus-within) .asst__launch { transform: translateY(90px); opacity: 0; pointer-events: none; }
+  .asst__launch { display: inline-flex; align-items: center; gap: 0.6rem; height: 54px; padding: 0 1.15rem 0 0.95rem; border-radius: 999px; background: var(--c-obsidian); color: #fff; box-shadow: 0 10px 30px -10px rgba(17,17,19,.55), 0 0 0 1px rgba(255,255,255,.06); transition: transform 400ms var(--ease-out), opacity 300ms, background 300ms; }
   .asst__launch:hover { transform: translateY(-2px); background: #1d1b2e; }
   .asst__launch:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 3px; }
   .asst__launch-icon { position: relative; width: 24px; height: 24px; }

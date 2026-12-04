@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/csp-hashes.mjs",
+    "build:test": "npm run build && astro build --mode formtest --outDir dist-test",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "npm run test:worker && npm run test:e2e",
+    "test": "npm run test:worker && npm run build:test && npm run test:e2e",
     "test:worker": "node --test worker/test/worker.test.mjs",
     "test:e2e": "playwright test --grep-invert \"interaction audit\"",
     "audit:ui": "playwright test tests/audit.spec.ts",

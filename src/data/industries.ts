@@ -75,7 +75,7 @@ export const industries: Industry[] = [
     considerations: [
       'Many roles require government security screening (for example Reliability Status or Secret), held by the candidate.',
       'Official-language requirements are confirmed at intake.',
-      'Public procurement typically runs through formal methods of supply. Swypro does not currently claim a position on any supply arrangement or standing offer.',
+      'Public procurement typically runs through formal methods of supply. Tell us which one applies and we will confirm how we can take part.',
     ],
     expertise: ['cloud-devops', 'cybersecurity', 'infrastructure-sre', 'technology-leadership'],
   },

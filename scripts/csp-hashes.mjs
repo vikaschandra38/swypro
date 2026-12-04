@@ -19,7 +19,7 @@ for (const file of walk(dist)) {
 const headersPath = join(dist, '_headers');
 let headers = readFileSync(headersPath, 'utf8').replace("script-src 'self'", `script-src 'self' ${[...hashes].join(' ')}`);
 // Allow only the form service actually configured for this build.
-const mode = process.env.PUBLIC_FORMS_MODE || 'test';
+const mode = process.env.PUBLIC_FORMS_MODE || 'off';
 const formOrigin = mode === 'worker' && process.env.PUBLIC_FORMS_ENDPOINT ? new URL(process.env.PUBLIC_FORMS_ENDPOINT).origin : mode === 'formsubmit' ? 'https://formsubmit.co' : '';
 headers = headers.replace("connect-src 'self' https://formsubmit.co;", `connect-src 'self'${formOrigin ? ' ' + formOrigin : ''};`).replace("form-action 'self' https://formsubmit.co mailto:;", `form-action 'self'${formOrigin ? ' ' + formOrigin : ''} mailto:;`);
 if (mode === 'worker' && process.env.PUBLIC_TURNSTILE_SITE_KEY) headers = headers.replace("script-src 'self'", "script-src 'self' https://challenges.cloudflare.com").replace("frame-ancestors 'none';", "frame-src https://challenges.cloudflare.com; frame-ancestors 'none';");

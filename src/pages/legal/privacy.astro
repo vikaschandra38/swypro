@@ -1,6 +1,7 @@
 ---
 import Legal from '../../layouts/Legal.astro';
-import { site } from '../../data/site';
+import { site, forms } from '../../data/site';
+const formOn = forms.mode !== 'off';
 const mailto = `mailto:${site.email}`;
 ---
 <Legal title="Privacy Policy" description="How Swypro collects, uses, shares and protects personal information, and how to access, correct or delete yours." updated="November 29, 2026">
@@ -30,7 +31,7 @@ const mailto = `mailto:${site.email}`;
   <h2 id="collect">2. Information we collect</h2>
   <h3>Information you give us</h3>
   <ul>
-    <li><strong>Contact form and website assistant:</strong> your name, email address, optional phone number, organization, LinkedIn profile, the area of technology you are interested in, your message, and any résumé you choose to attach.</li>
+    <li><strong>{formOn ? 'Contact form and website assistant' : 'Email, phone and WhatsApp'}:</strong> your name, email address, optional phone number, organization, LinkedIn profile, the area of technology you are interested in, your message, and any résumé you choose to attach.</li>
     <li><strong>Candidates:</strong> your résumé and work history, skills, education, certifications, work authorization, availability, location preferences, compensation expectations, references, and notes from our conversations and technical evaluations with you.</li>
     <li><strong>Clients and partners:</strong> business contact details and information about the roles, teams and programs you ask us to support.</li>
   </ul>
@@ -55,7 +56,7 @@ const mailto = `mailto:${site.email}`;
   <p>We do not sell personal information, and we do not use it for unrelated purposes without your consent.</p>
 
   <h2 id="consent">4. Consent</h2>
-  <p>We collect, use and disclose personal information with your consent, except where the law allows otherwise. When you submit our contact form you confirm that we may use the information you provide to respond to you. You may withdraw your consent at any time, subject to legal or contractual restrictions, by emailing <a href={mailto}>{site.email}</a>. Withdrawing consent may limit our ability to help you, for example by preventing us from presenting you for roles.</p>
+  <p>We collect, use and disclose personal information with your consent, except where the law allows otherwise. When you contact us you confirm that we may use the information you provide to respond to you. You may withdraw your consent at any time, subject to legal or contractual restrictions, by emailing <a href={mailto}>{site.email}</a>. Withdrawing consent may limit our ability to help you, for example by preventing us from presenting you for roles.</p>
 
   <h2 id="share">5. When we share personal information</h2>
   <ul>
@@ -70,7 +71,7 @@ const mailto = `mailto:${site.email}`;
   <table>
     <thead><tr><th scope="col">Provider</th><th scope="col">Purpose</th></tr></thead>
     <tbody>
-      <tr><td>FormSubmit (formsubmit.co)</td><td>Delivers messages and attachments sent through our contact form and website assistant to our email inbox.</td></tr>
+      {formOn && <tr><td>FormSubmit (formsubmit.co)</td><td>Delivers messages and attachments sent through our contact form and website assistant to our email inbox.</td></tr>}
       <tr><td>Our email service provider</td><td>Stores and handles email sent to {site.email}.</td></tr>
       <tr><td>GitHub Pages (GitHub, Inc.)</td><td>Hosts this website and processes technical request data to deliver it.</td></tr>
       <tr><td>LinkedIn and WhatsApp</td><td>Only if you choose to contact us through those services, under their own privacy policies.</td></tr>
@@ -78,7 +79,7 @@ const mailto = `mailto:${site.email}`;
   </table>
 
   <h2 id="transfers">7. Storage and processing outside Canada</h2>
-  <p>Some of our service providers, including FormSubmit and GitHub, may store or process information outside Canada, including in the United States. While it is outside Canada, personal information is subject to the laws of that country and may be accessible to its courts and authorities. We choose providers that protect information with appropriate safeguards.</p>
+  <p>Some of our service providers, including our website host, may store or process information outside Canada, including in the United States. While it is outside Canada, personal information is subject to the laws of that country and may be accessible to its courts and authorities. We choose providers that protect information with appropriate safeguards.</p>
 
   <h2 id="retention">8. Retention</h2>
   <p>We keep enquiries and candidate records only for as long as we need them for the purposes described in this policy, or as required by law. Records related to placements and contracts are kept as long as needed to meet legal, tax and contractual obligations. When information is no longer needed, we delete it or make it anonymous. You can ask us to delete your information at any time.</p>

@@ -18,4 +18,4 @@ Reports: [Website audit](docs/WEBSITE_AUDIT.md) · [Interaction inventory](docs/
 
 Design: [Brand](docs/BRAND_GUIDELINES.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Motion](docs/MOTION_GUIDELINES.md) · [Architecture](docs/ARCHITECTURE.md) · [Content inventory](docs/CONTENT_INVENTORY.md) · [Asset licences](docs/ASSET_LICENSES.md) · [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
 
-Forms: submissions are in **test mode** (nothing is sent) unless `PUBLIC_FORMS_MODE` is set at build time. See the deployment guide.
+Forms: the online form is **off** (contact details are shown instead) unless `PUBLIC_FORMS_MODE` is set at build time. See the deployment guide.

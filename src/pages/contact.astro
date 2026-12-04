@@ -2,22 +2,24 @@
 import Base from '../layouts/Base.astro';
 import Split from '../components/Split.astro';
 import Arrow from '../components/Arrow.astro';
+import DirectContact from '../components/DirectContact.astro';
 import { site, forms, formEndpoint } from '../data/site';
 import { SPECIALIZATIONS, ENGAGEMENTS, TIMELINES, PARTNER_TYPES } from '../shared/form-schema.js';
 
+const formOn = forms.mode !== 'off';
 const accept = '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const noJsAction = forms.mode === 'formsubmit' ? forms.formsubmit.post : forms.mode === 'worker' ? forms.workerEndpoint : undefined;
 ---
-<Base title="Contact" description="Contact Swypro about hiring technology talent, finding your next IT role, or partnering with us. Send an enquiry, email info@swypro.com or call +1 647-872-7236.">
+<Base title="Contact" description="Contact Swypro about hiring technology talent, finding your next IT role, or partnering with us. Email info@swypro.com or call +1 647-872-7236.">
   <section class="contact section">
     <div class="container contact__grid">
       <div class="contact__intro">
         <p class="eyebrow eyebrow--accent" data-reveal="fade">Contact</p>
         <Split as="h1" class="display d-5" text="Let’s talk about / *the role.*" />
-        <p class="lede" data-reveal style="--i:3">Choose the option that fits you. Every enquiry is read and answered by a person on the Swypro team.</p>
+        <p class="lede" data-reveal style="--i:3">{formOn ? 'Choose the option that fits you.' : 'Email or call, whichever is easier.'} A person on the Swypro team reads and answers every message.</p>
 
         <dl class="contact__direct" data-reveal style="--i:4">
-          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div class:list={{ 'contact__email--narrow': !formOn }}><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
           <div><dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
           <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} target="_blank" rel="noopener">Message us<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
           <div><dt>LinkedIn</dt><dd><a href={site.linkedin} target="_blank" rel="noopener">Swypro<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
@@ -31,6 +33,7 @@ const noJsAction = forms.mode === 'formsubmit' ? forms.formsubmit.post : forms.m
             <strong>Test mode.</strong> This build does not send enquiries anywhere. To reach us today, email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phoneHref}>{site.phone}</a>.
           </p>
         )}
+        {formOn ? <Fragment>
         <form
           class="cform"
           id="contact-form"
@@ -153,6 +156,7 @@ const noJsAction = forms.mode === 'formsubmit' ? forms.formsubmit.post : forms.m
           <p data-done-text>Your enquiry has reached the Swypro team. We will reply to <strong data-done-email></strong>.</p>
           <button class="link-arrow" type="button" data-form-again>Send another enquiry <Arrow /></button>
         </div>
+        </Fragment> : <DirectContact />}
       </div>
     </div>
   </section>
@@ -173,6 +177,8 @@ const noJsAction = forms.mode === 'formsubmit' ? forms.formsubmit.post : forms.m
   .contact__intro :global(em) { color: var(--c-indigo); }
   .contact__direct { border-top: 1px solid var(--c-line); margin-top: var(--s-4); }
   .contact__direct > div { display: grid; grid-template-columns: 8rem 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--c-line); }
+  /* Beside the large address on wide screens this row would repeat it */
+  @media (min-width: 1000px) { .contact__direct > .contact__email--narrow { display: none; } }
   .contact__direct dt { color: var(--c-muted); font-size: var(--step--1); }
   .contact__direct address { font-style: normal; }
   .contact__direct a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 300ms var(--ease-out); }

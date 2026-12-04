@@ -84,7 +84,12 @@ export function initAssistant() {
     await new Promise((r) => setTimeout(r, ms));
     t.remove();
   };
+  // With form delivery off there is nobody to pass a message to, so point to real contact details instead.
+  const takesMessages = root.dataset.mode !== 'off';
   const say = async (r: Reply) => {
+    if (r.lead && !takesMessages) {
+      r = { text: `You can reach a person on our team directly. Email ${kb.email} or call ${kb.phone}.`, links: [['Contact details', '/contact/']], chips: ['Hire talent', 'Find a job', 'Services'] };
+    }
     await typing();
     addMsg('bot', r.text);
     if (r.links?.length) addLinks(r.links);
@@ -162,9 +167,9 @@ export function initAssistant() {
     if (exp)
       return { text: `Yes, we recruit for ${exp.name}: ${exp.short} Typical roles include ${exp.roles.slice(0, 3).join(', ').replace(/^./, (c) => c.toLowerCase())}.`, links: [[`Hire ${exp.name.toLowerCase()} talent`, `/contact/?for=employers&topic=${encodeURIComponent(exp.name)}#form`], [`About ${exp.name}`, `/expertise/${exp.slug}/`]] };
     if (job)
-      return { text: 'Great. Send us your résumé through our contact form (you can attach a PDF or Word file). We will contact you when a contract or permanent role matches your experience. We never share your profile without your permission, and candidates never pay us.', links: [['Send your résumé', '/contact/?for=professionals#form'], ['Careers at Swypro', '/careers/']] };
+      return { text: 'Great. Send us your résumé as a PDF or Word file. We will contact you when a contract or permanent role matches your experience. We never share your profile without your permission, and candidates never pay us.', links: [['Send your résumé', '/contact/?for=professionals#form'], ['Careers at Swypro', '/careers/']] };
     if (ind)
-      return { text: `${ind.name} is one of the sectors we focus on: ${ind.short.toLowerCase()} These are target markets; we can tell you more about the roles we recruit for there.`, links: [[ind.name, `/industries/${ind.slug}/`], ['Start a hiring request', '/contact/?for=employers#form']] };
+      return { text: `${ind.name} is one of the sectors we focus on: ${ind.short.toLowerCase()}`, links: [[ind.name, `/industries/${ind.slug}/`], ['Start a hiring request', '/contact/?for=employers#form']] };
     if (hiring)
       return { text: 'We can help. Swypro recruits technology professionals on contract, permanent and contract-to-hire terms. Tell us about the role (skills, team, timeline) and we will reply personally.', links: [['Start a hiring request', '/contact/?for=employers#form'], ['Compare engagement models', '/solutions/']], chips: ['Talk to a person', 'Fees', 'How do you screen?', 'Services'] };
     if (has(t, ['service', 'services', 'offer', 'do you do', 'what do you', 'contract', 'permanent', 'contract-to-hire', 'contract to hire', 'c2h', 'engagement']))
@@ -174,18 +179,18 @@ export function initAssistant() {
     if (has(t, ['expertise', 'technologies', 'skills', 'disciplines', 'specialize', 'specialise', 'what roles', 'which roles']))
       return { text: `We recruit only for information technology, across eight disciplines: ${kb.expertise.map((e) => e.name).join(', ')}.`, links: [['All expertise', '/expertise/']] };
     if (has(t, ['industry', 'industries', 'sector', 'sectors', 'clients']))
-      return { text: `We focus on ${kb.industries.map((i) => i.name).join(', ')}. These are our target markets.`, links: kb.industries.map((i) => [i.name, `/industries/${i.slug}/`] as Link) };
+      return { text: `We focus on ${kb.industries.map((i) => i.name).join(', ')}.`, links: kb.industries.map((i) => [i.name, `/industries/${i.slug}/`] as Link) };
     if (has(t, ['where', 'location', 'located', 'office', 'address', 'toronto', 'canada', 'remote', 'gta']))
       return { text: `Swypro is based in ${kb.city}, Ontario. We recruit for roles across Canada, including hybrid roles in the Greater Toronto Area and remote roles within Canada.` };
     if (has(t, ['email', 'phone', 'call', 'contact', 'reach', 'number', 'whatsapp']))
-      return { text: `You can email us at ${kb.email}, call ${kb.phone}, or send a message through our contact form. I can also take a message for the team right here.`, links: [['Contact form', '/contact/#form']], chips: ['Talk to a person', 'Hire talent', 'Find a job'] };
+      return { text: `You can email us at ${kb.email}, call ${kb.phone}, or use our contact page.`, links: [['Contact page', '/contact/#form']], chips: ['Talk to a person', 'Hire talent', 'Find a job'] };
     if (has(t, ['privacy', 'data', 'personal information', 'delete my', 'gdpr', 'pipeda']))
       return { text: 'We use the information you send only to respond to you and, for candidates, to consider you for roles. You can ask us to access, correct or delete it at any time.', links: [['Privacy policy', '/legal/privacy/']] };
     if (has(t, ['who are you', 'about', 'company', 'swypro', 'founded']))
       return { text: 'Swypro is a Canadian recruitment firm that focuses only on information technology. We find, evaluate and deliver software, cloud, data and security professionals for enterprise teams.', links: [['About Swypro', '/about/']] };
     if (has(t, ['bot', 'ai', 'robot', 'are you real', 'are you human']))
-      return { text: 'I am Swypro’s automated website assistant. I answer from the information on this website. For anything else, I can pass a message to a person on the team.', chips: ['Talk to a person', 'Hire talent', 'Find a job'] };
-    return { text: 'I am not sure I understood that. I can help with hiring, job opportunities, our services and partnerships, or pass your question to a person on the team.', chips: ['Talk to a person', 'Hire talent', 'Find a job', 'Services'] };
+      return { text: 'I am Swypro’s automated website assistant. I answer from the information on this website. For anything else, I can put you in touch with a person on the team.', chips: ['Talk to a person', 'Hire talent', 'Find a job'] };
+    return { text: 'I am not sure I understood that. I can help with hiring, job opportunities, our services and partnerships, or put you in touch with a person on the team.', chips: ['Talk to a person', 'Hire talent', 'Find a job', 'Services'] };
   };
 
   /* ---------- Lead capture ---------- */
@@ -302,7 +307,7 @@ export function initAssistant() {
     input.focus();
     if (!started) {
       started = true;
-      await say({ text: 'Hi, I am the Swypro Assistant. I can answer questions about hiring technology talent, job opportunities and our services, or pass a message to our team. How can I help?' });
+      await say({ text: 'Hi, I am the Swypro Assistant. I can answer questions about hiring technology talent, job opportunities and our services, or put you in touch with a person. How can I help?' });
     }
   };
   const close = (returnFocus = true) => {
@@ -312,6 +317,20 @@ export function initAssistant() {
     if (returnFocus) launch.focus();
   };
   launch.addEventListener('click', () => (panel.hidden ? open() : close()));
+
+  // Hide the button while the visitor reads down the page or reaches the footer; bring it back on scroll up.
+  const footer = document.querySelector('footer.site-footer');
+  let lastY = scrollY;
+  let atFooter = false;
+  let down = false;
+  const tuck = () => root.classList.toggle('is-tucked', panel.hidden && (down || atFooter));
+  if (footer) new IntersectionObserver(([e]) => { atFooter = e.isIntersecting; tuck(); }).observe(footer);
+  addEventListener('scroll', () => {
+    if (Math.abs(scrollY - lastY) < 6) return;
+    down = scrollY > lastY && scrollY > 200;
+    lastY = scrollY;
+    tuck();
+  }, { passive: true });
   root.querySelector('[data-asst-close]')!.addEventListener('click', () => close());
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !panel.hidden) {

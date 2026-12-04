@@ -7,7 +7,7 @@
 ```bash
 npm install
 npm run dev            # http://localhost:4321
-npm run build          # static site in dist/ (forms in test mode unless PUBLIC_FORMS_MODE is set)
+npm run build          # static site in dist/ (online form off unless PUBLIC_FORMS_MODE is set)
 npm test               # Worker security tests + all browser tests (uses installed Google Chrome)
 npm run audit:ui       # click-everything interaction audit (about 7 minutes)
 npm run pdf            # regenerate public/swypro-supplier-capability.pdf (after npm run build)
@@ -22,13 +22,14 @@ Set in GitHub → **Settings → Secrets and variables → Actions → Variables
 
 | Variable | Values | Meaning |
 |---|---|---|
-| `FORMS_MODE` | `test` (default if unset) | Forms and assistant send nothing and say so. Safe default. |
+| `FORMS_MODE` | `off` (default if unset) | No online form. The contact page shows email, phone, WhatsApp and "Write in Gmail / Outlook" links, and the assistant gives contact details. |
+| | `test` | For development only: the forms work but send nothing. Never use it on swypro.com. |
 | | `formsubmit` | Legacy relay through formsubmit.co (what the live site uses today). No server-side controls. |
 | | `worker` | Swypro's own Worker (recommended). Also set `FORMS_ENDPOINT`. |
 | `FORMS_ENDPOINT` | `https://<worker>.workers.dev/api/submit` | Worker URL, for `worker` mode |
 | `TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key | Optional anti-spam widget, for `worker` mode |
 
-⚠️ **Deploying this branch without setting `FORMS_MODE` turns live form delivery off**, by design (D-01). To keep the current behaviour, set `FORMS_MODE=formsubmit` first. That is not recommended until D-01 and D-07 are decided.
+Setting `FORMS_MODE` to `worker` or `formsubmit` brings the three enquiry forms back; nothing else needs to change.
 
 ## Forms Worker (recommended handler)
 
@@ -55,7 +56,7 @@ Set in GitHub → **Settings → Secrets and variables → Actions → Variables
 ## Rollback
 
 - **Content:** revert the merge commit on `main`; the workflow redeploys the previous version.
-- **Forms:** set `FORMS_MODE=test` and re-run the workflow (Actions → Deploy to GitHub Pages → Run workflow).
+- **Forms:** remove `FORMS_MODE` (or set it to `off`) and re-run the workflow (Actions → Deploy to GitHub Pages → Run workflow).
 
 ## Domain (repository owner)
 

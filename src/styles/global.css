@@ -363,6 +363,9 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   .js [data-curtain].is-in { clip-path: inset(0 0 0 0); }
 }
 .kinetic .w { white-space: nowrap; }
+/* Label above a headline always gets room to breathe; grid parents already space their children. */
+.eyebrow + .kinetic { margin-top: var(--s-4); }
+.contact__intro > .kinetic, .journey__head > .kinetic { margin-top: 0; }
 
 /* Cross-document page transitions (progressive enhancement) */
 @view-transition { navigation: auto; }

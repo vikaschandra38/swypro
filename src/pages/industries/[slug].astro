@@ -16,7 +16,6 @@ const others = industries.filter((i) => i.slug !== ind.slug);
 ---
 <Base title={`${ind.name} IT Recruitment`} description={`IT recruitment for ${ind.name.toLowerCase()} in Canada. ${ind.short}`}>
   <PageHero eyebrow={`Industry · ${ind.name}`} title={ind.headline} lede={ind.intro} crumbs={[{ label: 'Industries' }, { label: ind.name }]} tone="ivory">
-    <p class="small muted">A target market for Swypro. This page describes the work we recruit for in this sector; it does not refer to specific clients.</p>
     <div slot="aside" class="ind-aside"><IndustryArt name={ind.art} /></div>
   </PageHero>
 
