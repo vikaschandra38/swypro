@@ -57,15 +57,15 @@ const models = [
             <circle cx="280" cy="280" r="70" class="orbit__core" />
             <path d="M30 280h500M280 30v500" class="orbit__axis" />
           </g>
-          <g class="orbit__spin">
+        </svg>
+        <svg class="orbit orbit__spin" viewBox="0 0 560 560">
             <circle cx="280" cy="30" r="5" class="orbit__node" />
             <circle cx="530" cy="280" r="3.5" class="orbit__node orbit__node--muted" />
             <circle cx="103" cy="457" r="4" class="orbit__node orbit__node--muted" />
-          </g>
-          <g class="orbit__spin orbit__spin--rev">
+        </svg>
+        <svg class="orbit orbit__spin orbit__spin--rev" viewBox="0 0 560 560">
             <circle cx="280" cy="90" r="4" class="orbit__node orbit__node--accent" />
             <circle cx="415" cy="415" r="3" class="orbit__node" />
-          </g>
         </svg>
         <div class="hero__labels">
           {expertise.map((e, i) => <span class={`hero__label hero__label--${i}`}>{e.name}</span>)}
@@ -204,7 +204,7 @@ const models = [
   .orbit__node { fill: var(--c-obsidian); stroke: none; }
   .orbit__node--muted { fill: var(--c-graphite); }
   .orbit__node--accent { fill: var(--c-indigo); }
-  .orbit__spin { transform-origin: 280px 280px; animation: spin 80s linear infinite; }
+  .orbit__spin { position: absolute; inset: 0; animation: spin 80s linear infinite; will-change: transform; }
   .orbit__spin--rev { animation-duration: 55s; animation-direction: reverse; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .hero__labels { position: absolute; inset: 0; transform: translate(calc(var(--mx) * 22px), calc(var(--my) * 22px)); }
@@ -219,7 +219,7 @@ const models = [
   .hero__label--7 { left: 17%; top: 19%; --k: 7; }
   @media (max-width: 699px) { .hero__labels { display: none; } .hero__ledger { width: min(80%, 300px); } }
   @media (max-width: 520px) { .hero__label { font-size: 0.66rem; padding: 0.2rem 0.45rem; } .hero__label--2 { left: 84%; } .hero__label--6 { left: 16%; } }
-  @keyframes float { 50% { margin-top: -6px; } }
+  @keyframes float { 50% { translate: 0 -6px; } }
   .hero__ledger { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(62%, 300px); background: var(--c-white); border: 1px solid var(--c-line); padding: 0.4rem 1rem; box-shadow: var(--shadow-2); }
   .hero__ledger-row { display: grid; gap: 0.1rem; padding: 0.55rem 0; font-size: 0.8rem; }
   .hero__ledger-row + .hero__ledger-row { border-top: 1px solid var(--c-line); }
