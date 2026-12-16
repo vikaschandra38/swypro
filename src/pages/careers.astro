@@ -7,6 +7,8 @@ import CtaBand from '../components/CtaBand.astro';
 
 import { expertise } from '../data/expertise';
 import { site } from '../data/site';
+import { openJobs, payLabel } from '../data/jobs';
+const roles = openJobs();
 const promises = [
   ['We talk about the work', 'Expect questions about systems you built and decisions you made, not a keyword checklist.'],
   ['We ask before we submit', 'Your profile never goes to an employer without your explicit permission for that specific role.'],
@@ -68,6 +70,20 @@ const resumeHref = '/contact/?for=professionals#form';
         <p class="eyebrow eyebrow--accent" data-reveal="fade">Current opportunities</p>
         <Split as="h2" class="display d-4" text="Open roles" />
       </div>
+      {roles.length ? (
+        <ul class="jobs" role="list" data-reveal>
+          {roles.map((j) => (
+            <li>
+              <a class="job-row" href={`/careers/jobs/${j.slug}/`}>
+                <span class="job-row__title">{j.title}</span>
+                <span class="job-row__meta">{j.engagement}{j.duration ? ` · ${j.duration}` : ''} · {j.city}, {j.province} · {j.workplace}{payLabel(j) ? ` · ${payLabel(j)}` : ''}</span>
+                <span class="job-row__go" aria-hidden="true"><Arrow /></span>
+              </a>
+            </li>
+          ))}
+          <li class="jobs__note muted">Don’t see the right role? <a href={resumeHref}>Send your résumé</a> and we will contact you when one fits.</li>
+        </ul>
+      ) : (
       <div class="jobs-empty" role="status" data-reveal>
         <svg class="jobs-empty__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="14" width="34" height="24" rx="1"/><path d="M18 14v-4h12v4M7 24h34"/></svg>
         <h3 class="h-2">No roles are listed here right now</h3>
@@ -77,6 +93,7 @@ const resumeHref = '/contact/?for=professionals#form';
           <a class="btn btn--ghost" href={site.linkedin} target="_blank" rel="noopener">Follow Swypro on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </div>
+      )}
     </div>
   </section>
 
@@ -90,6 +107,16 @@ const resumeHref = '/contact/?for=professionals#form';
   <CtaBand title="Ready for a *better-fitting* role?" primary={{ label: 'Send your résumé', href: resumeHref }} secondary={{ label: 'Contact us', href: '/contact/?for=professionals#form' }} />
 </Base>
 <style>
+  .jobs { border-top: 1px solid var(--c-line); }
+  .jobs > li:not(.jobs__note) { border-bottom: 1px solid var(--c-line); }
+  .job-row { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--s-5); padding: var(--s-5) 0; text-decoration: none; align-items: center; }
+  .job-row__title { font-size: var(--step-1); font-weight: 580; letter-spacing: -0.01em; }
+  .job-row__meta { grid-column: 1; color: var(--c-muted); font-size: var(--step--1); }
+  .job-row__go { grid-row: 1 / span 2; grid-column: 2; color: var(--c-indigo); transition: transform 400ms var(--ease-out); }
+  .job-row:hover .job-row__title { color: var(--c-indigo); }
+  .job-row:hover .job-row__go { transform: translateX(6px); }
+  .jobs__note { padding-top: var(--s-5); font-size: var(--step--1); }
+  .jobs__note a { color: var(--c-indigo); }
   .jobs-empty { display: grid; gap: var(--s-4); justify-items: start; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border: 1px dashed var(--c-line-strong); background: var(--c-ivory); }
   .jobs-empty__icon { width: 44px; height: 44px; fill: none; stroke: var(--c-indigo); stroke-width: 1.6; }
   .jobs-empty p { max-width: 58ch; }

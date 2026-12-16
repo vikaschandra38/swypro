@@ -6,7 +6,7 @@ const mailto = `mailto:${site.email}`;
 ---
 <Legal title="Privacy Policy" description="How Swypro collects, uses, shares and protects personal information, and how to access, correct or delete yours." updated="November 29, 2026">
   <p>{site.legalName} (“<strong>Swypro</strong>”, “we”, “us”) is a technology recruitment firm based in {site.address.city}, Ontario, Canada. We respect your privacy and handle personal information in accordance with Canada’s <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA) and other applicable privacy laws.</p>
-  <p>This policy explains what personal information we collect, why we collect it, how we use and share it, how long we keep it and the choices you have. It applies to this website (swypro.com), our website assistant, and our recruitment services for candidates, clients and partners.</p>
+  <p>This policy explains what personal information we collect, why we collect it, how we use and share it, how long we keep it and the choices you have. It applies to this website (swypro.com), and our recruitment services for candidates, clients and partners.</p>
 
   <ol class="toc">
     <li><a href="#accountability">1. Accountability</a></li>
@@ -31,7 +31,7 @@ const mailto = `mailto:${site.email}`;
   <h2 id="collect">2. Information we collect</h2>
   <h3>Information you give us</h3>
   <ul>
-    <li><strong>{formOn ? 'Contact form and website assistant' : 'Email, phone and WhatsApp'}:</strong> your name, email address, optional phone number, organization, LinkedIn profile, the area of technology you are interested in, your message, and any résumé you choose to attach.</li>
+    <li><strong>{formOn ? 'Contact form' : 'Email, phone and WhatsApp'}:</strong> your name, email address, optional phone number, organization, LinkedIn profile, the area of technology you are interested in, your message, and any résumé you choose to attach.</li>
     <li><strong>Candidates:</strong> your résumé and work history, skills, education, certifications, work authorization, availability, location preferences, compensation expectations, references, and notes from our conversations and technical evaluations with you.</li>
     <li><strong>Clients and partners:</strong> business contact details and information about the roles, teams and programs you ask us to support.</li>
   </ul>
@@ -71,7 +71,7 @@ const mailto = `mailto:${site.email}`;
   <table>
     <thead><tr><th scope="col">Provider</th><th scope="col">Purpose</th></tr></thead>
     <tbody>
-      {formOn && <tr><td>FormSubmit (formsubmit.co)</td><td>Delivers messages and attachments sent through our contact form and website assistant to our email inbox.</td></tr>}
+      {formOn && <tr><td>FormSubmit (formsubmit.co)</td><td>Delivers messages and attachments sent through our contact form to our email inbox.</td></tr>}
       <tr><td>Our email service provider</td><td>Stores and handles email sent to {site.email}.</td></tr>
       <tr><td>GitHub Pages (GitHub, Inc.)</td><td>Hosts this website and processes technical request data to deliver it.</td></tr>
       <tr><td>LinkedIn and WhatsApp</td><td>Only if you choose to contact us through those services, under their own privacy policies.</td></tr>
@@ -99,7 +99,7 @@ const mailto = `mailto:${site.email}`;
   <p>Email <a href={mailto}>{site.email}</a> with “Privacy request” in the subject line. We may ask you to confirm your identity. We will respond within 30 days, as required by PIPEDA. If you are not satisfied with our response, you may contact the <a href="https://www.priv.gc.ca/" rel="noopener" target="_blank">Office of the Privacy Commissioner of Canada<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 
   <h2 id="cookies">11. Cookies and analytics</h2>
-  <p>This website does not set advertising or analytics cookies. Your browser may store small technical items needed for the site to work, such as remembering that our website assistant is open. Third-party sites we link to, such as LinkedIn, have their own cookie practices.</p>
+  <p>This website does not set advertising or analytics cookies. Your browser may store small technical items needed for the site to work. Third-party sites we link to, such as LinkedIn, have their own cookie practices.</p>
 
   <h2 id="children">12. Children</h2>
   <p>Our services are intended for adults seeking or offering professional employment. We do not knowingly collect personal information from anyone under 16.</p>

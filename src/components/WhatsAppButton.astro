@@ -1,0 +1,41 @@
+---
+/**
+ * "Talk to a person" button: opens a WhatsApp chat with the Swypro team.
+ * Replaces the automated assistant. Tucks away while reading down the page
+ * and at the footer, so it never covers content; comes back on scroll up.
+ */
+import { site } from '../data/site';
+const href = `${site.whatsapp}&text=${encodeURIComponent('Hi Swypro, ')}`;
+---
+<a class="wa" href={href} target="_blank" rel="noopener" data-wa aria-label="Chat with Swypro on WhatsApp (opens in a new tab)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9.1 8.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.2 1.2-.7 1.5-.6.4-1.5.6-2.5.3a8.6 8.6 0 0 1-5.2-5.2c-.3-1 0-1.9.6-2.8Z"/></svg>
+  <span>WhatsApp us</span>
+</a>
+
+<script>
+  const btn = document.querySelector<HTMLElement>('[data-wa]');
+  const footer = document.querySelector('footer.site-footer');
+  if (btn) {
+    let lastY = scrollY;
+    let down = false;
+    let atFooter = false;
+    const tuck = () => btn.classList.toggle('is-tucked', down || atFooter);
+    if (footer) new IntersectionObserver(([e]) => { atFooter = e.isIntersecting; tuck(); }).observe(footer);
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - lastY) < 6) return;
+      down = scrollY > lastY && scrollY > 200;
+      lastY = scrollY;
+      tuck();
+    }, { passive: true });
+  }
+</script>
+
+<style>
+  .wa { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 90; display: inline-flex; align-items: center; gap: 0.55rem; height: 52px; padding: 0 1.1rem 0 0.9rem; border-radius: 999px; background: var(--c-obsidian); color: #fff; font-size: 0.875rem; font-weight: 560; text-decoration: none; box-shadow: 0 10px 30px -10px rgba(17, 17, 19, 0.55); transition: transform 400ms var(--ease-out), opacity 300ms, background 300ms; }
+  .wa:hover { background: #1e7d4b; }
+  .wa:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 3px; }
+  .wa svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+  .wa.is-tucked:not(:focus-visible) { transform: translateY(90px); opacity: 0; pointer-events: none; }
+  @media (max-width: 520px) { .wa { width: 52px; padding: 0; justify-content: center; } .wa span { display: none; } }
+  @media print { .wa { display: none; } }
+</style>

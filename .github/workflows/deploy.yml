@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "15 9 * * *" # daily: removes job listings past their end date
 
 permissions:
   contents: read

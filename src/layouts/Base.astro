@@ -8,7 +8,7 @@ import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.
 import serifFont from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Assistant from '../components/Assistant.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -79,7 +79,7 @@ const jsonLd = [org, ...schema];
       <slot />
     </main>
     <Footer />
-    <Assistant />
+    <WhatsAppButton />
     <script>
       import { initMotion } from '../scripts/motion';
       initMotion();

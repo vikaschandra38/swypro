@@ -20,6 +20,7 @@ const outlook = (a: (typeof audiences)[number]) => `https://outlook.office.com/m
   <p class="direct__mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
   <button class="btn" type="button" data-copy={site.email}><span data-copy-label>Copy email address</span></button>
   <p class="sr-only" role="status" data-copy-status></p>
+  <p class="direct__job" hidden data-job-note></p>
 
   <fieldset class="direct__who">
     <legend>I am</legend>
@@ -54,6 +55,19 @@ const outlook = (a: (typeof audiences)[number]) => `https://outlook.office.com/m
     };
     radios.forEach((r) => r.addEventListener('change', sync));
     sync();
+
+    // Arriving from a job page (?job=Title): say so, and put the title in the email subject.
+    const job = (new URLSearchParams(location.search).get('job') ?? '').slice(0, 120);
+    if (job) {
+      const note = root.querySelector<HTMLElement>('[data-job-note]')!;
+      note.textContent = 'Applying for: ' + job + '. Attach your résumé to the email.';
+      note.hidden = false;
+      root.querySelectorAll<HTMLAnchorElement>('[data-audience="professionals"] .direct__apps a').forEach((a) => {
+        const u = new URL(a.href);
+        u.searchParams.set(u.searchParams.has('su') ? 'su' : 'subject', 'Application: ' + job);
+        a.href = u.toString();
+      });
+    }
 
     const btn = root.querySelector<HTMLButtonElement>('[data-copy]')!;
     const label = root.querySelector<HTMLElement>('[data-copy-label]')!;
@@ -93,6 +107,7 @@ const outlook = (a: (typeof audiences)[number]) => `https://outlook.office.com/m
   .direct__seg input:focus-visible + span { outline: 2px solid var(--c-indigo); outline-offset: -4px; }
   .direct__group { display: grid; gap: var(--s-4); }
   .direct__for { font-weight: 560; }
+  .direct__job { padding: var(--s-3) var(--s-4); background: var(--c-white); border-left: 2px solid var(--c-indigo); font-weight: 540; }
   .direct__apps { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-3); }
   .direct__apps a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-indigo); font-weight: 560; }
 </style>

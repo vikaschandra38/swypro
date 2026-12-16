@@ -29,18 +29,28 @@ test('contact page offers working routes and no dead form', async ({ page, conte
   expect(gmail.searchParams.get('body')).toContain('Your résumé');
 });
 
-test('assistant gives contact details instead of taking a message', async ({ page }) => {
+test('WhatsApp button opens a chat with the team, and the visitor build lists no fake jobs', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Ask Swypro' }).click();
-  await page.getByRole('button', { name: 'Talk to a person' }).click();
-  const last = page.locator('.asst__log .m--bot').last();
-  await expect(last).toContainText('info@swypro.com');
-  await expect(page.getByText('What is your name?')).toHaveCount(0);
+  const wa = page.getByRole('link', { name: 'Chat with Swypro on WhatsApp (opens in a new tab)' });
+  await expect(wa).toBeVisible();
+  const url = new URL((await wa.getAttribute('href'))!);
+  expect(url.hostname).toBe('api.whatsapp.com');
+  expect(url.searchParams.get('phone')).toBe('16478735246');
+  await page.goto('/careers/');
+  await expect(page.locator('.jobs-empty')).toBeVisible();
+  await expect(page.getByText('Test Role')).toHaveCount(0);
+});
+
+test('applying from a job carries the title into the email', async ({ page }) => {
+  await page.goto('/contact/?for=professionals&job=Senior%20Java%20Developer#form');
+  await expect(page.locator('[data-job-note]')).toContainText('Applying for: Senior Java Developer');
+  const gmail = new URL((await page.locator('[data-audience="professionals"]').getByRole('link', { name: /Gmail/ }).getAttribute('href'))!);
+  expect(gmail.searchParams.get('su')).toBe('Application: Senior Java Developer');
 });
 
 test('chat button gets out of the way while reading and at the footer, and returns', async ({ page }) => {
   await page.goto('/');
-  const asst = page.locator('[data-assistant]');
+  const asst = page.locator('[data-wa]');
   await expect(asst).not.toHaveClass(/is-tucked/);
   const scroll = (dy: number) => page.evaluate((d) => window.scrollBy(0, d), dy);
   await scroll(1500);
@@ -50,8 +60,8 @@ test('chat button gets out of the way while reading and at the footer, and retur
   await page.locator('footer.site-footer').scrollIntoViewIfNeeded();
   await expect(asst).toHaveClass(/is-tucked/);
   // Still reachable by keyboard
-  await page.getByRole('button', { name: 'Ask Swypro' }).focus();
-  await expect(page.locator('[data-asst-open]')).toHaveCSS('opacity', '1');
+  await asst.focus();
+  await expect(asst).toHaveCSS('opacity', '1');
 });
 
 test('labels are never jammed against the headline below them', async ({ page }) => {
@@ -59,7 +69,11 @@ test('labels are never jammed against the headline below them', async ({ page })
   const bad: string[] = [];
   for (const p of pages) {
     await page.goto(p);
-    const gaps = await page.$$eval('.eyebrow + .kinetic', (hs) => hs.map((h) => Math.round(h.getBoundingClientRect().top - h.previousElementSibling!.getBoundingClientRect().bottom)));
+    const measure = () =>
+      page.$$eval('.eyebrow + .kinetic', (hs) => hs.map((h) => Math.round(h.getBoundingClientRect().top - h.previousElementSibling!.getBoundingClientRect().bottom)));
+    // Entrance animations can still be settling right after load; re-check for a few seconds before failing.
+    await expect.poll(async () => (await measure()).every((g) => g >= 12), { timeout: 5000 }).toBe(true).catch(() => {});
+    const gaps = await measure();
     if (gaps.some((g) => g < 12)) bad.push(`${p}: ${gaps}`);
   }
   expect(bad).toEqual([]);

@@ -1,0 +1,77 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Arrow from '../../../components/Arrow.astro';
+import { openJobs, payLabel, applyHref, type Job } from '../../../data/jobs';
+import { site } from '../../../data/site';
+
+export function getStaticPaths() {
+  return openJobs().map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+const { job } = Astro.props as { job: Job };
+const pay = payLabel(job);
+const facts = [
+  ['Engagement', job.engagement + (job.duration ? ` · ${job.duration}` : '')],
+  ['Location', `${job.city}, ${job.province} · ${job.workplace}`],
+  ['Specialization', job.specialization],
+  ...(pay ? [['Pay', pay]] : []),
+  ['Posted', new Date(job.posted + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })],
+];
+const list = (items: string[]) => '<ul>' + items.map((i) => `<li>${i.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]!)}</li>`).join('') + '</ul>';
+// Google for Jobs structured data. Only generated for real, open roles.
+const jobLd = {
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: job.title,
+  description: `<p>${job.summary}</p><p><strong>Responsibilities</strong></p>${list(job.responsibilities)}<p><strong>Requirements</strong></p>${list(job.requirements)}`,
+  datePosted: job.posted,
+  validThrough: `${job.validThrough}T23:59:59-05:00`,
+  employmentType: job.engagement === 'Permanent' ? 'FULL_TIME' : 'CONTRACTOR',
+  hiringOrganization: { '@type': 'Organization', name: site.name, sameAs: site.url, logo: `${site.url}/apple-touch-icon.png` },
+  jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: job.city, addressRegion: job.province, addressCountry: 'CA' } },
+  ...(job.workplace === 'Remote' ? { jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'Canada' } } : {}),
+  ...(job.pay ? { baseSalary: { '@type': 'MonetaryAmount', currency: 'CAD', value: { '@type': 'QuantitativeValue', minValue: job.pay.min, maxValue: job.pay.max, unitText: job.pay.unit } } } : {}),
+  directApply: false,
+};
+---
+<Base title={`${job.title} · ${job.city}`} description={`${job.engagement} ${job.title} role in ${job.city}, ${job.province} (${job.workplace.toLowerCase()}). ${job.summary}`} schema={[jobLd]}>
+  <section class="section job">
+    <div class="container container--narrow">
+      <Breadcrumbs items={[{ label: 'Careers', href: '/careers/' }, { label: job.title }]} />
+      <p class="eyebrow eyebrow--accent job__eyebrow">{job.specialization}</p>
+      <h1 class="display d-4 job__title">{job.title}</h1>
+      <p class="lede">{job.summary}</p>
+
+      <dl class="job__facts">
+        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+
+      <div class="btn-row job__apply">
+        <a class="btn btn--accent" href={applyHref(job)}>Apply for this role <Arrow /></a>
+        <a class="btn btn--ghost" href={`${site.whatsapp}&text=${encodeURIComponent(`Hi Swypro, I'm interested in the ${job.title} role.`)}`} target="_blank" rel="noopener">Ask on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+
+      <div class="prose job__body">
+        <h2>What you will do</h2>
+        <ul>{job.responsibilities.map((r) => <li>{r}</li>)}</ul>
+        <h2>What you bring</h2>
+        <ul>{job.requirements.map((r) => <li>{r}</li>)}</ul>
+        {job.niceToHave?.length ? <Fragment><h2>Nice to have</h2><ul>{job.niceToHave.map((r) => <li>{r}</li>)}</ul></Fragment> : null}
+        <p>We never send your profile to an employer without your permission for this specific role.</p>
+      </div>
+
+      <p class="job__back"><a class="link-arrow" href="/careers/">All open roles <Arrow /></a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .job__eyebrow { margin-top: var(--s-7); }
+  .job__title { margin: var(--s-4) 0 var(--s-5); }
+  .job__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s-4) var(--s-6); margin-top: var(--s-6); padding-block: var(--s-5); border-block: 1px solid var(--c-line); }
+  .job__facts dt { font-size: var(--step--2); text-transform: uppercase; letter-spacing: 0.1em; color: var(--c-muted); font-weight: 600; }
+  .job__facts dd { font-weight: 540; }
+  .job__apply { margin-top: var(--s-6); }
+  .job__body { margin-top: var(--s-7); }
+  .job__body h2 { font-family: var(--font-sans); font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; }
+  .job__back { margin-top: var(--s-7); }
+</style>

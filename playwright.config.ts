@@ -9,7 +9,7 @@ const server = (dir: string, port: number) => ({
   reuseExistingServer: true,
   timeout: 60_000,
 });
-const formSpecs = /(forms|assistant)\.spec\.ts/;
+const formSpecs = /(forms|jobs)\.spec\.ts/;
 
 export default defineConfig({
   testDir: './tests',

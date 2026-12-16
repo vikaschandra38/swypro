@@ -38,7 +38,7 @@ test('interaction audit', async ({ page, request }) => {
       const key = `${l.href}|${l.text}`;
       const comp = await page.evaluate((idx) => {
         const a = document.querySelectorAll('a[href]')[idx];
-        const c = a.closest('header, footer, [data-assistant]');
+        const c = a.closest('header, footer, [data-wa]');
         return c ? (c.matches('header') ? 'Header' : c.matches('footer') ? 'Footer' : 'Assistant') : '';
       }, l.i);
       if (comp && path !== '/') continue;
@@ -84,7 +84,7 @@ test('interaction audit', async ({ page, request }) => {
       await page.goto(path, { waitUntil: 'networkidle' }).catch(() => {});
       const btn = page.locator('button').nth(i);
       const info = await btn.evaluate((b) => {
-        const chrome = b.closest('header, footer, [data-assistant]');
+        const chrome = b.closest('header, footer, [data-wa]');
         const r = b.getBoundingClientRect();
         return {
           text: (b.getAttribute('aria-label') || b.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60),
