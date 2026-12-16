@@ -27,9 +27,9 @@ const models = [
   <section class="hero" data-pointer-field>
     <div class="container hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow eyebrow--accent" data-reveal="fade">IT recruitment · Canada</p>
-        <Split as="h1" class="display d-6 hero__title" text="Technology talent, / chosen with an *engineer’s eye.*" />
-        <p class="hero__kinetic" data-reveal style="--i:6">
+        <p class="eyebrow eyebrow--accent enter" style="--i:0">IT recruitment · Canada</p>
+        <Split as="h1" class="display d-6 hero__title kinetic--now" text="Technology talent, / chosen with an *engineer’s eye.*" />
+        <p class="hero__kinetic enter" style="--i:4">
           <span>We recruit</span>
           <span class="rotator" data-rotator aria-hidden="true">
             {rotating.map((w) => <span data-word>{w}</span>)}
@@ -37,16 +37,16 @@ const models = [
           <span class="sr-only">Java engineers, cloud architects, data engineers, security analysts, SRE leads and QA automation engineers</span>
           <span>for enterprise teams.</span>
         </p>
-        <p class="lede hero__lede" data-reveal style="--i:7">
+        <p class="lede hero__lede enter" style="--i:5">
           Every person we introduce has already had a proper technical conversation with us. You meet a few strong candidates, not a pile of résumés.
         </p>
-        <div class="hero__ctas" data-reveal style="--i:8">
+        <div class="hero__ctas enter" style="--i:6">
           <a href="/contact/?for=employers#form" class="btn btn--accent" data-magnetic>I’m hiring <Arrow /></a>
           <a href="/careers/" class="btn btn--ghost" data-magnetic>I’m an IT professional <Arrow /></a>
         </div>
       </div>
 
-      <div class="hero__visual" aria-hidden="true" data-reveal="fade" style="--i:3">
+      <div class="hero__visual enter enter--fade" aria-hidden="true" style="--i:2">
         <svg class="orbit" viewBox="0 0 560 560">
           <g class="orbit__layer orbit__layer--1">
             <circle cx="280" cy="280" r="250" />
@@ -86,7 +86,7 @@ const models = [
   </section>
 
   <!-- ============ EXPERTISE EXPLORER ============ -->
-  <section class="section expertise" aria-labelledby="exp-title">
+  <section class="section expertise defer" aria-labelledby="exp-title">
     <div class="container">
       <div class="expertise__head">
         <Split id="exp-title" as="h2" class="display d-4" text="Eight disciplines, one specialization." />
@@ -131,7 +131,7 @@ const models = [
   <TalentJourney />
 
   <!-- ============ ENGAGEMENT: one shared timeline ============ -->
-  <section class="section engage" aria-labelledby="engage-title">
+  <section class="section engage defer" aria-labelledby="engage-title">
     <div class="container">
       <h2 class="engage__title" id="engage-title" data-reveal>How long do you need them?</h2>
       <div class="engage__axis" aria-hidden="true"><span></span><span class="engage__scale"><b>Day one</b><b>Months</b><b>Years</b></span><span></span></div>
@@ -151,7 +151,7 @@ const models = [
   </section>
 
   <!-- ============ INDUSTRIES: one compact band ============ -->
-  <section class="sectors" aria-labelledby="sectors-title">
+  <section class="sectors defer" aria-labelledby="sectors-title">
     <div class="container sectors__grid">
       <h2 class="sectors__title" id="sectors-title" data-reveal>Sectors where a wrong hire is expensive.</h2>
       {industries.map((ind, i) => (
@@ -164,7 +164,7 @@ const models = [
   </section>
 
   <!-- ============ CLOSING: two doors ============ -->
-  <section class="doors" aria-label="Get in touch">
+  <section class="doors defer" aria-label="Get in touch">
     <div class="door door--hire">
       <h2 class="display">Need someone?</h2>
       <p>Tell us about the role, the team and when you need them.</p>

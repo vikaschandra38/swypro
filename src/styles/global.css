@@ -363,6 +363,23 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   .js [data-curtain].is-in { clip-path: inset(0 0 0 0); }
 }
 .kinetic .w { white-space: nowrap; }
+
+/* First-screen entrance: pure CSS, starts at first paint (does not wait for JavaScript),
+   so the main text appears as early as possible. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: enterUp 900ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  .enter--fade { animation-name: enterFade; }
+  .kinetic--now .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .kinetic--now .w > span { display: inline-block; animation: wordRise 1000ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+  .js .kinetic--now .w > span { transform: none; transition: none; }
+}
+@keyframes enterUp { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
+@keyframes enterFade { from { opacity: 0; } }
+@keyframes wordRise { from { transform: translate3d(0, 105%, 0); } }
+
+/* Below the first screen: skip style and layout work until the visitor scrolls near.
+   The size hint keeps the scrollbar steady. */
+.defer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 /* Label above a headline always gets room to breathe; grid parents already space their children. */
 .eyebrow + .kinetic { margin-top: var(--s-4); }
 .contact__intro > .kinetic, .journey__head > .kinetic { margin-top: 0; }

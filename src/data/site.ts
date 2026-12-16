@@ -11,8 +11,8 @@ export const site = {
   description:
     'Swypro is a specialized IT recruitment firm in Canada. We find, evaluate and deliver software, cloud, data and security professionals for enterprise technology teams.',
   email: 'info@swypro.com',
-  phone: '+1 647-872-7236',
-  phoneHref: 'tel:+16478727236',
+  phone: '+1 647-873-5246',
+  phoneHref: 'tel:+16478735246',
   whatsapp: 'https://api.whatsapp.com/send?phone=16478727236',
   linkedin: 'https://www.linkedin.com/company/swypro-inc',
   facebook: 'https://www.facebook.com/people/Swypro-Inc/100094009957394',
