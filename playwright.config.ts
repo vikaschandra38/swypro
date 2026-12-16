@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
 // Two builds are tested (npm run build:test makes both):
 //  - dist/       what visitors get: contact details instead of a form while forms are off
@@ -16,10 +16,11 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: true,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { channel: 'chrome' }, // the locally installed Google Chrome
   projects: [
-    { name: 'site', testIgnore: formSpecs, use: { baseURL: 'http://127.0.0.1:4322' } },
-    { name: 'forms', testMatch: formSpecs, use: { baseURL: 'http://127.0.0.1:4323' } },
+    { name: 'site', testIgnore: formSpecs, use: { channel: 'chrome', baseURL: 'http://127.0.0.1:4322' } },
+    { name: 'forms', testMatch: formSpecs, use: { channel: 'chrome', baseURL: 'http://127.0.0.1:4323' } },
+    // iPhone / Safari engine. Bugs like the zero-height mobile menu only show up here.
+    { name: 'iphone', testMatch: /(site|live-site|interactions)\.spec\.ts/, use: { ...devices['iPhone 14'], baseURL: 'http://127.0.0.1:4322' } },
   ],
   webServer: [server('dist', 4322), server('dist-test', 4323)],
 });

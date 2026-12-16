@@ -116,7 +116,9 @@ const groupActive = (item: (typeof nav)[number]) =>
   }
   :global(.header-scrolled) .site-header { border-bottom-color: var(--c-line); }
   :global(.header-hidden) .site-header { transform: translateY(-100%); }
-  :global(.mega-open) .site-header, :global(.menu-open) .site-header { transform: none; background: var(--c-white); }
+  /* While a menu is open the header is solid, and the blur must go: in Safari a backdrop-filter makes
+     the full-screen menu measure itself against the 72px header, collapsing it to zero height. */
+  :global(.mega-open) .site-header, :global(.menu-open) .site-header { transform: none; background: var(--c-white); backdrop-filter: none; -webkit-backdrop-filter: none; }
 
   .site-header__bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: var(--s-5); }
   .site-header__logo { text-decoration: none; display: inline-flex; }

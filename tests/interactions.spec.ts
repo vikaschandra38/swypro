@@ -22,7 +22,8 @@ test.describe('Talent Journey', () => {
     await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
   });
 
-  test('autoplay advances stages', async ({ page }) => {
+  test('autoplay advances stages', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Desktop layout test; iPhone autoplay was checked separately at phone size');
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.locator('.journey__window').scrollIntoViewIfNeeded();
@@ -167,7 +168,8 @@ test.describe('Talent Journey hands-on controls', () => {
   });
 });
 
-test('hovering then clicking a menu keeps it open (no flash-close)', async ({ page }) => {
+test('hovering then clicking a menu keeps it open (no flash-close)', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Touch screens have no hover');
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const trigger = page.getByRole('button', { name: 'Expertise' });
@@ -179,4 +181,18 @@ test('hovering then clicking a menu keeps it open (no flash-close)', async ({ pa
   await page.waitForTimeout(800);
   await trigger.click();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('mobile menu fills the screen (regression: zero height in Safari)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const nav = page.locator('#mobile-nav');
+  await expect(nav).toBeVisible();
+  await page.waitForTimeout(800);
+  const box = (await nav.boundingBox())!;
+  expect(box.height).toBeGreaterThan(500);
+  await expect(nav.getByRole('link', { name: 'Careers' })).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
 });
