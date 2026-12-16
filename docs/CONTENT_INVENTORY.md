@@ -5,7 +5,7 @@
 | Item | Value | Used in |
 |---|---|---|
 | Email | info@swypro.com | Contact, footer, mailto links, JSON-LD |
-| Phone | +1 647-873-5246 (updated 16 Dec 2026). WhatsApp still uses the previous number, 647-872-7236 | Contact, footer, JSON-LD |
+| Phone / WhatsApp | +1 647-873-5246 (updated 16 Dec 2026) | Contact, footer, JSON-LD |
 | Headquarters | Toronto, Ontario (matches LinkedIn) | Footer, contact, about, FAQ. The legacy Mississauga street address is no longer published. |
 | LinkedIn | linkedin.com/company/swypro-inc | Footer, contact, JSON-LD |
 | Facebook | facebook.com/people/Swypro-Inc/100094009957394 | Footer, JSON-LD |
