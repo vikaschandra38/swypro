@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Arrow from '../../../components/Arrow.astro';
-import { openJobs, payLabel, applyHref, type Job } from '../../../data/jobs';
+import { openJobs, payLabel, placeLabel, applyHref, type Job } from '../../../data/jobs';
 import { site } from '../../../data/site';
 
 export function getStaticPaths() {
@@ -12,8 +12,8 @@ const { job } = Astro.props as { job: Job };
 const pay = payLabel(job);
 const facts = [
   ['Engagement', job.engagement + (job.duration ? ` · ${job.duration}` : '')],
-  ['Location', `${job.city}, ${job.province} · ${job.workplace}`],
-  ['Specialization', job.specialization],
+  ['Location', placeLabel(job)],
+  ['Team', job.specialization],
   ...(pay ? [['Pay', pay]] : []),
   ['Posted', new Date(job.posted + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })],
 ];
@@ -34,7 +34,7 @@ const jobLd = {
   directApply: false,
 };
 ---
-<Base title={`${job.title} · ${job.city}`} description={`${job.engagement} ${job.title} role in ${job.city}, ${job.province} (${job.workplace.toLowerCase()}). ${job.summary}`} schema={[jobLd]}>
+<Base title={`${job.title} · ${job.workplace === 'Remote' ? 'Remote, Canada' : job.city}`} description={`${job.engagement} ${job.title} role, ${job.workplace === 'Remote' ? 'remote in Canada' : `${job.city}, ${job.province} (${job.workplace.toLowerCase()})`}. ${job.summary}`} schema={[jobLd]}>
   <section class="section job">
     <div class="container container--narrow">
       <Breadcrumbs items={[{ label: 'Careers', href: '/careers/' }, { label: job.title }]} />

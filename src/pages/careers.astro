@@ -7,7 +7,7 @@ import CtaBand from '../components/CtaBand.astro';
 
 import { expertise } from '../data/expertise';
 import { site } from '../data/site';
-import { openJobs, payLabel } from '../data/jobs';
+import { openJobs, payLabel, placeLabel } from '../data/jobs';
 const roles = openJobs();
 const promises = [
   ['We talk about the work', 'Expect questions about systems you built and decisions you made, not a keyword checklist.'],
@@ -76,7 +76,7 @@ const resumeHref = '/contact/?for=professionals#form';
             <li>
               <a class="job-row" href={`/careers/jobs/${j.slug}/`}>
                 <span class="job-row__title">{j.title}</span>
-                <span class="job-row__meta">{j.engagement}{j.duration ? ` · ${j.duration}` : ''} · {j.city}, {j.province} · {j.workplace}{payLabel(j) ? ` · ${payLabel(j)}` : ''}</span>
+                <span class="job-row__meta">{j.engagement}{j.duration ? ` · ${j.duration}` : ''} · {placeLabel(j)}{payLabel(j) ? ` · ${payLabel(j)}` : ''}</span>
                 <span class="job-row__go" aria-hidden="true"><Arrow /></span>
               </a>
             </li>

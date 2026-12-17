@@ -37,7 +37,8 @@ test('WhatsApp button opens a chat with the team, and the visitor build lists no
   expect(url.hostname).toBe('api.whatsapp.com');
   expect(url.searchParams.get('phone')).toBe('16478735246');
   await page.goto('/careers/');
-  await expect(page.locator('.jobs-empty')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Account Manager, IT Staffing/ })).toContainText('Permanent · Remote · Canada');
+  await expect(page.getByRole('link', { name: /Technical Recruiter/ })).toBeVisible();
   await expect(page.getByText('Test Role')).toHaveCount(0);
 });
 
