@@ -62,6 +62,17 @@ export function initContactForm() {
     }
   }
 
+  // Applying from a job page: name the role in the email and show it on the form.
+  const job = (params.get('job') ?? '').trim().slice(0, 66);
+  if (job) {
+    topicInput.value = 'Application: ' + job;
+    const note = form.querySelector<HTMLElement>('[data-job-note]');
+    if (note) {
+      note.textContent = 'Applying for: ' + job;
+      note.hidden = false;
+    }
+  }
+
   form.addEventListener('change', (e) => {
     if ((e.target as HTMLInputElement).name === 'enquiry_type') {
       clearErrors();
@@ -126,7 +137,7 @@ export function initContactForm() {
     const k = kind();
     const label = ENQUIRY_TYPES[k];
     const company = String(fd.get('company') ?? fd.get('organization') ?? '').trim();
-    const focus = String(fd.get('specialization') ?? fd.get('partnership_type') ?? '');
+    const focus = job && k === 'professionals' ? 'Application: ' + job : String(fd.get('specialization') ?? fd.get('partnership_type') ?? '');
     fd.set('kind', k);
     fd.set('enquiry_type', label);
     fd.set('_subject', `Swypro website: ${label} enquiry${focus ? ` · ${focus}` : ''}${company ? ` · ${company}` : ''}`);

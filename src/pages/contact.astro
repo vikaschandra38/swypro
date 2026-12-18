@@ -80,6 +80,7 @@ const noJsAction = forms.mode === 'formsubmit' ? forms.formsubmit.post : forms.m
 
           <!-- ============ IT professionals ============ -->
           <div class="cform__group" data-group="professionals" hidden>
+            <p class="cform__job" data-job-note hidden></p>
             <div class="cform__row">
               <div class="field"><label for="f-professionals-name" class="cform__label">Full name <span aria-hidden="true">*</span></label><input id="f-professionals-name" name="name" autocomplete="name" maxlength="120" required /><p class="field__err" id="f-professionals-name-err" hidden></p></div>
               <div class="field"><label for="f-professionals-email" class="cform__label">Email <span aria-hidden="true">*</span></label><input id="f-professionals-email" name="email" type="email" autocomplete="email" maxlength="160" required /><p class="field__err" id="f-professionals-email-err" hidden></p></div>
@@ -220,6 +221,7 @@ const noJsAction = forms.mode === 'formsubmit' ? forms.formsubmit.post : forms.m
   .cform__error { padding: var(--s-4); border: 1px solid #f1b3ab; background: #fdf1ef; color: #8f1d12; font-size: var(--step--1); }
   .cform__error a { color: inherit; font-weight: 600; }
   .cform__note { font-size: var(--step--1); color: var(--c-muted); max-width: 60ch; }
+  .cform__job { font-weight: 600; color: var(--c-lavender-ink, var(--c-ink)); padding: var(--s-3) var(--s-4); border-left: 3px solid currentColor; background: var(--c-surface, #f4f3f8); }
 
   .cform__done { display: grid; gap: var(--s-4); justify-items: start; padding-block: var(--s-6); outline: none; }
   .cform__done[hidden] { display: none; }

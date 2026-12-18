@@ -15,7 +15,6 @@ export const site = {
   phoneHref: 'tel:+16478735246',
   whatsapp: 'https://api.whatsapp.com/send?phone=16478735246',
   linkedin: 'https://www.linkedin.com/company/swypro-inc',
-  facebook: 'https://www.facebook.com/people/Swypro-Inc/100094009957394',
   /** Headquarters city, matching the LinkedIn page. No street address is published. */
   address: {
     city: 'Toronto',

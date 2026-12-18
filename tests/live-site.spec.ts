@@ -1,4 +1,4 @@
-/** What real visitors get while the online form is off (the dist/ build). */
+/** What real visitors get (the dist/ build, contact form sending through FormSubmit). */
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
@@ -13,20 +13,28 @@ test('no developer wording or internal notes reach visitors', async ({ request }
   expect(found).toEqual([]);
 });
 
-test('contact page offers working routes and no dead form', async ({ page, context }) => {
-  const webkit = context.browser()?.browserType().name() === 'webkit';
-  if (!webkit) await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/contact/?for=professionals#form');
-  await expect(page.locator('#contact-form')).toHaveCount(0);
-  await expect(page.getByRole('radio', { name: 'An IT professional' })).toBeChecked();
-  await expect(page.locator('[data-audience="professionals"]')).toContainText('Your résumé');
-  await expect(page.locator('[data-audience="employers"]')).toBeHidden();
-  await page.getByRole('button', { name: 'Copy email address' }).click();
-  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
-  if (!webkit) expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('info@swypro.com');
-  const gmail = new URL((await page.locator('[data-audience="professionals"]').getByRole('link', { name: /Gmail/ }).getAttribute('href'))!);
-  expect(gmail.searchParams.get('to')).toBe('info@swypro.com');
-  expect(gmail.searchParams.get('body')).toContain('Your résumé');
+test('employers can send the contact form; it goes to FormSubmit with a clear subject', async ({ page }) => {
+  // Intercept the send so the test never emails the inbox.
+  let sent: { url: string; body: string } | null = null;
+  await page.route('https://formsubmit.co/**', async (route) => {
+    sent = { url: route.request().url(), body: route.request().postData() ?? '' };
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true","message":"ok"}' });
+  });
+  await page.goto('/contact/?for=employers#form');
+  await expect(page.locator('#contact-form')).toBeVisible();
+  await expect(page.locator('#contact-form')).toHaveAttribute('action', /formsubmit\.co\/8205485e31d736b526edde8e2314aa53/);
+  await page.locator('#f-employers-name').fill('Test Person');
+  await page.locator('#f-employers-company').fill('Example Corp');
+  await page.locator('#f-employers-email').fill('test@example.com');
+  await page.locator('#f-employers-specialization').selectOption('Data Engineering');
+  await page.locator('#f-employers-engagement').selectOption({ index: 1 });
+  await page.locator('#f-employers-requirements').fill('One senior data engineer, Databricks and PySpark, 12 months.');
+  await page.locator('#f-consent').check();
+  await page.getByRole('button', { name: /Send enquiry/ }).click();
+  await expect(page.getByText('Your enquiry has reached the Swypro team')).toBeVisible();
+  expect(sent!.url).toBe('https://formsubmit.co/ajax/8205485e31d736b526edde8e2314aa53');
+  expect(sent!.body).toContain('Swypro website: Hiring enquiry · Data Engineering · Example Corp');
+  expect(sent!.body).toContain('Databricks and PySpark');
 });
 
 test('WhatsApp button opens a chat with the team, and the visitor build lists no fake jobs', async ({ page }) => {
@@ -42,11 +50,24 @@ test('WhatsApp button opens a chat with the team, and the visitor build lists no
   await expect(page.getByText('Test Role')).toHaveCount(0);
 });
 
-test('applying from a job carries the title into the email', async ({ page }) => {
-  await page.goto('/contact/?for=professionals&job=Senior%20Java%20Developer#form');
-  await expect(page.locator('[data-job-note]')).toContainText('Applying for: Senior Java Developer');
-  const gmail = new URL((await page.locator('[data-audience="professionals"]').getByRole('link', { name: /Gmail/ }).getAttribute('href'))!);
-  expect(gmail.searchParams.get('su')).toBe('Application: Senior Java Developer');
+test('applying from a job names the role on the form and in the email subject', async ({ page }) => {
+  let body = '';
+  await page.route('https://formsubmit.co/**', async (route) => {
+    body = route.request().postData() ?? '';
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' });
+  });
+  await page.goto('/contact/?for=professionals&job=Technical%20Recruiter#form');
+  await expect(page.getByRole('radio', { name: 'An IT professional' })).toBeChecked();
+  await expect(page.locator('[data-job-note]')).toHaveText('Applying for: Technical Recruiter');
+  const g = page.locator('[data-group="professionals"]');
+  for (const inp of await g.locator('input[required]:not([type=file]), textarea[required]').all()) await inp.fill((await inp.getAttribute('type')) === 'email' ? 'test@example.com' : 'Test value');
+  for (const sel of await g.locator('select[required]').all()) await sel.selectOption({ index: 1 });
+  await g.locator('input[type=file]').setInputFiles({ name: 'resume.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 test') });
+  await page.locator('#f-consent').check();
+  await page.getByRole('button', { name: /Send enquiry/ }).click();
+  await expect(page.getByText('Your enquiry has reached the Swypro team')).toBeVisible();
+  expect(body).toContain('Application: Technical Recruiter');
+  expect(body).toContain('name="attachment"; filename="resume.pdf"');
 });
 
 test('chat button gets out of the way while reading and at the footer, and returns', async ({ page }) => {
