@@ -106,3 +106,22 @@ test('homepage stays short: six sections', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main > section')).toHaveCount(6);
 });
+
+test('a slow mail relay shows "still sending" and then succeeds instead of an error', async ({ page }) => {
+  await page.route('https://formsubmit.co/**', async (route) => {
+    await new Promise((r) => setTimeout(r, 9000));
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' });
+  });
+  await page.goto('/contact/?for=employers#form');
+  await page.locator('#f-employers-name').fill('Test Person');
+  await page.locator('#f-employers-company').fill('Example Corp');
+  await page.locator('#f-employers-email').fill('test@example.com');
+  await page.locator('#f-employers-specialization').selectOption('Data Engineering');
+  await page.locator('#f-employers-engagement').selectOption({ index: 1 });
+  await page.locator('#f-employers-requirements').fill('One senior data engineer for 12 months.');
+  await page.locator('#f-consent').check();
+  await page.getByRole('button', { name: /Send enquiry/ }).click();
+  await expect(page.getByRole('button', { name: /Still sending/ })).toBeVisible({ timeout: 8000 });
+  await expect(page.getByText('Your enquiry has reached the Swypro team')).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText('took too long')).toBeHidden();
+});

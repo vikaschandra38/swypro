@@ -158,6 +158,8 @@ export function initContactForm() {
     submit.disabled = true;
     submit.setAttribute('aria-busy', 'true');
     submitLabel.textContent = 'Sending…';
+    // The mail relay can be slow; say so rather than leave people wondering.
+    const slow = setTimeout(() => (submitLabel.textContent = 'Still sending, this can take up to a minute…'), 6000);
     try {
       const result = await sendToSwypro(endpoint(), fd);
       const first = String(fd.get('name') ?? '').trim().split(/\s+/)[0] || 'there';
@@ -186,6 +188,7 @@ export function initContactForm() {
       errBox.append(a, '.');
       errBox.hidden = false;
     } finally {
+      clearTimeout(slow);
       submit.disabled = false;
       submit.removeAttribute('aria-busy');
       submitLabel.textContent = 'Send enquiry';

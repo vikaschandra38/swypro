@@ -8,7 +8,7 @@
  */
 export type SendResult = { test: boolean; id?: string };
 
-export async function sendToSwypro(endpoint: string, data: FormData, timeoutMs = 25000): Promise<SendResult> {
+export async function sendToSwypro(endpoint: string, data: FormData, timeoutMs = 75000): Promise<SendResult> {
   if (!endpoint) {
     await new Promise((r) => setTimeout(r, 500));
     return { test: true };
